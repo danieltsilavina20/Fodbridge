@@ -55,7 +55,8 @@ private:
                             const std::vector<uint8_t>& data,
                             const std::vector<uint64_t>& offsets,
                             uint64_t buffers_size,
-                            std::vector<uint8_t>* out_reply_bytes);
+                            std::vector<uint8_t>* out_reply_bytes,
+                            uint64_t* out_reply_kernel_buf = nullptr);
 };
 
 }  // namespace fod

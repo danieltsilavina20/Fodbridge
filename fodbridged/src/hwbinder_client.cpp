@@ -239,7 +239,11 @@ HwbinderStatus HwbinderGoodixClient::transact(uint32_t handle,
                                               const std::vector<uint8_t>& data,
                                               const std::vector<uint64_t>& offsets,
                                               uint64_t buffers_size,
-                                              std::vector<uint8_t>* out_reply_bytes) {
+                                              std::vector<uint8_t>* out_reply_bytes,
+                                              uint64_t* out_reply_kernel_buf) {
+    if (out_reply_kernel_buf) {
+        *out_reply_kernel_buf = 0;
+    }
     HwbinderStatus st;
     if (fd_ < 0) {
         st.message = "hwbinder non connecte";
@@ -315,7 +319,11 @@ HwbinderStatus HwbinderGoodixClient::transact(uint32_t handle,
                         const uint8_t* ptr = reinterpret_cast<const uint8_t*>(reply.data.ptr.buffer);
                         out_reply_bytes->assign(ptr, ptr + reply.data_size);
                     }
-                    free_buffer(reply.data.ptr.buffer);
+                    if (out_reply_kernel_buf) {
+                        *out_reply_kernel_buf = reply.data.ptr.buffer;
+                    } else {
+                        free_buffer(reply.data.ptr.buffer);
+                    }
                     st.ok = true;
                     return st;
                 }
@@ -325,9 +333,19 @@ HwbinderStatus HwbinderGoodixClient::transact(uint32_t handle,
                     st.message = "BR_DEAD_REPLY (service mort ou redemarre)";
                     return st;
 
-                case BR_FAILED_REPLY:
+                case BR_FAILED_REPLY: {
                     st.message = "BR_FAILED_REPLY";
+#ifdef BINDER_GET_EXTENDED_ERROR
+                    struct binder_extended_error ee {};
+                    if (ioctl_retry(fd_, BINDER_GET_EXTENDED_ERROR, &ee) == 0) {
+                        st.err = ee.param;
+                        st.message += " (id=" + std::to_string(ee.id) +
+                                      ", cmd=" + std::to_string(ee.command) +
+                                      ", param=" + std::to_string(ee.param) + ")";
+                    }
+#endif
                     return st;
+                }
 
                 case BR_ERROR: {
                     int32_t err = 0;
@@ -367,15 +385,18 @@ bool HwbinderGoodixClient::lookup_service(const char* fqname,
     parcel.write_hidl_string(instance);
 
     std::vector<uint8_t> reply;
+    uint64_t reply_kernel_buf = 0;
     HwbinderStatus st = transact(0, kSmGetCode, false,
                                  parcel.data(), parcel.offsets(), parcel.buffers_size(),
-                                 &reply);
+                                 &reply, &reply_kernel_buf);
     if (!st.ok) {
+        free_buffer(reply_kernel_buf);
         err_msg = "IServiceManager::get a echoue: " + st.message;
         return false;
     }
 
     if (reply.size() < 4) {
+        free_buffer(reply_kernel_buf);
         err_msg = "Reponse IServiceManager::get trop courte (" + std::to_string(reply.size()) + "B)";
         return false;
     }
@@ -383,11 +404,13 @@ bool HwbinderGoodixClient::lookup_service(const char* fqname,
     int32_t hidl_status = 0;
     std::memcpy(&hidl_status, reply.data(), 4);
     if (hidl_status != 0) {
+        free_buffer(reply_kernel_buf);
         err_msg = "IServiceManager::get status HIDL != 0 (" + std::to_string(hidl_status) + ")";
         return false;
     }
 
     if (reply.size() < 4 + sizeof(struct flat_binder_object)) {
+        free_buffer(reply_kernel_buf);
         err_msg = "IServiceManager::get: aucun objet binder retourne (service absent ou refuse par SELinux)";
         return false;
     }
@@ -395,12 +418,17 @@ bool HwbinderGoodixClient::lookup_service(const char* fqname,
     struct flat_binder_object fbo {};
     std::memcpy(&fbo, reply.data() + 4, sizeof(fbo));
     if (fbo.hdr.type != BINDER_TYPE_HANDLE || fbo.handle == 0) {
+        free_buffer(reply_kernel_buf);
         err_msg = "IServiceManager::get: service introuvable (type=" + std::to_string(fbo.hdr.type) +
                   ", handle=" + std::to_string(fbo.handle) + ")";
         return false;
     }
 
-    if (!acquire_handle(fbo.handle)) {
+    // CRITIQUE: BC_INCREFS + BC_ACQUIRE DOIVENT preceder BC_FREE_BUFFER,
+    // sinon le driver binder libere le handle temporaire lors du BC_FREE_BUFFER!
+    bool acquired = acquire_handle(fbo.handle);
+    free_buffer(reply_kernel_buf);
+    if (!acquired) {
         err_msg = "Impossible d'acquerir le handle binder du service Goodix";
         return false;
     }
@@ -453,14 +481,17 @@ HwbinderStatus HwbinderGoodixClient::send_command(uint32_t cmd_id,
     parcel.write_hidl_vec_u8(payload);
 
     std::vector<uint8_t> reply;
+    uint64_t reply_kernel_buf = 0;
     HwbinderStatus st = transact(daemon_handle_, kSendCommandCode, false,
                                  parcel.data(), parcel.offsets(), parcel.buffers_size(),
-                                 &reply);
+                                 &reply, &reply_kernel_buf);
     if (!st.ok) {
+        free_buffer(reply_kernel_buf);
         return st;
     }
 
     if (reply.size() < 8) {
+        free_buffer(reply_kernel_buf);
         st.ok = false;
         st.message = "Reponse sendCommand trop courte (" + std::to_string(reply.size()) + "B)";
         return st;
@@ -469,6 +500,7 @@ HwbinderStatus HwbinderGoodixClient::send_command(uint32_t cmd_id,
     int32_t hidl_status = 0;
     std::memcpy(&hidl_status, reply.data(), 4);
     if (hidl_status != 0) {
+        free_buffer(reply_kernel_buf);
         st.ok = false;
         st.err = hidl_status;
         st.message = "sendCommand status HIDL != 0 (" + std::to_string(hidl_status) + ")";
@@ -477,15 +509,19 @@ HwbinderStatus HwbinderGoodixClient::send_command(uint32_t cmd_id,
 
     std::memcpy(&out_hal_ret, reply.data() + 4, 4);
 
-    if (reply.size() >= 8 + sizeof(HidlBlob)) {
-        HidlBlob vec_hdr {};
-        std::memcpy(&vec_hdr, reply.data() + 8, sizeof(HidlBlob));
-        if (vec_hdr.size > 0 && vec_hdr.size <= 4096 &&
-            reply.size() >= 8 + sizeof(HidlBlob) + vec_hdr.size) {
-            const uint8_t* vec_bytes = reply.data() + 8 + sizeof(HidlBlob);
-            out_reply_vec.assign(vec_bytes, vec_bytes + vec_hdr.size);
+    if (reply.size() >= 8 + sizeof(struct binder_buffer_object)) {
+        struct binder_buffer_object bbo {};
+        std::memcpy(&bbo, reply.data() + 8, sizeof(bbo));
+        if (bbo.hdr.type == BINDER_TYPE_PTR && bbo.buffer != 0 && bbo.length >= sizeof(HidlBlob)) {
+            HidlBlob vec_hdr {};
+            std::memcpy(&vec_hdr, reinterpret_cast<const void*>(bbo.buffer), sizeof(HidlBlob));
+            if (vec_hdr.size > 0 && vec_hdr.size <= 4096 && vec_hdr.ptr != 0) {
+                const uint8_t* vec_bytes = reinterpret_cast<const uint8_t*>(vec_hdr.ptr);
+                out_reply_vec.assign(vec_bytes, vec_bytes + vec_hdr.size);
+            }
         }
     }
+    free_buffer(reply_kernel_buf);
     return st;
 }
 

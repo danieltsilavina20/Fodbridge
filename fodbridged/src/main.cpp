@@ -10,6 +10,11 @@
 #include <string>
 #include <unistd.h>
 
+#define LOG_STDOUT(fmt, ...)                                         \
+    do {                                                             \
+        std::fprintf(stdout, "FODBRIDGE: " fmt "\n", ##__VA_ARGS__); \
+        std::fflush(stdout);                                         \
+    } while (0)
 #ifdef __ANDROID__
 #include <android/log.h>
 #define LOG_TAG "FODBRIDGE"
@@ -26,11 +31,7 @@
         std::fflush(stderr);                                              \
     } while (0)
 #else
-#define LOGI(fmt, ...)                                               \
-    do {                                                             \
-        std::fprintf(stdout, "FODBRIDGE: " fmt "\n", ##__VA_ARGS__); \
-        std::fflush(stdout);                                         \
-    } while (0)
+#define LOGI(fmt, ...) LOG_STDOUT(fmt, ##__VA_ARGS__)
 #define LOGE(fmt, ...)                                                  \
     do {                                                                \
         std::fprintf(stderr, "FODBRIDGE ERR: " fmt "\n", ##__VA_ARGS__); \
@@ -203,14 +204,23 @@ void dispatch_goodix(fod::HwbinderGoodixClient& client,
     }
 
     auto payload = fod::build_cmd_payload(cfg.cmd_id, param, x, y, cfg.payload_fmt);
+    static int hidl_err_count = 0;
 
     if (cfg.hidl_method == HidMethod::TEST_CMD || cfg.hidl_method == HidMethod::BOTH) {
         auto st = client.test_cmd(cfg.cmd_id, payload);
         if (!st.ok) {
-            LOGE("testCmd(%u, %zuB) echec: %s", cfg.cmd_id, payload.size(), st.message.c_str());
+            if (hidl_err_count < 6) {
+                LOGE("testCmd(%u, %zuB) echec: %s", cfg.cmd_id, payload.size(), st.message.c_str());
+            } else if (cfg.verbose) {
+                LOG_STDOUT("ERR testCmd(%u, %zuB) echec: %s", cfg.cmd_id, payload.size(), st.message.c_str());
+            }
+            ++hidl_err_count;
             if (st.dead) client.disconnect();
-        } else if (cfg.verbose) {
-            LOGI("testCmd(%u, %zuB) OK", cfg.cmd_id, payload.size());
+        } else {
+            hidl_err_count = 0;
+            if (cfg.verbose) {
+                LOG_STDOUT("testCmd(%u, %zuB) OK", cfg.cmd_id, payload.size());
+            }
         }
     }
 
@@ -219,11 +229,19 @@ void dispatch_goodix(fod::HwbinderGoodixClient& client,
         std::vector<uint8_t> reply_vec;
         auto st = client.send_command(cfg.cmd_id, payload, hal_ret, reply_vec);
         if (!st.ok) {
-            LOGE("sendCommand(%u, %zuB) echec: %s", cfg.cmd_id, payload.size(), st.message.c_str());
+            if (hidl_err_count < 6) {
+                LOGE("sendCommand(%u, %zuB) echec: %s", cfg.cmd_id, payload.size(), st.message.c_str());
+            } else if (cfg.verbose) {
+                LOG_STDOUT("ERR sendCommand(%u, %zuB) echec: %s", cfg.cmd_id, payload.size(), st.message.c_str());
+            }
+            ++hidl_err_count;
             if (st.dead) client.disconnect();
-        } else if (cfg.verbose) {
-            LOGI("sendCommand(%u, %zuB) OK -> hal_ret=%d reply_bytes=%zu",
-                 cfg.cmd_id, payload.size(), hal_ret, reply_vec.size());
+        } else {
+            hidl_err_count = 0;
+            if (cfg.verbose) {
+                LOG_STDOUT("sendCommand(%u, %zuB) OK -> hal_ret=%d reply_bytes=%zu",
+                           cfg.cmd_id, payload.size(), hal_ret, reply_vec.size());
+            }
         }
     }
 }
@@ -338,6 +356,9 @@ int run_daemon(const Config& cfg) {
          cfg.geom.center_x, cfg.geom.center_y, cfg.geom.radius_px,
          cfg.cmd_id, static_cast<unsigned long long>(cfg.timeout_ms));
 
+    bool has_last_sample = false;
+    fod::FpSample last_sample{};
+
     while (g_running.load()) {
         // Quand IDLE + event fd dispo: blocage 0% CPU (-1 ms), sinon poll 25ms pour surveiller timeout
         const int wait_ms = (!touch.is_open()) ? cfg.poll_interval_ms
@@ -352,8 +373,12 @@ int run_daemon(const Config& cfg) {
         auto sample = fod::read_fp_state(fp_state);
         fod::Transition tr{};
         if (sample) {
-            if (cfg.verbose) {
-                LOGI("fp_state x=%d y=%d state=%d", sample->x, sample->y, sample->state);
+            if (cfg.verbose &&
+                (!has_last_sample || sample->x != last_sample.x ||
+                 sample->y != last_sample.y || sample->state != last_sample.state)) {
+                LOG_STDOUT("fp_state x=%d y=%d state=%d", sample->x, sample->y, sample->state);
+                last_sample = *sample;
+                has_last_sample = true;
             }
             tr = sm.step(*sample, now);
         } else {

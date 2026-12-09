@@ -12,9 +12,12 @@ fi
 
 if [ "$MODE" = "probe" ]; then
     echo "=== Lancement probe (lance un enrolement en parallele si besoin) ==="
+    echo "SELinux context: $(id -Z 2>/dev/null || true)"
     "$BIN" --probe --cmd 10 --verbose
     echo "=== Logcat HAL Goodix ==="
-    logcat -d -t 50 | grep -iE "FODBRIDGE|goodixExtCmd|GF_HAL|FingerprintHal|onAcquired|onEnrollResult"
+    logcat -d | grep -iE "FODBRIDGE|goodixExtCmd|GF_HAL|FingerprintHal|onAcquired|onEnrollResult" | tail -n 60
+    echo "=== Kernel binder / AVC ==="
+    dmesg | grep -iE "binder|avc|goodix|fingerprint" | tail -n 40
 elif [ "$MODE" = "daemon" ]; then
     echo "=== Lancement daemon en avant-plan (Ctrl+C pour arreter proprement) ==="
     "$BIN" --cmd 10 --mode both --param-format u32_3 --radius 160 --verbose
