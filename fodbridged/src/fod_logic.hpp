@@ -72,5 +72,6 @@ std::vector<uint8_t> build_cmd_payload(uint32_t cmd_id,
                                        int32_t y,
                                        PayloadFormat fmt);
 std::optional<PayloadFormat> parse_payload_format(std::string_view name);
+bool contains_udfps_overlay_layer(std::string_view sf_list_output);
 
 }  // namespace fod

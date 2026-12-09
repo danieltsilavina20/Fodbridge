@@ -53,7 +53,14 @@ private:
     std::string dev_path_;
 };
 
+enum class UdfpsOverlayState {
+    ACTIVE = 0,
+    INACTIVE,
+    UNAVAILABLE,
+};
+
 uint64_t monotonic_ms();
 std::optional<FpSample> read_fp_state(const SysfsHandle& handle);
+UdfpsOverlayState check_udfps_overlay_active(int timeout_ms = 120);
 
 }  // namespace fod

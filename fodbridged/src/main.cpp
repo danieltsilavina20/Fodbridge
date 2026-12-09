@@ -63,10 +63,11 @@ struct Config {
     bool probe_mode = false;
     bool dry_run = false;
     bool hbm_only = false;
+    bool require_udfps = true;
     bool verbose = false;
 
     uint32_t cmd_id = 10;
-    uint32_t tx_code = 4;
+    uint32_t tx_code = fod::HwbinderGoodixClient::kDefaultSendCommandTxCode;
     uint32_t down_param = 1;
     uint32_t up_param = 0;
     fod::PayloadFormat payload_fmt = fod::PayloadFormat::U32_3;
@@ -98,6 +99,8 @@ void print_usage(const char* argv0) {
         "  --center <x,y>        Centre capteur FOD (defaut: 540,1810)\n"
         "  --radius <px>         Rayon tolerance en px, 0=tout accepter (defaut: 160)\n"
         "  --timeout <ms>        Timeout securite HBM (defaut: 5000)\n"
+        "  --require-udfps       Exige UdfpsControllerOverlay actif avant HBM (defaut: actif)\n"
+        "  --no-udfps-check      Desactive la verification SurfaceFlinger (force HBM sur toute touche)\n"
         "  --hbm-only            N'envoie pas de HIDL, pilote seulement /sys/.../hbm\n"
         "  --dry-run             N'ecrit pas dans hbm et n'envoie pas de HIDL\n"
         "  --verbose             Log detaille de chaque lecture\n"
@@ -126,6 +129,10 @@ bool parse_args(int argc, char** argv, Config& cfg) {
         } else if (arg == "--hbm-only") {
             cfg.hbm_only = true;
             cfg.hidl_method = HidMethod::NONE;
+        } else if (arg == "--require-udfps") {
+            cfg.require_udfps = true;
+        } else if (arg == "--no-udfps-check") {
+            cfg.require_udfps = false;
         } else if (arg == "--verbose" || arg == "-v") {
             cfg.verbose = true;
         } else if (arg == "--cmd") {
@@ -391,13 +398,16 @@ int run_daemon(const Config& cfg) {
     }
 
     fod::FodStateMachine sm(cfg.geom, cfg.timeout_ms);
-    LOGI("Daemon pret (center=%d,%d radius=%d cmd=%u tx=%u mode=%d timeout=%llums)",
+    LOGI("Daemon pret (center=%d,%d radius=%d cmd=%u tx=%u mode=%d require_udfps=%d timeout=%llums)",
          cfg.geom.center_x, cfg.geom.center_y, cfg.geom.radius_px,
          cfg.cmd_id, cfg.tx_code, static_cast<int>(cfg.hidl_method),
+         cfg.require_udfps ? 1 : 0,
          static_cast<unsigned long long>(cfg.timeout_ms));
 
     bool has_last_sample = false;
     fod::FpSample last_sample{};
+    bool session_active = false;
+    bool logged_udfps_unavail = false;
 
     while (g_running.load()) {
         // Quand IDLE + event fd dispo: blocage 0% CPU (-1 ms), sinon poll 25ms pour surveiller timeout
@@ -426,6 +436,25 @@ int run_daemon(const Config& cfg) {
         }
 
         if (tr.action == fod::Action::SEND_DOWN) {
+            if (cfg.require_udfps) {
+                auto ustate = fod::check_udfps_overlay_active(120);
+                if (ustate == fod::UdfpsOverlayState::INACTIVE) {
+                    if (cfg.verbose) {
+                        LOG_STDOUT("Touche x=%d y=%d ignoree (overlay UDFPS absent)", tr.x, tr.y);
+                    }
+                    session_active = false;
+                    continue;
+                }
+                if (ustate == fod::UdfpsOverlayState::UNAVAILABLE) {
+                    if (!logged_udfps_unavail) {
+                        LOGE("Verification SurfaceFlinger indisponible (utilise --no-udfps-check pour forcer)");
+                        logged_udfps_unavail = true;
+                    }
+                    session_active = false;
+                    continue;
+                }
+            }
+            session_active = true;
             LOGI("DOWN x=%d y=%d -> HBM 1 + cmd=%u,%u", tr.x, tr.y, cfg.cmd_id, cfg.down_param);
             if (!cfg.dry_run) {
                 (void)hbm.write_text("1");
@@ -440,6 +469,10 @@ int run_daemon(const Config& cfg) {
                 LOG_STDOUT("fod_ui apres DOWN = %s", ui_clean.c_str());
             }
         } else if (tr.action == fod::Action::SEND_UP || tr.action == fod::Action::TIMEOUT_UP) {
+            if (!session_active) {
+                continue;
+            }
+            session_active = false;
             LOGI("%s -> HBM 0 + cmd=%u,%u",
                  tr.action == fod::Action::TIMEOUT_UP ? "TIMEOUT" : "UP",
                  cfg.cmd_id, cfg.up_param);
@@ -450,7 +483,7 @@ int run_daemon(const Config& cfg) {
         }
     }
 
-    if (sm.state() == fod::State::PRESSED) {
+    if (session_active) {
         dispatch_goodix(client, cfg, cfg.up_param, 0, 0);
     }
     if (!cfg.dry_run && hbm.is_open()) {

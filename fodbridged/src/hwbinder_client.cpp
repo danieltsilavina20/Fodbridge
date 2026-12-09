@@ -17,9 +17,8 @@ constexpr const char* kServiceManagerIface = "android.hidl.manager@1.0::IService
 constexpr const char* kGoodixDaemonFqName = "vendor.goodix.hardware.biometrics.fingerprint@2.1::IGoodixFingerprintDaemon";
 constexpr const char* kGoodixInstance = "default";
 
-constexpr uint32_t kSmGetCode = 1;       // IServiceManager::get
-constexpr uint32_t kTestCmdCode = 3;     // IGoodixFingerprintDaemon::testCmd
-constexpr uint32_t kSendCommandCode = 4; // IGoodixFingerprintDaemon::sendCommand
+constexpr uint32_t kSmGetCode = 1;   // IServiceManager::get
+constexpr uint32_t kTestCmdCode = 3; // IGoodixFingerprintDaemon::testCmd
 
 constexpr uint32_t kTfOneWay = 0x01;
 

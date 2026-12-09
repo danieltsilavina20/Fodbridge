@@ -108,6 +108,14 @@ void test_payload_builder() {
     assert(u32_4[0] == 10 && u32_4[4] == 1);
 }
 
+void test_udfps_overlay_matcher() {
+    assert(contains_udfps_overlay_layer("SurfaceView[UdfpsControllerOverlay]#123\n"));
+    assert(contains_udfps_overlay_layer("UdfpsTouchOverlay#45\n"));
+    assert(contains_udfps_overlay_layer("BiometricPrompt#12\n"));
+    assert(!contains_udfps_overlay_layer("com.android.chrome/com.google.android.apps.chrome.Main#99\n"));
+    assert(!contains_udfps_overlay_layer(""));
+}
+
 }  // namespace
 
 int main() {
@@ -115,6 +123,7 @@ int main() {
     test_geometry();
     test_state_machine_debounce_and_timeout();
     test_payload_builder();
+    test_udfps_overlay_matcher();
     std::cout << "All fod_logic unit tests passed.\n";
     return 0;
 }

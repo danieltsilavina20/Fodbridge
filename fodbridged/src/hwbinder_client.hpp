@@ -31,11 +31,12 @@ public:
     HwbinderStatus test_cmd(uint32_t cmd_id, const std::vector<uint8_t>& payload);
 
     // IGoodixFingerprintDaemon@2.1::sendCommand (transaction code 4 par defaut, sync)
+    static constexpr uint32_t kDefaultSendCommandTxCode = 4;
     HwbinderStatus send_command(uint32_t cmd_id,
                                 const std::vector<uint8_t>& payload,
                                 int32_t& out_hal_ret,
                                 std::vector<uint8_t>& out_reply_vec,
-                                uint32_t tx_code = 4);
+                                uint32_t tx_code = kDefaultSendCommandTxCode);
 
 private:
     int fd_ = -1;

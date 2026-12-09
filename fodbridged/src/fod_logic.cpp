@@ -174,4 +174,10 @@ std::optional<PayloadFormat> parse_payload_format(std::string_view name) {
     return std::nullopt;
 }
 
+bool contains_udfps_overlay_layer(std::string_view sf_list_output) {
+    return sf_list_output.find("UdfpsControllerOverlay") != std::string_view::npos ||
+           sf_list_output.find("UdfpsTouchOverlay") != std::string_view::npos ||
+           sf_list_output.find("BiometricPrompt") != std::string_view::npos;
+}
+
 }  // namespace fod
