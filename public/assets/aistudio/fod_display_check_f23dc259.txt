@@ -1,0 +1,113 @@
+=== 1. NOEUDS DISPLAY ===
+total 0
+drwxr-xr-x    3 root   root      0 Dec  9 10:46 .
+drwxr-xr-x  367 root   root      0 Apr  4  1972 ..
+-rw-rw----.   1 system system 4096 Apr  4  1972 doze_mode
+-rw-r--r--    1 root   root   4096 Dec  9 10:46 doze_status
+lrwxrwxrwx    1 root   root      0 Dec  9 10:46 driver -> ../../../../bus/platform/drivers/msm-dsi-display
+-rw-r--r--    1 root   root   4096 Dec  9 10:46 driver_override
+-rw-r--r--    1 root   root   4096 Dec  9 10:46 dynamic_dsi_clock
+-r--r--r--.   1 system system 4096 Apr  4  1972 fod_ui
+-rw-rw----.   1 system system 4096 Dec  9 10:32 hbm
+-r--r--r--    1 root   root   4096 Dec  9 10:46 modalias
+lrwxrwxrwx    1 root   root      0 Dec  9 10:46 of_node -> ../../../../firmware/devicetree/base/soc/qcom,dsi-display
+drwxr-xr-x    2 root   root      0 Dec  9 10:46 power
+lrwxrwxrwx    1 root   root      0 Dec  9 10:46 subsystem -> ../../../../bus/platform
+-rw-r--r--    1 root   root   4096 Dec  9 10:46 uevent
+total 0
+drwxr-xr-x  3 root root    0 Dec  9 10:46 .
+drwxr-xr-x  7 root root    0 Apr  4  1972 ..
+lrwxrwxrwx  1 root root    0 Dec  9 10:46 device -> ../../card0
+-r--r--r--  1 root root 4096 Dec  9 10:46 dpms
+-r--r--r--  1 root root    0 Dec  9 10:46 edid
+-r--r--r--  1 root root 4096 Dec  9 10:46 enabled
+-r--r--r--. 1 root root 4096 Apr  4  1972 modes
+-r--r--r--. 1 root root 4096 Apr  4  1972 panel_info
+drwxr-xr-x  2 root root    0 Dec  9 10:46 power
+-rw-r--r--. 1 root root 4096 Dec  9 09:46 status
+lrwxrwxrwx  1 root root    0 Dec  9 10:46 subsystem -> ../../../../../../../class/drm
+-rw-r--r--  1 root root 4096 Dec  9 10:46 uevent
+=== 2. PROPS FOD / HBM / UDFPS ===
+[init.svc.vendor.fingerprint-default]: [running]
+[init.svc_debug_pid.vendor.fingerprint-default]: [27413]
+[persist.sys.hbmservice_file]: [/sys/class/backlight/panel0-backlight/hbm_mode]
+[persist.sys.udfps.custom]: [false]
+[persist.vendor.fingerprint.sensor_location]: [540|1810|95]
+[persist.vendor.fingerprint.type]: [udfps_optical]
+[persist.vendor.sys.fp.fod.large_field]: [0]
+[persist.vendor.sys.fp.vendor]: [goodix_fod]
+[ro.bootimage.build.fingerprint]: [google/mustang_beta/mustang:CANARY/ZP11.260515.009/15513807:user/release-keys]
+[ro.boottime.vendor.fingerprint-default]: [14876311584]
+[ro.build.fingerprint]: [google/mustang_beta/mustang:CANARY/ZP11.260515.009/15513807:user/release-keys]
+[ro.build.version.preview_sdk_fingerprint]: [REL]
+[ro.hardware.fp.udfps]: [true]
+[ro.odm.build.fingerprint]: [google/mustang_beta/mustang:CANARY/ZP11.260515.009/15513807:user/release-keys]
+[ro.product.build.fingerprint]: [google/mustang_beta/mustang:CANARY/ZP11.260515.009/15513807:user/release-keys]
+[ro.system.build.fingerprint]: [google/mustang_beta/mustang:CANARY/ZP11.260515.009/15513807:user/release-keys]
+[ro.system_ext.build.fingerprint]: [google/mustang_beta/mustang:CANARY/ZP11.260515.009/15513807:user/release-keys]
+[ro.vendor.build.fingerprint]: [google/mustang_beta/mustang:CANARY/ZP11.260515.009/15513807:user/release-keys]
+[ro.vendor_dlkm.build.fingerprint]: [google/mustang_beta/mustang:CANARY/ZP11.260515.009/15513807:user/release-keys]
+[sys.init.updatable_crashing_process_name]: [vendor.fingerprint-default]
+=== 3. BINAIRES VENDOR AVEC fod_ui ===
+/vendor/lib64/libudfpshandler.so
+=== 4. STRINGS COMPOSER / SDM ===
+_ZN3sdm10HWCSession4InitEv
+_ZN3sdm10HWCSession25InitSupportedDisplaySlotsEv
+_ZN3sdm10HWCSession6DeinitEv
+_ZN3sdm10HWCSession29InitSupportedNullDisplaySlotsEv
+uevent_init
+_ZN8qService8QService4initEv
+pthread_mutex_init
+pthread_condattr_init
+pthread_cond_init
+_ZN3sdm12HWCColorMode4InitEv
+_ZN3sdm12HWCColorMode6DeInitEv
+_ZN3sdm10HWCDisplay4InitEv
+_ZN3sdm10HWCDisplay6DeinitEv
+_ZN3sdm10HWCDisplay19SanitizeRefreshRateEj
+_ZNSt3__18ios_base4initEPv
+_ZN3sdm17HWCDisplayBuiltIn13PMICInterface4InitEv
+_ZN3sdm17HWCDisplayBuiltIn13PMICInterface6DeinitEv
+_ZN3sdm17HWCDisplayBuiltIn4InitEv
+_ZN3sdm17HWCDisplayBuiltIn6DeinitEv
+_ZN3sdm7CPUHint4InitEPNS_15HWCDebugHandlerE
+_ZN3sdm19HWCDisplayPluggable4InitEv
+_ZN3sdm23HWCDisplayPluggableTest4InitEv
+_ZN3sdm23HWCDisplayPluggableTest6DeinitEv
+_ZN3sdm23HWCDisplayPluggableTest9InitLayerEPNS_5LayerE
+_ZN3sdm23HWCDisplayPluggableTest11DeinitLayerEPNS_5LayerE
+_ZN3sdm17HWCDisplayVirtual4InitEv
+_ZN3sdm17HWCDisplayVirtual6DeinitEv
+_ZN3sdm11DisplayNull4InitEv
+_ZN7gralloc19GetCustomDimensionsEP16private_handle_tPiS2_
+_ZN7gralloc26GetBufferSizeAndDimensionsERKNS_10BufferInfoEPjS3_S3_
+native_handle_init
+HWCSession::%s: is_hdr_display_ is not initialized for display %d!! Reporting it as HDR not supported
+HWCDisplayBuiltIn::%s: Buffer dimensions should not be less than FB resolution
+HWCDisplayVirtual::%s: Failed to initialize virtual display
+QDCMDiagInit
+HWCSession::%s: Display core de-initialization failed. Error = %d
+InitSupportedNullDisplaySlots
+HWCSession::%s: color_mgr_ not initialized.
+InitSupportedDisplaySlots
+HWCDisplayPluggableTest::%s: HWCDisplayPluggableTest::Init  status = %d 
+DeinitLayer
+QDCMDiagDeInit
+Init
+HWCToneMapper::%s: Invalid Lut Entries or lut dimension = %d
+HWCColorManager::%s: Successfully loaded %s and %s and diag_init'ed
+HWCSession::%s: Failed to init uevent with err %d
+Deinit
+HWCDisplayPluggable::%s: Invalid mixer dimensions (%d, %d)
+HWCSession::%s: Primary display is not initialized
+InitLayer
+HWCDisplayBuiltIn::%s: Buffer dimensions should not be less than panel resolution
+HWCSession::%s: core_intf_ not initialized.
+.init_array
+_ZN3sdm11DispFeature4InitEjib
+_ZN3sdm20QdcmHostCacheStorage4InitEv
+_ZN3sdm22QdcmMobileCacheStorage4InitEv
+_ZN3sdm6PccLut4InitEi
+_ZN3sdm8DispMode4InitENS_11UserFeatureENS_8ModeInfoE
+_ZN3sdm9DispModes4InitENS_8ModeTypeEii
+_ZN3sdm11XmlDatabase4InitENS_8FileTypeEPKc

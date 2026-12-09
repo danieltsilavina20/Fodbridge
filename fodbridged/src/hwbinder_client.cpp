@@ -460,15 +460,32 @@ HwbinderStatus HwbinderGoodixClient::test_cmd(uint32_t cmd_id, const std::vector
     parcel.write_u32(cmd_id);
     parcel.write_hidl_vec_u8(payload);
 
-    return transact(daemon_handle_, kTestCmdCode, true,
-                    parcel.data(), parcel.offsets(), parcel.buffers_size(),
-                    nullptr);
+    std::vector<uint8_t> reply;
+    uint64_t reply_kernel_buf = 0;
+    HwbinderStatus st = transact(daemon_handle_, kTestCmdCode, false,
+                                 parcel.data(), parcel.offsets(), parcel.buffers_size(),
+                                 &reply, &reply_kernel_buf);
+    free_buffer(reply_kernel_buf);
+    if (!st.ok) {
+        return st;
+    }
+    if (reply.size() >= 4) {
+        int32_t hidl_status = 0;
+        std::memcpy(&hidl_status, reply.data(), 4);
+        if (hidl_status != 0) {
+            st.ok = false;
+            st.err = hidl_status;
+            st.message = "testCmd status HIDL != 0 (" + std::to_string(hidl_status) + ")";
+        }
+    }
+    return st;
 }
 
 HwbinderStatus HwbinderGoodixClient::send_command(uint32_t cmd_id,
                                                   const std::vector<uint8_t>& payload,
                                                   int32_t& out_hal_ret,
-                                                  std::vector<uint8_t>& out_reply_vec) {
+                                                  std::vector<uint8_t>& out_reply_vec,
+                                                  uint32_t tx_code) {
     out_hal_ret = -1;
     out_reply_vec.clear();
     if (!is_connected()) {
@@ -482,7 +499,7 @@ HwbinderStatus HwbinderGoodixClient::send_command(uint32_t cmd_id,
 
     std::vector<uint8_t> reply;
     uint64_t reply_kernel_buf = 0;
-    HwbinderStatus st = transact(daemon_handle_, kSendCommandCode, false,
+    HwbinderStatus st = transact(daemon_handle_, tx_code, false,
                                  parcel.data(), parcel.offsets(), parcel.buffers_size(),
                                  &reply, &reply_kernel_buf);
     if (!st.ok) {
@@ -490,7 +507,7 @@ HwbinderStatus HwbinderGoodixClient::send_command(uint32_t cmd_id,
         return st;
     }
 
-    if (reply.size() < 8) {
+    if (reply.size() < 4) {
         free_buffer(reply_kernel_buf);
         st.ok = false;
         st.message = "Reponse sendCommand trop courte (" + std::to_string(reply.size()) + "B)";
@@ -507,7 +524,11 @@ HwbinderStatus HwbinderGoodixClient::send_command(uint32_t cmd_id,
         return st;
     }
 
-    std::memcpy(&out_hal_ret, reply.data() + 4, 4);
+    if (reply.size() >= 8) {
+        std::memcpy(&out_hal_ret, reply.data() + 4, 4);
+    } else {
+        out_hal_ret = 0;
+    }
 
     if (reply.size() >= 8 + sizeof(struct binder_buffer_object)) {
         struct binder_buffer_object bbo {};

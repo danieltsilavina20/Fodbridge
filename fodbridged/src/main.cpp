@@ -66,10 +66,11 @@ struct Config {
     bool verbose = false;
 
     uint32_t cmd_id = 10;
+    uint32_t tx_code = 4;
     uint32_t down_param = 1;
     uint32_t up_param = 0;
     fod::PayloadFormat payload_fmt = fod::PayloadFormat::U32_3;
-    HidMethod hidl_method = HidMethod::BOTH;
+    HidMethod hidl_method = HidMethod::SEND_CMD;
 
     fod::FodGeometry geom{};
     uint64_t timeout_ms = 5000;
@@ -87,11 +88,12 @@ void print_usage(const char* argv0) {
         "\n"
         "Modes:\n"
         "  (defaut)              Lance le daemon event-driven (poll fts + fp_state + HBM + HIDL)\n"
-        "  --probe               Mode diagnostic rapide: connecte hwbinder, teste HBM & commandes HIDL\n"
+        "  --probe               Mode diagnostic rapide: connecte hwbinder, teste HBM & HIDL selon --mode\n"
         "\n"
         "Options:\n"
         "  --cmd <id>            cmdId HIDL (defaut: 10)\n"
-        "  --mode <m>            testcmd | sendcmd | both | none (defaut: both)\n"
+        "  --tx-code <n>         Code transaction HIDL pour sendCommand (defaut: 4)\n"
+        "  --mode <m>            sendcmd | testcmd | both | none (defaut: sendcmd)\n"
         "  --param-format <fmt>  empty | u8_1 | u32_1 | u32_3 | u32_4 (defaut: u32_3)\n"
         "  --center <x,y>        Centre capteur FOD (defaut: 540,1810)\n"
         "  --radius <px>         Rayon tolerance en px, 0=tout accepter (defaut: 160)\n"
@@ -130,6 +132,10 @@ bool parse_args(int argc, char** argv, Config& cfg) {
             const char* v = need_val("--cmd");
             if (!v) return false;
             cfg.cmd_id = static_cast<uint32_t>(std::strtoul(v, nullptr, 0));
+        } else if (arg == "--tx-code") {
+            const char* v = need_val("--tx-code");
+            if (!v) return false;
+            cfg.tx_code = static_cast<uint32_t>(std::strtoul(v, nullptr, 0));
         } else if (arg == "--mode") {
             const char* v = need_val("--mode");
             if (!v) return false;
@@ -227,20 +233,22 @@ void dispatch_goodix(fod::HwbinderGoodixClient& client,
     if (cfg.hidl_method == HidMethod::SEND_CMD || cfg.hidl_method == HidMethod::BOTH) {
         int32_t hal_ret = -1;
         std::vector<uint8_t> reply_vec;
-        auto st = client.send_command(cfg.cmd_id, payload, hal_ret, reply_vec);
+        auto st = client.send_command(cfg.cmd_id, payload, hal_ret, reply_vec, cfg.tx_code);
         if (!st.ok) {
             if (hidl_err_count < 6) {
-                LOGE("sendCommand(%u, %zuB) echec: %s", cfg.cmd_id, payload.size(), st.message.c_str());
+                LOGE("sendCommand(%u, %zuB, tx=%u) echec: %s",
+                     cfg.cmd_id, payload.size(), cfg.tx_code, st.message.c_str());
             } else if (cfg.verbose) {
-                LOG_STDOUT("ERR sendCommand(%u, %zuB) echec: %s", cfg.cmd_id, payload.size(), st.message.c_str());
+                LOG_STDOUT("ERR sendCommand(%u, %zuB, tx=%u) echec: %s",
+                           cfg.cmd_id, payload.size(), cfg.tx_code, st.message.c_str());
             }
             ++hidl_err_count;
             if (st.dead) client.disconnect();
         } else {
             hidl_err_count = 0;
             if (cfg.verbose) {
-                LOG_STDOUT("sendCommand(%u, %zuB) OK -> hal_ret=%d reply_bytes=%zu",
-                           cfg.cmd_id, payload.size(), hal_ret, reply_vec.size());
+                LOG_STDOUT("sendCommand(%u, %zuB, tx=%u) OK -> hal_ret=%d reply_bytes=%zu",
+                           cfg.cmd_id, payload.size(), cfg.tx_code, hal_ret, reply_vec.size());
             }
         }
     }
@@ -289,6 +297,11 @@ int run_probe(const Config& cfg) {
         LOGE("Tactile fts non ouvert: %s", err.c_str());
     }
 
+    if (cfg.hidl_method == HidMethod::NONE) {
+        LOGI("HIDL ignore (--hbm-only / --mode none)");
+        return 0;
+    }
+
     fod::HwbinderGoodixClient client;
     if (!client.connect(err)) {
         LOGE("hwbinder connect echec: %s", err.c_str());
@@ -299,24 +312,47 @@ int run_probe(const Config& cfg) {
 
     const fod::PayloadFormat formats[] = {
         fod::PayloadFormat::U32_3,
+        fod::PayloadFormat::U32_4,
         fod::PayloadFormat::U32_1,
         fod::PayloadFormat::U8_1,
         fod::PayloadFormat::EMPTY,
     };
-    const char* fmt_names[] = {"u32_3", "u32_1", "u8_1", "empty"};
+    const char* fmt_names[] = {"u32_3", "u32_4", "u32_1", "u8_1", "empty"};
+    const bool do_test = (cfg.hidl_method == HidMethod::TEST_CMD || cfg.hidl_method == HidMethod::BOTH);
+    const bool do_send = (cfg.hidl_method == HidMethod::SEND_CMD || cfg.hidl_method == HidMethod::BOTH);
 
-    for (size_t i = 0; i < 4; ++i) {
+    for (size_t i = 0; i < 5; ++i) {
+        if (!client.is_connected()) {
+            ::usleep(300000);
+            if (!client.connect(err)) {
+                LOGE("Reconnexion hwbinder echouee apres crash HAL: %s", err.c_str());
+                break;
+            }
+        }
         auto payload = fod::build_cmd_payload(
             cfg.cmd_id, cfg.down_param, cfg.geom.center_x, cfg.geom.center_y, formats[i]);
-        auto st_t = client.test_cmd(cfg.cmd_id, payload);
+
+        std::string test_str = "skip";
+        if (do_test) {
+            auto st_t = client.test_cmd(cfg.cmd_id, payload);
+            test_str = st_t.ok ? "OK" : st_t.message;
+            if (st_t.dead) client.disconnect();
+        }
+
+        std::string send_str = "skip";
         int32_t ret = -1;
         std::vector<uint8_t> rvec;
-        auto st_s = client.send_command(cfg.cmd_id, payload, ret, rvec);
-        LOGI("Probe cmd=%u fmt=%s (%zuB) -> testCmd:%s | sendCommand:%s (ret=%d, reply=%zuB)",
-             cfg.cmd_id, fmt_names[i], payload.size(),
-             st_t.ok ? "OK" : st_t.message.c_str(),
-             st_s.ok ? "OK" : st_s.message.c_str(),
-             ret, rvec.size());
+        if (do_send && client.is_connected()) {
+            auto st_s = client.send_command(cfg.cmd_id, payload, ret, rvec, cfg.tx_code);
+            send_str = st_s.ok ? "OK" : st_s.message;
+            if (st_s.dead) client.disconnect();
+        }
+
+        auto ui_after = fod_ui.read_text();
+        LOGI("Probe cmd=%u tx=%u fmt=%s (%zuB) -> testCmd:%s | sendCommand:%s (ret=%d, reply=%zuB) fod_ui=%s",
+             cfg.cmd_id, cfg.tx_code, fmt_names[i], payload.size(),
+             test_str.c_str(), send_str.c_str(), ret, rvec.size(),
+             ui_after ? ui_after->c_str() : "?");
     }
 
     LOGI("Probe termine. Verifie logcat -d | grep -iE 'goodixExtCmd|GF_HAL|FingerprintHal'");
@@ -324,7 +360,7 @@ int run_probe(const Config& cfg) {
 }
 
 int run_daemon(const Config& cfg) {
-    fod::SysfsHandle fp_state, hbm;
+    fod::SysfsHandle fp_state, hbm, fod_ui;
     std::string err;
 
     if (!fp_state.open_ro(cfg.fp_state_path, err)) {
@@ -334,6 +370,9 @@ int run_daemon(const Config& cfg) {
     if (!cfg.dry_run && !hbm.open_rw(cfg.hbm_path, err)) {
         LOGE("Echec ouverture hbm: %s", err.c_str());
         return 1;
+    }
+    if (cfg.verbose) {
+        (void)fod_ui.open_ro(cfg.fod_ui_path, err);
     }
 
     fod::TouchEventWatcher touch;
@@ -352,9 +391,10 @@ int run_daemon(const Config& cfg) {
     }
 
     fod::FodStateMachine sm(cfg.geom, cfg.timeout_ms);
-    LOGI("Daemon pret (center=%d,%d radius=%d cmd=%u timeout=%llums)",
+    LOGI("Daemon pret (center=%d,%d radius=%d cmd=%u tx=%u mode=%d timeout=%llums)",
          cfg.geom.center_x, cfg.geom.center_y, cfg.geom.radius_px,
-         cfg.cmd_id, static_cast<unsigned long long>(cfg.timeout_ms));
+         cfg.cmd_id, cfg.tx_code, static_cast<int>(cfg.hidl_method),
+         static_cast<unsigned long long>(cfg.timeout_ms));
 
     bool has_last_sample = false;
     fod::FpSample last_sample{};
@@ -391,6 +431,14 @@ int run_daemon(const Config& cfg) {
                 (void)hbm.write_text("1");
             }
             dispatch_goodix(client, cfg, cfg.down_param, tr.x, tr.y);
+            if (cfg.verbose && fod_ui.is_open()) {
+                auto ui_now = fod_ui.read_text();
+                std::string ui_clean = ui_now ? *ui_now : "?";
+                while (!ui_clean.empty() && (ui_clean.back() == '\n' || ui_clean.back() == '\r')) {
+                    ui_clean.pop_back();
+                }
+                LOG_STDOUT("fod_ui apres DOWN = %s", ui_clean.c_str());
+            }
         } else if (tr.action == fod::Action::SEND_UP || tr.action == fod::Action::TIMEOUT_UP) {
             LOGI("%s -> HBM 0 + cmd=%u,%u",
                  tr.action == fod::Action::TIMEOUT_UP ? "TIMEOUT" : "UP",

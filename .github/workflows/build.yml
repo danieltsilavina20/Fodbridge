@@ -44,11 +44,14 @@ jobs:
 
       - name: Package release bundle
         run: |
-          mkdir -p dist
+          mkdir -p dist/system/bin
+          cp -r fodbridged/deploy/system/. dist/system/
           cp fodbridged/build/arm64-v8a/fodbridged dist/fodbridged
+          cp fodbridged/build/arm64-v8a/fodbridged dist/system/bin/fodbridged
           cp fodbridged/deploy/fodbridge.rc dist/fodbridge.rc
           cp fodbridged/deploy/magisk-test.sh dist/magisk-test.sh
-          chmod +x dist/fodbridged dist/magisk-test.sh
+          cp fodbridged/deploy/INSTALL_SYSTEM_ONLY.txt dist/INSTALL_SYSTEM_ONLY.txt
+          chmod +x dist/fodbridged dist/system/bin/fodbridged dist/magisk-test.sh
           sha256sum dist/fodbridged > dist/fodbridged.sha256
 
       - name: Upload fodbridged artifact

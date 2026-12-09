@@ -1,0 +1,39 @@
+INTEGRATION SYSTEM-ONLY DANS LA GSI DEBALEE (tucana / Lunaris AOSP)
+====================================================================
+
+IMPORTANT : Tester d'abord le binaire en direct sous /data/local/tmp
+avec `magisk-test.sh` AVANT de repacker `system.img`, afin de confirmer
+les bons parametres sur l'appareil.
+
+1. Fichiers a placer dans le dossier de la GSI deballee (`system/`) :
+
+   - `dist/system/bin/fodbridged`
+     -> `<GSI>/system/bin/fodbridged`
+     Permissions : 0755 (root:shell)
+     Contexte file_contexts : `/system/bin/fodbridged u:object_r:system_file:s0`
+     (ou `hal_fingerprint_default_exec` si defini dans plat/system_ext_file_contexts)
+
+   - `dist/system/etc/init/fodbridge.rc`
+     -> `<GSI>/system/etc/init/fodbridge.rc`
+     Permissions : 0644 (root:root)
+
+   - `dist/system/etc/init/android.hardware.biometrics.fingerprint@2.1-service.oppo.rc`
+     -> `<GSI>/system/etc/init/android.hardware.biometrics.fingerprint@2.1-service.oppo.rc`
+     Permissions : 0644 (root:root)
+
+   - `dist/system/etc/init/android.hardware.biometrics.fingerprint@2.1-service.oplus.rc`
+     -> `<GSI>/system/etc/init/android.hardware.biometrics.fingerprint@2.1-service.oplus.rc`
+     Permissions : 0644 (root:root)
+
+2. Regles SELinux CIL (NE PAS ECRASER le fichier existant) :
+
+   Ajouter les lignes de `dist/system/system_ext/etc/selinux/system_ext_sepolicy_append.cil`
+   a la fin de :
+     `<GSI>/system/system_ext/etc/selinux/system_ext_sepolicy.cil`
+
+   (Ne jamais passer SELinux en permissive global.)
+
+3. Repack & Flash :
+
+   - Repack `system.img` avec les permissions/contextes preserves
+   - Flash uniquement `system` (aucune modification de `vendor`, `boot`, `framework` ou APK)

@@ -1,0 +1,6 @@
+; Regles CIL minimales a AJOUTER a la fin de :
+;   <GSI_UNPACK>/system/system_ext/etc/selinux/system_ext_sepolicy.cil
+; (Ne pas ecraser le fichier d'origine, uniquement ajouter ces lignes)
+
+(allow tee unlabeled (dir (search)))
+(allow hal_fingerprint_default default_android_hwservice (hwservice_manager (find)))

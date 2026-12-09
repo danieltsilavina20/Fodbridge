@@ -1,0 +1,889 @@
+
+FODBRIDGE: fp_state x=558 y=1752 state=1
+FODBRIDGE: fp_state x=558 y=1752 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=535 y=1732 state=1
+FODBRIDGE: DOWN x=535 y=1732 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=539 y=1745 state=1
+FODBRIDGE: fp_state x=541 y=1747 state=1
+FODBRIDGE: fp_state x=542 y=1748 state=1
+FODBRIDGE: fp_state x=543 y=1750 state=1
+FODBRIDGE: fp_state x=544 y=1751 state=1
+FODBRIDGE: fp_state x=545 y=1752 state=1
+FODBRIDGE: fp_state x=547 y=1753 state=1
+FODBRIDGE: fp_state x=549 y=1753 state=1
+FODBRIDGE: fp_state x=549 y=1754 state=1
+FODBRIDGE: fp_state x=550 y=1753 state=1
+FODBRIDGE: fp_state x=536 y=1740 state=1
+FODBRIDGE: fp_state x=531 y=1735 state=1
+FODBRIDGE: fp_state x=528 y=1732 state=1
+FODBRIDGE: fp_state x=526 y=1731 state=1
+FODBRIDGE: fp_state x=523 y=1729 state=1
+FODBRIDGE: fp_state x=521 y=1727 state=1
+FODBRIDGE: fp_state x=519 y=1726 state=1
+FODBRIDGE: fp_state x=531 y=1733 state=1
+FODBRIDGE: fp_state x=526 y=1723 state=1
+FODBRIDGE: fp_state x=528 y=1720 state=1
+FODBRIDGE: fp_state x=527 y=1715 state=1
+FODBRIDGE: fp_state x=527 y=1710 state=1
+FODBRIDGE: fp_state x=527 y=1710 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=529 y=1730 state=1
+FODBRIDGE: DOWN x=529 y=1730 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=533 y=1741 state=1
+FODBRIDGE: fp_state x=530 y=1740 state=1
+FODBRIDGE: fp_state x=530 y=1739 state=1
+FODBRIDGE: fp_state x=529 y=1738 state=1
+FODBRIDGE: fp_state x=527 y=1737 state=1
+FODBRIDGE: fp_state x=528 y=1736 state=1
+FODBRIDGE: fp_state x=526 y=1735 state=1
+FODBRIDGE: fp_state x=524 y=1732 state=1
+FODBRIDGE: fp_state x=522 y=1730 state=1
+FODBRIDGE: fp_state x=521 y=1728 state=1
+FODBRIDGE: fp_state x=521 y=1727 state=1
+FODBRIDGE: fp_state x=518 y=1725 state=1
+FODBRIDGE: fp_state x=516 y=1723 state=1
+FODBRIDGE: fp_state x=515 y=1722 state=1
+FODBRIDGE: fp_state x=514 y=1721 state=1
+FODBRIDGE: fp_state x=515 y=1721 state=1
+FODBRIDGE: fp_state x=523 y=1732 state=1
+FODBRIDGE: fp_state x=523 y=1733 state=1
+FODBRIDGE: fp_state x=524 y=1735 state=1
+FODBRIDGE: fp_state x=526 y=1737 state=1
+FODBRIDGE: fp_state x=524 y=1736 state=1
+FODBRIDGE: fp_state x=526 y=1737 state=1
+FODBRIDGE: fp_state x=525 y=1738 state=1
+FODBRIDGE: fp_state x=526 y=1739 state=1
+FODBRIDGE: fp_state x=527 y=1741 state=1
+FODBRIDGE: fp_state x=529 y=1743 state=1
+FODBRIDGE: fp_state x=531 y=1742 state=1
+FODBRIDGE: fp_state x=528 y=1728 state=1
+FODBRIDGE: fp_state x=529 y=1723 state=1
+FODBRIDGE: fp_state x=531 y=1718 state=1
+FODBRIDGE: fp_state x=542 y=1716 state=1
+FODBRIDGE: fp_state x=542 y=1716 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=538 y=1724 state=1
+FODBRIDGE: DOWN x=538 y=1724 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=547 y=1746 state=1
+FODBRIDGE: fp_state x=535 y=1733 state=1
+FODBRIDGE: fp_state x=534 y=1733 state=1
+FODBRIDGE: fp_state x=534 y=1732 state=1
+FODBRIDGE: fp_state x=535 y=1731 state=1
+FODBRIDGE: fp_state x=535 y=1730 state=1
+FODBRIDGE: fp_state x=543 y=1742 state=1
+FODBRIDGE: fp_state x=544 y=1743 state=1
+FODBRIDGE: fp_state x=546 y=1744 state=1
+FODBRIDGE: fp_state x=546 y=1745 state=1
+FODBRIDGE: fp_state x=546 y=1743 state=1
+FODBRIDGE: fp_state x=548 y=1739 state=1
+FODBRIDGE: fp_state x=550 y=1736 state=1
+FODBRIDGE: fp_state x=552 y=1733 state=1
+FODBRIDGE: fp_state x=556 y=1734 state=1
+FODBRIDGE: fp_state x=563 y=1736 state=1
+FODBRIDGE: fp_state x=569 y=1739 state=1
+FODBRIDGE: fp_state x=569 y=1739 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=540 y=1713 state=1
+FODBRIDGE: DOWN x=540 y=1713 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=543 y=1717 state=1
+FODBRIDGE: fp_state x=540 y=1712 state=1
+FODBRIDGE: fp_state x=541 y=1708 state=1
+FODBRIDGE: fp_state x=551 y=1710 state=1
+FODBRIDGE: fp_state x=551 y=1710 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=513 y=1739 state=1
+FODBRIDGE: DOWN x=513 y=1739 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=531 y=1754 state=1
+FODBRIDGE: fp_state x=533 y=1756 state=1
+FODBRIDGE: fp_state x=534 y=1758 state=1
+FODBRIDGE: fp_state x=516 y=1740 state=1
+FODBRIDGE: fp_state x=512 y=1733 state=1
+FODBRIDGE: fp_state x=508 y=1726 state=1
+FODBRIDGE: fp_state x=508 y=1726 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=516 y=1739 state=1
+FODBRIDGE: DOWN x=516 y=1739 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=539 y=1758 state=1
+FODBRIDGE: fp_state x=523 y=1744 state=1
+FODBRIDGE: fp_state x=518 y=1741 state=1
+FODBRIDGE: fp_state x=516 y=1737 state=1
+FODBRIDGE: fp_state x=515 y=1733 state=1
+FODBRIDGE: fp_state x=513 y=1731 state=1
+FODBRIDGE: fp_state x=513 y=1731 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=532 y=1728 state=1
+FODBRIDGE: DOWN x=532 y=1728 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=517 y=1706 state=1
+FODBRIDGE: fp_state x=512 y=1704 state=1
+FODBRIDGE: fp_state x=512 y=1704 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=523 y=1717 state=1
+FODBRIDGE: DOWN x=523 y=1717 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=546 y=1736 state=1
+FODBRIDGE: fp_state x=547 y=1735 state=1
+FODBRIDGE: fp_state x=529 y=1715 state=1
+FODBRIDGE: fp_state x=527 y=1709 state=1
+FODBRIDGE: fp_state x=518 y=1705 state=1
+FODBRIDGE: fp_state x=518 y=1705 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=508 y=1737 state=1
+FODBRIDGE: DOWN x=508 y=1737 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=519 y=1745 state=1
+FODBRIDGE: fp_state x=523 y=1747 state=1
+FODBRIDGE: fp_state x=523 y=1748 state=1
+FODBRIDGE: fp_state x=506 y=1724 state=1
+FODBRIDGE: fp_state x=506 y=1724 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=550 y=1727 state=1
+FODBRIDGE: DOWN x=550 y=1727 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=562 y=1742 state=1
+FODBRIDGE: fp_state x=566 y=1747 state=1
+FODBRIDGE: fp_state x=572 y=1754 state=1
+FODBRIDGE: fp_state x=576 y=1758 state=1
+FODBRIDGE: fp_state x=578 y=1761 state=1
+FODBRIDGE: fp_state x=579 y=1764 state=1
+FODBRIDGE: fp_state x=580 y=1765 state=1
+FODBRIDGE: fp_state x=565 y=1750 state=1
+FODBRIDGE: fp_state x=560 y=1744 state=1
+FODBRIDGE: fp_state x=558 y=1742 state=1
+FODBRIDGE: fp_state x=557 y=1740 state=1
+FODBRIDGE: fp_state x=556 y=1738 state=1
+FODBRIDGE: fp_state x=556 y=1736 state=1
+FODBRIDGE: fp_state x=555 y=1733 state=1
+FODBRIDGE: fp_state x=555 y=1730 state=1
+FODBRIDGE: fp_state x=554 y=1727 state=1
+FODBRIDGE: fp_state x=553 y=1724 state=1
+FODBRIDGE: fp_state x=550 y=1720 state=1
+FODBRIDGE: fp_state x=560 y=1721 state=1
+FODBRIDGE: fp_state x=560 y=1721 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=533 y=1734 state=1
+FODBRIDGE: DOWN x=533 y=1734 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=550 y=1748 state=1
+FODBRIDGE: fp_state x=555 y=1755 state=1
+FODBRIDGE: fp_state x=560 y=1761 state=1
+FODBRIDGE: fp_state x=561 y=1763 state=1
+FODBRIDGE: fp_state x=562 y=1765 state=1
+FODBRIDGE: fp_state x=550 y=1755 state=1
+FODBRIDGE: fp_state x=547 y=1753 state=1
+FODBRIDGE: fp_state x=547 y=1752 state=1
+FODBRIDGE: fp_state x=558 y=1758 state=1
+FODBRIDGE: fp_state x=560 y=1756 state=1
+FODBRIDGE: fp_state x=560 y=1755 state=1
+FODBRIDGE: fp_state x=562 y=1752 state=1
+FODBRIDGE: fp_state x=570 y=1753 state=1
+FODBRIDGE: fp_state x=572 y=1754 state=1
+FODBRIDGE: fp_state x=572 y=1754 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=551 y=1769 state=1
+FODBRIDGE: DOWN x=551 y=1769 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=567 y=1791 state=1
+FODBRIDGE: fp_state x=570 y=1794 state=1
+FODBRIDGE: fp_state x=573 y=1797 state=1
+FODBRIDGE: fp_state x=572 y=1798 state=1
+FODBRIDGE: fp_state x=574 y=1800 state=1
+FODBRIDGE: fp_state x=558 y=1786 state=1
+FODBRIDGE: fp_state x=558 y=1785 state=1
+FODBRIDGE: fp_state x=555 y=1782 state=1
+FODBRIDGE: fp_state x=557 y=1781 state=1
+FODBRIDGE: fp_state x=555 y=1780 state=1
+FODBRIDGE: fp_state x=557 y=1779 state=1
+FODBRIDGE: fp_state x=555 y=1776 state=1
+FODBRIDGE: fp_state x=557 y=1775 state=1
+FODBRIDGE: fp_state x=555 y=1772 state=1
+FODBRIDGE: fp_state x=557 y=1770 state=1
+FODBRIDGE: fp_state x=560 y=1768 state=1
+FODBRIDGE: fp_state x=560 y=1768 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=566 y=1780 state=1
+FODBRIDGE: DOWN x=566 y=1780 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=588 y=1804 state=1
+FODBRIDGE: fp_state x=591 y=1806 state=1
+FODBRIDGE: fp_state x=592 y=1806 state=1
+FODBRIDGE: fp_state x=577 y=1792 state=1
+FODBRIDGE: fp_state x=572 y=1788 state=1
+FODBRIDGE: fp_state x=571 y=1785 state=1
+FODBRIDGE: fp_state x=570 y=1784 state=1
+FODBRIDGE: fp_state x=569 y=1781 state=1
+FODBRIDGE: fp_state x=571 y=1781 state=1
+FODBRIDGE: fp_state x=572 y=1781 state=1
+FODBRIDGE: fp_state x=572 y=1779 state=1
+FODBRIDGE: fp_state x=572 y=1779 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=555 y=1809 state=1
+FODBRIDGE: DOWN x=555 y=1809 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=578 y=1824 state=1
+FODBRIDGE: fp_state x=582 y=1826 state=1
+FODBRIDGE: fp_state x=585 y=1829 state=1
+FODBRIDGE: fp_state x=588 y=1832 state=1
+FODBRIDGE: fp_state x=588 y=1834 state=1
+FODBRIDGE: fp_state x=588 y=1833 state=1
+FODBRIDGE: fp_state x=568 y=1818 state=1
+FODBRIDGE: fp_state x=560 y=1810 state=1
+FODBRIDGE: fp_state x=555 y=1804 state=1
+FODBRIDGE: fp_state x=550 y=1797 state=1
+FODBRIDGE: fp_state x=547 y=1794 state=1
+FODBRIDGE: fp_state x=545 y=1798 state=1
+FODBRIDGE: fp_state x=545 y=1798 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=530 y=1799 state=1
+FODBRIDGE: DOWN x=530 y=1799 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=559 y=1826 state=1
+FODBRIDGE: fp_state x=565 y=1830 state=1
+FODBRIDGE: fp_state x=572 y=1835 state=1
+FODBRIDGE: fp_state x=578 y=1840 state=1
+FODBRIDGE: fp_state x=583 y=1842 state=1
+FODBRIDGE: fp_state x=586 y=1844 state=1
+FODBRIDGE: fp_state x=587 y=1844 state=1
+FODBRIDGE: fp_state x=570 y=1835 state=1
+FODBRIDGE: fp_state x=565 y=1833 state=1
+FODBRIDGE: fp_state x=560 y=1831 state=1
+FODBRIDGE: fp_state x=553 y=1825 state=1
+FODBRIDGE: fp_state x=545 y=1819 state=1
+FODBRIDGE: fp_state x=538 y=1815 state=1
+FODBRIDGE: fp_state x=533 y=1814 state=1
+FODBRIDGE: fp_state x=528 y=1807 state=1
+FODBRIDGE: fp_state x=528 y=1807 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=578 y=1796 state=1
+FODBRIDGE: DOWN x=578 y=1796 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=572 y=1796 state=1
+FODBRIDGE: fp_state x=567 y=1793 state=1
+FODBRIDGE: fp_state x=564 y=1789 state=1
+FODBRIDGE: fp_state x=556 y=1783 state=1
+FODBRIDGE: fp_state x=559 y=1788 state=1
+FODBRIDGE: fp_state x=559 y=1788 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=555 y=1794 state=1
+FODBRIDGE: DOWN x=555 y=1794 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=578 y=1807 state=1
+FODBRIDGE: fp_state x=564 y=1796 state=1
+FODBRIDGE: fp_state x=560 y=1794 state=1
+FODBRIDGE: fp_state x=555 y=1792 state=1
+FODBRIDGE: fp_state x=551 y=1792 state=1
+FODBRIDGE: fp_state x=550 y=1791 state=1
+FODBRIDGE: fp_state x=547 y=1791 state=1
+FODBRIDGE: fp_state x=546 y=1791 state=1
+FODBRIDGE: fp_state x=546 y=1791 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=537 y=1776 state=1
+FODBRIDGE: DOWN x=537 y=1776 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=564 y=1784 state=1
+FODBRIDGE: fp_state x=547 y=1774 state=1
+FODBRIDGE: fp_state x=541 y=1770 state=1
+FODBRIDGE: fp_state x=538 y=1767 state=1
+FODBRIDGE: fp_state x=536 y=1768 state=1
+FODBRIDGE: fp_state x=534 y=1762 state=1
+FODBRIDGE: fp_state x=534 y=1762 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=540 y=1753 state=1
+FODBRIDGE: DOWN x=540 y=1753 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=540 y=1753 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=524 y=1751 state=1
+FODBRIDGE: DOWN x=524 y=1751 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=524 y=1751 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=553 y=1751 state=1
+FODBRIDGE: DOWN x=553 y=1751 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=571 y=1763 state=1
+FODBRIDGE: fp_state x=558 y=1755 state=1
+FODBRIDGE: fp_state x=557 y=1754 state=1
+FODBRIDGE: fp_state x=556 y=1753 state=1
+FODBRIDGE: fp_state x=555 y=1751 state=1
+FODBRIDGE: fp_state x=555 y=1752 state=1
+FODBRIDGE: fp_state x=553 y=1751 state=1
+FODBRIDGE: fp_state x=553 y=1751 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=535 y=1764 state=1
+FODBRIDGE: DOWN x=535 y=1764 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=535 y=1764 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=546 y=1767 state=1
+FODBRIDGE: DOWN x=546 y=1767 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=542 y=1761 state=1
+FODBRIDGE: fp_state x=540 y=1759 state=1
+FODBRIDGE: fp_state x=539 y=1760 state=1
+FODBRIDGE: fp_state x=539 y=1760 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=544 y=1756 state=1
+FODBRIDGE: DOWN x=544 y=1756 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=531 y=1751 state=1
+FODBRIDGE: fp_state x=529 y=1750 state=1
+FODBRIDGE: fp_state x=528 y=1751 state=1
+FODBRIDGE: fp_state x=524 y=1751 state=1
+FODBRIDGE: fp_state x=518 y=1749 state=1
+FODBRIDGE: fp_state x=521 y=1752 state=1
+FODBRIDGE: fp_state x=520 y=1752 state=1
+FODBRIDGE: fp_state x=520 y=1752 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+su -c 'logcat -d | grep -iE "FODBRIDGE|goodixExtCmd|onEnroll|onAcquired|waitSensorUIReady" | tail -n 30'
+FODBRIDGE: fp_state x=569 y=1898 state=1
+FODBRIDGE: DOWN x=569 y=1898 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=577 y=1896 state=1
+FODBRIDGE: fp_state x=577 y=1895 state=1
+FODBRIDGE: fp_state x=579 y=1895 state=1
+FODBRIDGE: fp_state x=584 y=1897 state=1
+FODBRIDGE: fp_state x=586 y=1896 state=1
+FODBRIDGE: fp_state x=586 y=1895 state=1
+FODBRIDGE: fp_state x=576 y=1890 state=1
+FODBRIDGE: fp_state x=573 y=1888 state=1
+FODBRIDGE: fp_state x=572 y=1890 state=1
+FODBRIDGE: fp_state x=570 y=1887 state=1
+FODBRIDGE: fp_state x=569 y=1887 state=1
+FODBRIDGE: fp_state x=569 y=1888 state=1
+FODBRIDGE: fp_state x=567 y=1886 state=1
+FODBRIDGE: fp_state x=563 y=1887 state=1
+FODBRIDGE: fp_state x=557 y=1884 state=1
+FODBRIDGE: fp_state x=553 y=1889 state=1
+FODBRIDGE: fp_state x=553 y=1889 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=553 y=1812 state=1
+FODBRIDGE: DOWN x=553 y=1812 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=573 y=1815 state=1
+FODBRIDGE: fp_state x=575 y=1816 state=1
+FODBRIDGE: fp_state x=559 y=1803 state=1
+FODBRIDGE: fp_state x=559 y=1803 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=519 y=1786 state=1
+FODBRIDGE: DOWN x=519 y=1786 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=505 y=1779 state=1
+FODBRIDGE: fp_state x=501 y=1775 state=1
+FODBRIDGE: fp_state x=499 y=1774 state=1
+FODBRIDGE: fp_state x=513 y=1785 state=1
+FODBRIDGE: fp_state x=514 y=1784 state=1
+FODBRIDGE: fp_state x=515 y=1784 state=1
+FODBRIDGE: fp_state x=515 y=1783 state=1
+FODBRIDGE: fp_state x=507 y=1772 state=1
+FODBRIDGE: fp_state x=506 y=1772 state=1
+FODBRIDGE: fp_state x=517 y=1780 state=1
+FODBRIDGE: fp_state x=519 y=1781 state=1
+FODBRIDGE: fp_state x=520 y=1782 state=1
+FODBRIDGE: fp_state x=523 y=1786 state=1
+FODBRIDGE: fp_state x=523 y=1787 state=1
+FODBRIDGE: fp_state x=524 y=1787 state=1
+FODBRIDGE: fp_state x=525 y=1788 state=1
+FODBRIDGE: fp_state x=524 y=1788 state=1
+FODBRIDGE: fp_state x=508 y=1773 state=1
+FODBRIDGE: fp_state x=499 y=1767 state=1
+FODBRIDGE: fp_state x=491 y=1762 state=1
+FODBRIDGE: fp_state x=483 y=1757 state=1
+FODBRIDGE: fp_state x=474 y=1758 state=1
+FODBRIDGE: fp_state x=474 y=1758 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=577 y=1793 state=1
+FODBRIDGE: DOWN x=577 y=1793 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=560 y=1782 state=1
+FODBRIDGE: fp_state x=557 y=1782 state=1
+FODBRIDGE: fp_state x=555 y=1781 state=1
+FODBRIDGE: fp_state x=557 y=1777 state=1
+FODBRIDGE: fp_state x=550 y=1767 state=1
+FODBRIDGE: fp_state x=541 y=1757 state=1
+FODBRIDGE: fp_state x=536 y=1763 state=1
+FODBRIDGE: fp_state x=536 y=1763 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=525 y=1814 state=1
+FODBRIDGE: DOWN x=525 y=1814 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=523 y=1807 state=1
+FODBRIDGE: fp_state x=516 y=1800 state=1
+FODBRIDGE: fp_state x=511 y=1794 state=1
+FODBRIDGE: fp_state x=510 y=1798 state=1
+FODBRIDGE: fp_state x=510 y=1798 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=548 y=1796 state=1
+FODBRIDGE: DOWN x=548 y=1796 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=552 y=1802 state=1
+FODBRIDGE: fp_state x=552 y=1803 state=1
+FODBRIDGE: fp_state x=555 y=1805 state=1
+FODBRIDGE: fp_state x=555 y=1804 state=1
+FODBRIDGE: fp_state x=539 y=1787 state=1
+FODBRIDGE: fp_state x=527 y=1779 state=1
+FODBRIDGE: fp_state x=526 y=1785 state=1
+FODBRIDGE: fp_state x=526 y=1785 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=534 y=1797 state=1
+FODBRIDGE: DOWN x=534 y=1797 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=544 y=1805 state=1
+FODBRIDGE: fp_state x=539 y=1800 state=1
+FODBRIDGE: fp_state x=530 y=1795 state=1
+FODBRIDGE: fp_state x=520 y=1789 state=1
+FODBRIDGE: fp_state x=510 y=1781 state=1
+FODBRIDGE: fp_state x=497 y=1774 state=1
+FODBRIDGE: fp_state x=491 y=1771 state=1
+FODBRIDGE: fp_state x=490 y=1779 state=1
+FODBRIDGE: fp_state x=491 y=1780 state=1
+FODBRIDGE: fp_state x=491 y=1780 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=559 y=1800 state=1
+FODBRIDGE: DOWN x=559 y=1800 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=547 y=1799 state=1
+FODBRIDGE: fp_state x=532 y=1791 state=1
+FODBRIDGE: fp_state x=522 y=1782 state=1
+FODBRIDGE: fp_state x=511 y=1774 state=1
+FODBRIDGE: fp_state x=507 y=1767 state=1
+FODBRIDGE: fp_state x=507 y=1767 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=558 y=1791 state=1
+FODBRIDGE: DOWN x=558 y=1791 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=539 y=1778 state=1
+FODBRIDGE: fp_state x=526 y=1769 state=1
+FODBRIDGE: fp_state x=518 y=1762 state=1
+FODBRIDGE: fp_state x=505 y=1752 state=1
+FODBRIDGE: fp_state x=511 y=1754 state=1
+FODBRIDGE: fp_state x=511 y=1754 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=557 y=1778 state=1
+FODBRIDGE: DOWN x=557 y=1778 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=571 y=1789 state=1
+FODBRIDGE: fp_state x=574 y=1792 state=1
+FODBRIDGE: fp_state x=576 y=1795 state=1
+FODBRIDGE: fp_state x=576 y=1796 state=1
+FODBRIDGE: fp_state x=576 y=1797 state=1
+FODBRIDGE: fp_state x=558 y=1785 state=1
+FODBRIDGE: fp_state x=549 y=1779 state=1
+FODBRIDGE: fp_state x=534 y=1767 state=1
+FODBRIDGE: fp_state x=527 y=1756 state=1
+FODBRIDGE: fp_state x=527 y=1759 state=1
+FODBRIDGE: fp_state x=527 y=1759 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=564 y=1786 state=1
+FODBRIDGE: DOWN x=564 y=1786 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=567 y=1789 state=1
+FODBRIDGE: fp_state x=560 y=1784 state=1
+FODBRIDGE: fp_state x=554 y=1778 state=1
+FODBRIDGE: fp_state x=546 y=1772 state=1
+FODBRIDGE: fp_state x=535 y=1762 state=1
+FODBRIDGE: fp_state x=532 y=1753 state=1
+FODBRIDGE: fp_state x=531 y=1757 state=1
+FODBRIDGE: fp_state x=531 y=1757 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=595 y=1776 state=1
+FODBRIDGE: DOWN x=595 y=1776 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=607 y=1801 state=1
+FODBRIDGE: fp_state x=599 y=1797 state=1
+FODBRIDGE: fp_state x=591 y=1788 state=1
+FODBRIDGE: fp_state x=588 y=1784 state=1
+FODBRIDGE: fp_state x=584 y=1778 state=1
+FODBRIDGE: fp_state x=585 y=1775 state=1
+FODBRIDGE: fp_state x=585 y=1771 state=1
+FODBRIDGE: fp_state x=585 y=1767 state=1
+FODBRIDGE: fp_state x=583 y=1762 state=1
+FODBRIDGE: fp_state x=584 y=1758 state=1
+FODBRIDGE: fp_state x=588 y=1759 state=1
+FODBRIDGE: fp_state x=582 y=1757 state=1
+FODBRIDGE: fp_state x=582 y=1757 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=590 y=1794 state=1
+FODBRIDGE: DOWN x=590 y=1794 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=586 y=1790 state=1
+FODBRIDGE: fp_state x=581 y=1786 state=1
+FODBRIDGE: fp_state x=575 y=1779 state=1
+FODBRIDGE: fp_state x=573 y=1772 state=1
+FODBRIDGE: fp_state x=573 y=1772 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=615 y=1792 state=1
+FODBRIDGE: DOWN x=615 y=1792 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=596 y=1777 state=1
+FODBRIDGE: fp_state x=588 y=1772 state=1
+FODBRIDGE: fp_state x=588 y=1772 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=613 y=1796 state=1
+FODBRIDGE: DOWN x=613 y=1796 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=589 y=1768 state=1
+FODBRIDGE: fp_state x=582 y=1768 state=1
+FODBRIDGE: fp_state x=582 y=1768 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=624 y=1788 state=1
+FODBRIDGE: DOWN x=624 y=1788 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=604 y=1768 state=1
+FODBRIDGE: fp_state x=602 y=1765 state=1
+FODBRIDGE: fp_state x=602 y=1765 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=624 y=1769 state=1
+FODBRIDGE: DOWN x=624 y=1769 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=615 y=1768 state=1
+FODBRIDGE: fp_state x=610 y=1763 state=1
+FODBRIDGE: fp_state x=605 y=1755 state=1
+FODBRIDGE: fp_state x=602 y=1744 state=1
+FODBRIDGE: fp_state x=599 y=1741 state=1
+FODBRIDGE: fp_state x=599 y=1741 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=606 y=1764 state=1
+FODBRIDGE: DOWN x=606 y=1764 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=595 y=1754 state=1
+FODBRIDGE: fp_state x=588 y=1743 state=1
+FODBRIDGE: fp_state x=587 y=1737 state=1
+FODBRIDGE: fp_state x=578 y=1740 state=1
+FODBRIDGE: fp_state x=578 y=1740 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=607 y=1750 state=1
+FODBRIDGE: DOWN x=607 y=1750 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=617 y=1762 state=1
+FODBRIDGE: fp_state x=622 y=1768 state=1
+FODBRIDGE: fp_state x=625 y=1770 state=1
+FODBRIDGE: fp_state x=630 y=1774 state=1
+FODBRIDGE: fp_state x=629 y=1774 state=1
+FODBRIDGE: fp_state x=630 y=1775 state=1
+FODBRIDGE: fp_state x=611 y=1761 state=1
+FODBRIDGE: fp_state x=604 y=1753 state=1
+FODBRIDGE: fp_state x=596 y=1747 state=1
+FODBRIDGE: fp_state x=595 y=1745 state=1
+FODBRIDGE: fp_state x=594 y=1743 state=1
+FODBRIDGE: fp_state x=594 y=1741 state=1
+FODBRIDGE: fp_state x=597 y=1741 state=1
+FODBRIDGE: fp_state x=598 y=1737 state=1
+FODBRIDGE: fp_state x=599 y=1736 state=1
+FODBRIDGE: fp_state x=595 y=1731 state=1
+FODBRIDGE: fp_state x=599 y=1726 state=1
+FODBRIDGE: fp_state x=599 y=1726 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=583 y=1777 state=1
+FODBRIDGE: DOWN x=583 y=1777 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=569 y=1763 state=1
+FODBRIDGE: fp_state x=566 y=1760 state=1
+FODBRIDGE: fp_state x=563 y=1754 state=1
+FODBRIDGE: fp_state x=561 y=1748 state=1
+FODBRIDGE: fp_state x=559 y=1744 state=1
+FODBRIDGE: fp_state x=555 y=1740 state=1
+FODBRIDGE: fp_state x=559 y=1728 state=1
+FODBRIDGE: fp_state x=569 y=1709 state=1
+FODBRIDGE: fp_state x=569 y=1709 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=520 y=1807 state=1
+FODBRIDGE: DOWN x=520 y=1807 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=545 y=1817 state=1
+FODBRIDGE: fp_state x=549 y=1819 state=1
+FODBRIDGE: fp_state x=551 y=1819 state=1
+FODBRIDGE: fp_state x=554 y=1820 state=1
+FODBRIDGE: fp_state x=555 y=1820 state=1
+FODBRIDGE: fp_state x=557 y=1822 state=1
+FODBRIDGE: fp_state x=562 y=1823 state=1
+FODBRIDGE: fp_state x=560 y=1821 state=1
+FODBRIDGE: fp_state x=562 y=1821 state=1
+FODBRIDGE: fp_state x=563 y=1822 state=1
+FODBRIDGE: fp_state x=564 y=1821 state=1
+FODBRIDGE: fp_state x=565 y=1823 state=1
+FODBRIDGE: fp_state x=566 y=1823 state=1
+FODBRIDGE: fp_state x=566 y=1824 state=1
+FODBRIDGE: fp_state x=567 y=1824 state=1
+FODBRIDGE: fp_state x=568 y=1825 state=1
+FODBRIDGE: fp_state x=569 y=1825 state=1
+FODBRIDGE: fp_state x=570 y=1826 state=1
+FODBRIDGE: fp_state x=571 y=1825 state=1
+FODBRIDGE: fp_state x=573 y=1825 state=1
+FODBRIDGE: fp_state x=574 y=1824 state=1
+FODBRIDGE: fp_state x=575 y=1825 state=1
+FODBRIDGE: fp_state x=576 y=1826 state=1
+FODBRIDGE: fp_state x=573 y=1826 state=1
+FODBRIDGE: fp_state x=561 y=1818 state=1
+FODBRIDGE: fp_state x=560 y=1817 state=1
+FODBRIDGE: fp_state x=557 y=1816 state=1
+FODBRIDGE: fp_state x=555 y=1814 state=1
+FODBRIDGE: fp_state x=555 y=1815 state=1
+FODBRIDGE: fp_state x=567 y=1821 state=1
+FODBRIDGE: fp_state x=569 y=1822 state=1
+FODBRIDGE: fp_state x=571 y=1822 state=1
+FODBRIDGE: fp_state x=572 y=1824 state=1
+FODBRIDGE: fp_state x=557 y=1816 state=1
+FODBRIDGE: fp_state x=550 y=1812 state=1
+FODBRIDGE: fp_state x=541 y=1806 state=1
+FODBRIDGE: fp_state x=532 y=1801 state=1
+FODBRIDGE: fp_state x=522 y=1795 state=1
+FODBRIDGE: fp_state x=513 y=1791 state=1
+FODBRIDGE: fp_state x=510 y=1791 state=1
+FODBRIDGE: fp_state x=510 y=1791 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=572 y=1800 state=1
+FODBRIDGE: DOWN x=572 y=1800 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=577 y=1799 state=1
+FODBRIDGE: fp_state x=574 y=1797 state=1
+FODBRIDGE: fp_state x=572 y=1795 state=1
+FODBRIDGE: fp_state x=571 y=1795 state=1
+FODBRIDGE: fp_state x=583 y=1806 state=1
+FODBRIDGE: fp_state x=585 y=1807 state=1
+FODBRIDGE: fp_state x=584 y=1807 state=1
+FODBRIDGE: fp_state x=586 y=1808 state=1
+FODBRIDGE: fp_state x=586 y=1809 state=1
+FODBRIDGE: fp_state x=564 y=1790 state=1
+FODBRIDGE: fp_state x=555 y=1783 state=1
+FODBRIDGE: fp_state x=542 y=1776 state=1
+FODBRIDGE: fp_state x=530 y=1768 state=1
+FODBRIDGE: fp_state x=524 y=1763 state=1
+FODBRIDGE: fp_state x=523 y=1774 state=1
+FODBRIDGE: fp_state x=523 y=1774 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=554 y=1820 state=1
+FODBRIDGE: DOWN x=554 y=1820 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=560 y=1813 state=1
+FODBRIDGE: fp_state x=556 y=1811 state=1
+FODBRIDGE: fp_state x=554 y=1810 state=1
+FODBRIDGE: fp_state x=552 y=1810 state=1
+FODBRIDGE: fp_state x=550 y=1810 state=1
+FODBRIDGE: fp_state x=546 y=1808 state=1
+FODBRIDGE: fp_state x=542 y=1804 state=1
+FODBRIDGE: fp_state x=537 y=1800 state=1
+FODBRIDGE: fp_state x=528 y=1793 state=1
+FODBRIDGE: fp_state x=518 y=1786 state=1
+FODBRIDGE: fp_state x=509 y=1781 state=1
+FODBRIDGE: fp_state x=502 y=1775 state=1
+FODBRIDGE: fp_state x=496 y=1770 state=1
+FODBRIDGE: fp_state x=496 y=1770 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=557 y=1775 state=1
+FODBRIDGE: DOWN x=557 y=1775 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=559 y=1777 state=1
+FODBRIDGE: fp_state x=551 y=1768 state=1
+FODBRIDGE: fp_state x=545 y=1762 state=1
+FODBRIDGE: fp_state x=538 y=1756 state=1
+FODBRIDGE: fp_state x=529 y=1749 state=1
+FODBRIDGE: fp_state x=523 y=1743 state=1
+FODBRIDGE: fp_state x=518 y=1738 state=1
+FODBRIDGE: fp_state x=519 y=1736 state=1
+FODBRIDGE: fp_state x=519 y=1736 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=534 y=1777 state=1
+FODBRIDGE: DOWN x=534 y=1777 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=559 y=1784 state=1
+FODBRIDGE: fp_state x=543 y=1768 state=1
+FODBRIDGE: fp_state x=539 y=1763 state=1
+FODBRIDGE: fp_state x=539 y=1763 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=552 y=1773 state=1
+FODBRIDGE: DOWN x=552 y=1773 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=569 y=1784 state=1
+FODBRIDGE: fp_state x=572 y=1787 state=1
+FODBRIDGE: fp_state x=573 y=1789 state=1
+FODBRIDGE: fp_state x=574 y=1789 state=1
+FODBRIDGE: fp_state x=574 y=1790 state=1
+FODBRIDGE: fp_state x=559 y=1781 state=1
+FODBRIDGE: fp_state x=552 y=1775 state=1
+FODBRIDGE: fp_state x=537 y=1766 state=1
+FODBRIDGE: fp_state x=529 y=1759 state=1
+FODBRIDGE: fp_state x=526 y=1752 state=1
+FODBRIDGE: fp_state x=526 y=1752 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=559 y=1734 state=1
+FODBRIDGE: DOWN x=559 y=1734 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=585 y=1758 state=1
+FODBRIDGE: fp_state x=587 y=1760 state=1
+FODBRIDGE: fp_state x=588 y=1762 state=1
+FODBRIDGE: fp_state x=590 y=1763 state=1
+FODBRIDGE: fp_state x=593 y=1765 state=1
+FODBRIDGE: fp_state x=580 y=1744 state=1
+FODBRIDGE: fp_state x=584 y=1742 state=1
+FODBRIDGE: fp_state x=584 y=1742 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=556 y=1770 state=1
+FODBRIDGE: DOWN x=556 y=1770 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=556 y=1770 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=506 y=1799 state=1
+FODBRIDGE: DOWN x=506 y=1799 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=514 y=1803 state=1
+FODBRIDGE: fp_state x=520 y=1808 state=1
+FODBRIDGE: fp_state x=526 y=1812 state=1
+FODBRIDGE: fp_state x=536 y=1817 state=1
+FODBRIDGE: fp_state x=539 y=1818 state=1
+FODBRIDGE: fp_state x=544 y=1820 state=1
+FODBRIDGE: fp_state x=545 y=1821 state=1
+FODBRIDGE: fp_state x=531 y=1816 state=1
+FODBRIDGE: fp_state x=527 y=1813 state=1
+FODBRIDGE: fp_state x=525 y=1811 state=1
+FODBRIDGE: fp_state x=521 y=1808 state=1
+FODBRIDGE: fp_state x=519 y=1805 state=1
+FODBRIDGE: fp_state x=513 y=1804 state=1
+FODBRIDGE: fp_state x=513 y=1804 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=540 y=1802 state=1
+FODBRIDGE: DOWN x=540 y=1802 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=518 y=1790 state=1
+FODBRIDGE: fp_state x=509 y=1789 state=1
+FODBRIDGE: fp_state x=504 y=1787 state=1
+FODBRIDGE: fp_state x=504 y=1786 state=1
+FODBRIDGE: fp_state x=504 y=1786 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=527 y=1785 state=1
+FODBRIDGE: DOWN x=527 y=1785 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=539 y=1791 state=1
+FODBRIDGE: fp_state x=540 y=1792 state=1
+FODBRIDGE: fp_state x=542 y=1793 state=1
+FODBRIDGE: fp_state x=543 y=1793 state=1
+FODBRIDGE: fp_state x=527 y=1784 state=1
+FODBRIDGE: fp_state x=523 y=1783 state=1
+FODBRIDGE: fp_state x=523 y=1779 state=1
+FODBRIDGE: fp_state x=523 y=1779 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=522 y=1750 state=1
+FODBRIDGE: DOWN x=522 y=1750 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=530 y=1752 state=1
+FODBRIDGE: fp_state x=527 y=1751 state=1
+FODBRIDGE: fp_state x=523 y=1750 state=1
+FODBRIDGE: fp_state x=520 y=1747 state=1
+FODBRIDGE: fp_state x=517 y=1744 state=1
+FODBRIDGE: fp_state x=515 y=1745 state=1
+FODBRIDGE: fp_state x=513 y=1750 state=1
+FODBRIDGE: fp_state x=513 y=1750 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=517 y=1743 state=1
+FODBRIDGE: DOWN x=517 y=1743 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=506 y=1743 state=1
+FODBRIDGE: fp_state x=509 y=1744 state=1
+FODBRIDGE: fp_state x=511 y=1744 state=1
+FODBRIDGE: fp_state x=512 y=1745 state=1
+FODBRIDGE: fp_state x=516 y=1747 state=1
+FODBRIDGE: fp_state x=516 y=1746 state=1
+FODBRIDGE: fp_state x=517 y=1748 state=1
+FODBRIDGE: fp_state x=505 y=1742 state=1
+FODBRIDGE: fp_state x=503 y=1743 state=1
+FODBRIDGE: fp_state x=501 y=1742 state=1
+FODBRIDGE: fp_state x=498 y=1742 state=1
+FODBRIDGE: fp_state x=497 y=1741 state=1
+FODBRIDGE: fp_state x=496 y=1740 state=1
+FODBRIDGE: fp_state x=494 y=1739 state=1
+FODBRIDGE: fp_state x=492 y=1736 state=1
+FODBRIDGE: fp_state x=490 y=1734 state=1
+FODBRIDGE: fp_state x=490 y=1733 state=1
+FODBRIDGE: fp_state x=486 y=1732 state=1
+FODBRIDGE: fp_state x=487 y=1735 state=1
+FODBRIDGE: fp_state x=484 y=1737 state=1
+FODBRIDGE: fp_state x=471 y=1735 state=1
+FODBRIDGE: fp_state x=476 y=1731 state=1
+FODBRIDGE: fp_state x=484 y=1729 state=1
+FODBRIDGE: fp_state x=471 y=1726 state=1
+FODBRIDGE: fp_state x=473 y=1724 state=1
+FODBRIDGE: fp_state x=474 y=1724 state=1
+FODBRIDGE: fp_state x=479 y=1721 state=1
+FODBRIDGE: fp_state x=487 y=1722 state=1
+FODBRIDGE: fp_state x=506 y=1734 state=1
+FODBRIDGE: fp_state x=510 y=1739 state=1
+FODBRIDGE: fp_state x=514 y=1740 state=1
+FODBRIDGE: fp_state x=517 y=1741 state=1
+FODBRIDGE: fp_state x=520 y=1742 state=1
+FODBRIDGE: fp_state x=523 y=1743 state=1
+FODBRIDGE: fp_state x=525 y=1744 state=1
+FODBRIDGE: fp_state x=524 y=1745 state=1
+FODBRIDGE: fp_state x=512 y=1734 state=1
+FODBRIDGE: fp_state x=505 y=1730 state=1
+FODBRIDGE: fp_state x=499 y=1722 state=1
+FODBRIDGE: fp_state x=494 y=1720 state=1
+FODBRIDGE: fp_state x=491 y=1720 state=1
+FODBRIDGE: fp_state x=490 y=1720 state=1
+FODBRIDGE: fp_state x=500 y=1732 state=1
+FODBRIDGE: fp_state x=501 y=1735 state=1
+FODBRIDGE: fp_state x=507 y=1736 state=1
+FODBRIDGE: fp_state x=506 y=1737 state=1
+FODBRIDGE: fp_state x=508 y=1737 state=1
+FODBRIDGE: fp_state x=509 y=1737 state=1
+FODBRIDGE: fp_state x=495 y=1728 state=1
+FODBRIDGE: fp_state x=493 y=1724 state=1
+FODBRIDGE: fp_state x=493 y=1724 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=508 y=1746 state=1
+FODBRIDGE: DOWN x=508 y=1746 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=509 y=1745 state=1
+FODBRIDGE: fp_state x=498 y=1742 state=1
+FODBRIDGE: fp_state x=512 y=1744 state=1
+FODBRIDGE: fp_state x=515 y=1745 state=1
+FODBRIDGE: fp_state x=517 y=1745 state=1
+FODBRIDGE: fp_state x=503 y=1742 state=1
+FODBRIDGE: fp_state x=500 y=1741 state=1
+FODBRIDGE: fp_state x=498 y=1739 state=1
+FODBRIDGE: fp_state x=495 y=1738 state=1
+FODBRIDGE: fp_state x=495 y=1736 state=1
+FODBRIDGE: fp_state x=492 y=1734 state=1
+FODBRIDGE: fp_state x=496 y=1733 state=1
+FODBRIDGE: fp_state x=504 y=1731 state=1
+FODBRIDGE: fp_state x=504 y=1731 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=513 y=1750 state=1
+FODBRIDGE: DOWN x=513 y=1750 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=512 y=1751 state=1
+FODBRIDGE: fp_state x=508 y=1751 state=1
+FODBRIDGE: fp_state x=507 y=1751 state=1
+FODBRIDGE: fp_state x=507 y=1750 state=1
+FODBRIDGE: fp_state x=503 y=1750 state=1
+FODBRIDGE: fp_state x=503 y=1751 state=1
+FODBRIDGE: fp_state x=502 y=1750 state=1
+FODBRIDGE: fp_state x=499 y=1750 state=1
+FODBRIDGE: fp_state x=497 y=1748 state=1
+FODBRIDGE: fp_state x=495 y=1747 state=1
+FODBRIDGE: fp_state x=494 y=1746 state=1
+FODBRIDGE: fp_state x=493 y=1745 state=1
+FODBRIDGE: fp_state x=491 y=1743 state=1
+FODBRIDGE: fp_state x=490 y=1742 state=1
+FODBRIDGE: fp_state x=490 y=1742 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=512 y=1749 state=1
+FODBRIDGE: DOWN x=512 y=1749 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=514 y=1750 state=1
+FODBRIDGE: fp_state x=517 y=1749 state=1
+FODBRIDGE: fp_state x=516 y=1751 state=1
+FODBRIDGE: fp_state x=519 y=1750 state=1
+FODBRIDGE: fp_state x=519 y=1749 state=1
+FODBRIDGE: fp_state x=522 y=1750 state=1
+FODBRIDGE: fp_state x=521 y=1750 state=1
+FODBRIDGE: fp_state x=523 y=1750 state=1
+FODBRIDGE: fp_state x=522 y=1751 state=1
+FODBRIDGE: fp_state x=523 y=1750 state=1
+FODBRIDGE: fp_state x=510 y=1735 state=1
+FODBRIDGE: fp_state x=510 y=1735 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=522 y=1744 state=1
+FODBRIDGE: DOWN x=522 y=1744 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=531 y=1750 state=1
+FODBRIDGE: fp_state x=532 y=1751 state=1
+FODBRIDGE: fp_state x=532 y=1751 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=534 y=1743 state=1
+FODBRIDGE: DOWN x=534 y=1743 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=565 y=1765 state=1
+FODBRIDGE: fp_state x=566 y=1766 state=1
+FODBRIDGE: fp_state x=565 y=1767 state=1
+FODBRIDGE: fp_state x=567 y=1767 state=1
+FODBRIDGE: fp_state x=567 y=1768 state=1
+FODBRIDGE: fp_state x=569 y=1768 state=1
+FODBRIDGE: fp_state x=569 y=1769 state=1
+FODBRIDGE: fp_state x=570 y=1770 state=1
+FODBRIDGE: fp_state x=571 y=1771 state=1
+FODBRIDGE: fp_state x=572 y=1773 state=1
+FODBRIDGE: fp_state x=571 y=1772 state=1
+FODBRIDGE: fp_state x=573 y=1773 state=1
+FODBRIDGE: fp_state x=574 y=1774 state=1
+FODBRIDGE: fp_state x=575 y=1774 state=1
+FODBRIDGE: fp_state x=576 y=1774 state=1
+FODBRIDGE: fp_state x=564 y=1765 state=1
+FODBRIDGE: fp_state x=561 y=1762 state=1
+FODBRIDGE: fp_state x=558 y=1760 state=1
+FODBRIDGE: fp_state x=554 y=1755 state=1
+FODBRIDGE: fp_state x=547 y=1748 state=1
+FODBRIDGE: fp_state x=555 y=1749 state=1
+FODBRIDGE: fp_state x=555 y=1749 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: fp_state x=529 y=1787 state=1
+FODBRIDGE: DOWN x=529 y=1787 -> HBM 1 + cmd=10,1
+FODBRIDGE: fp_state x=543 y=1794 state=1
+FODBRIDGE: fp_state x=548 y=1797 state=1
+FODBRIDGE: fp_state x=549 y=1797 state=1
+FODBRIDGE: fp_state x=553 y=1799 state=1
+FODBRIDGE: fp_state x=554 y=1799 state=1
+FODBRIDGE: fp_state x=555 y=1800 state=1
+FODBRIDGE: fp_state x=555 y=1801 state=1
+FODBRIDGE: fp_state x=556 y=1801 state=1
+FODBRIDGE: fp_state x=556 y=1802 state=1
+FODBRIDGE: fp_state x=560 y=1803 state=1
+FODBRIDGE: fp_state x=559 y=1803 state=1
+FODBRIDGE: fp_state x=561 y=1804 state=1
+FODBRIDGE: fp_state x=563 y=1805 state=1
+FODBRIDGE: fp_state x=564 y=1806 state=1
+FODBRIDGE: fp_state x=568 y=1807 state=1
+FODBRIDGE: fp_state x=568 y=1806 state=1
+FODBRIDGE: fp_state x=568 y=1807 state=1
+FODBRIDGE: fp_state x=552 y=1798 state=1
+FODBRIDGE: fp_state x=548 y=1795 state=1
+FODBRIDGE: fp_state x=539 y=1791 state=1
+FODBRIDGE: fp_state x=532 y=1788 state=1
+FODBRIDGE: fp_state x=523 y=1781 state=1
+FODBRIDGE: fp_state x=526 y=1783 state=1
+FODBRIDGE: fp_state x=526 y=1783 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
