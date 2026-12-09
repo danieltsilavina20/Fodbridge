@@ -1,0 +1,3 @@
+persist.sys.hbmservice_support=true
+persist.sys.hbmservice_file=/sys/devices/platform/soc/soc:qcom,dsi-display/hbm
+persist.sys.udfps.custom=true

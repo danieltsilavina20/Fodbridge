@@ -1,0 +1,6 @@
+id=tucana-system-fod
+name=Tucana System-Only FOD Fix (Lunaris GSI)
+version=v1.0
+versionCode=1
+author=tucana-fod
+description=Active config_udfpsHbmDimLayer, props HBM/UDFPS et regles SELinux uniquement cote systeme pour Xiaomi Mi Note 10 (tucana).

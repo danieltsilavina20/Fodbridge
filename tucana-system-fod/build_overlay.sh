@@ -69,5 +69,25 @@ cp "${SCRIPT_DIR}/system_ext/etc/selinux/tucana_fod_append.cil" \
 cp "${SCRIPT_DIR}/install_system_only.sh" "${OUT_DIR}/install_system_only.sh"
 chmod +x "${OUT_DIR}/install_system_only.sh"
 
+# Package du module Magisk (100% overlay /system, reversible sans risque)
+MAGISK_STAGE="${WORK_DIR}/magisk_stage"
+mkdir -p "${MAGISK_STAGE}/system/product/overlay"
+cp -r "${SCRIPT_DIR}/magisk/." "${MAGISK_STAGE}/"
+cp "${OUT_DIR}/system/product/overlay/TucanaUdfpsOverlay.apk" \
+   "${MAGISK_STAGE}/system/product/overlay/TucanaUdfpsOverlay.apk"
+chmod +x "${MAGISK_STAGE}/post-fs-data.sh" "${MAGISK_STAGE}/META-INF/com/google/android/update-binary"
+
+MAGISK_ZIP="$(cd "${OUT_DIR}" && pwd)/tucana-system-fod-magisk.zip"
+python3 - "${MAGISK_STAGE}" "${MAGISK_ZIP}" <<'PY'
+import os, sys, zipfile
+stage, out_zip = sys.argv[1], sys.argv[2]
+with zipfile.ZipFile(out_zip, "w", zipfile.ZIP_DEFLATED) as zf:
+    for root, _, files in os.walk(stage):
+        for fn in sorted(files):
+            full = os.path.join(root, fn)
+            rel = os.path.relpath(full, stage)
+            zf.write(full, rel)
+PY
+
 echo "Package /system genere dans: ${OUT_DIR}"
-ls -lh "${OUT_DIR}/system/product/overlay/TucanaUdfpsOverlay.apk"
+ls -lh "${OUT_DIR}/system/product/overlay/TucanaUdfpsOverlay.apk" "${MAGISK_ZIP}"
