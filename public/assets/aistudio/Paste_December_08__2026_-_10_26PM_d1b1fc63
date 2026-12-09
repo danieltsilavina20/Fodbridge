@@ -1,0 +1,145 @@
+
+~ # su -c '
+echo "=== 1. Toutes les methodes HIDL @2.1 ==="
+readelf -Ws /vendor/lib64/vendor.goodix.hardware.biometrics.fingerprint@2.1.so | grep "_hidl_"
+
+echo "=== 2. Symboles & strings dans fingerprint.goodix_fod.sm6150.so ==="
+readelf -Ws /vendor/lib64/hw/fingerprint.goodix_fod.sm6150.so | grep -iE "ext|cmd|test|send|ui|goodix"
+strings /vendor/lib64/hw/fingerprint.goodix_fod.sm6150.so | grep -iE "extcmd|testcmd|sendcommand|miui|uiready|hbm|cyan|touchcenter"
+
+echo "=== 3. Symboles & strings dans libudfpshandler + service xiaomi ==="
+readelf -Ws /vendor/lib64/libudfpshandler.so | grep -iE "udfps|fod|ext|cmd|finger"
+strings /vendor/lib64/libudfpshandler.so | grep -iE "fod|hbm|ext|cmd|xiaomi|goodix|touch"
+strings /vendor/bin/hw/android.hardware.biometrics.fingerprint-service.xiaomi | grep -iE "goodix|testcmd|sendcommand|extcmd|fod_ui|hbm"
+'
+=== 1. Toutes les methodes HIDL @2.1 ===
+    23: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZN7android4hidl4base4V1_08BpHwBase20_hidl_interfaceChainEPNS_8hardware10IInterfaceEPNS4_7details16HidlInstrumentorENSt3__18functionIFvRKNS4_8hidl_vecINS4_11hidl_stringEEEEEE
+    24: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZN7android4hidl4base4V1_08BpHwBase11_hidl_debugEPNS_8hardware10IInterfaceEPNS4_7details16HidlInstrumentorERKNS4_11hidl_handleERKNS4_8hidl_vecINS4_11hidl_stringEEE
+    25: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZN7android4hidl4base4V1_08BpHwBase25_hidl_interfaceDescriptorEPNS_8hardware10IInterfaceEPNS4_7details16HidlInstrumentorENSt3__18functionIFvRKNS4_11hidl_stringEEEE
+    26: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZN7android4hidl4base4V1_08BpHwBase18_hidl_getHashChainEPNS_8hardware10IInterfaceEPNS4_7details16HidlInstrumentorENSt3__18functionIFvRKNS4_8hidl_vecINS4_10hidl_arrayIhLm32EJEEEEEEEE
+    27: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZN7android4hidl4base4V1_08BpHwBase27_hidl_setHALInstrumentationEPNS_8hardware10IInterfaceEPNS4_7details16HidlInstrumentorE
+    30: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZN7android4hidl4base4V1_08BpHwBase10_hidl_pingEPNS_8hardware10IInterfaceEPNS4_7details16HidlInstrumentorE
+    31: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZN7android4hidl4base4V1_08BpHwBase18_hidl_getDebugInfoEPNS_8hardware10IInterfaceEPNS4_7details16HidlInstrumentorENSt3__18functionIFvRKNS2_9DebugInfoEEEE
+    32: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZN7android4hidl4base4V1_08BpHwBase27_hidl_notifySyspropsChangedEPNS_8hardware10IInterfaceEPNS4_7details16HidlInstrumentorE
+   160: 0000000000043290   836 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_135BnHwGoodixFingerprintDaemonCallback21_hidl_onAuthenticatedEPN7android4hidl4base4V1_08BnHwBaseERKNS6_8hardware6ParcelEPSD_NSt3__18functionIFvRSD_EEE
+   161: 0000000000037ed0   828 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_127BnHwGoodixFingerprintDaemon13_hidl_testCmdEPN7android4hidl4base4V1_08BnHwBaseERKNS6_8hardware6ParcelEPSD_NSt3__18functionIFvRSD_EEE
+   169: 00000000000376c0   828 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_127BnHwGoodixFingerprintDaemon18_hidl_initCallbackEPN7android4hidl4base4V1_08BnHwBaseERKNS6_8hardware6ParcelEPSD_NSt3__18functionIFvRSD_EEE
+   177: 0000000000052330   720 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_130BnHwGoodixFingerprintDaemonExt18_hidl_setSafeClassEPN7android4hidl4base4V1_08BnHwBaseERKNS6_8hardware6ParcelEPSD_NSt3__18functionIFvRSD_EEE
+   202: 0000000000052e30   656 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_130BnHwGoodixFingerprintDaemonExt19_hidl_cameraCaptureEPN7android4hidl4base4V1_08BnHwBaseERKNS6_8hardware6ParcelEPSD_NSt3__18functionIFvRSD_EEE
+   203: 00000000000538b0   656 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_130BnHwGoodixFingerprintDaemonExt15_hidl_screenOffEPN7android4hidl4base4V1_08BnHwBaseERKNS6_8hardware6ParcelEPSD_NSt3__18functionIFvRSD_EEE
+   204: 0000000000065580   656 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_131BnHwGoodixFingerprintDaemonFido26_hidl_stopAuthenticateFidoEPN7android4hidl4base4V1_08BnHwBaseERKNS6_8hardware6ParcelEPSD_NSt3__18functionIFvRSD_EEE
+   241: 000000000004ecf0  1012 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_130BpHwGoodixFingerprintDaemonExt14_hidl_screenOnEPN7android8hardware10IInterfaceEPNS7_7details16HidlInstrumentorE
+   248: 0000000000062830  1208 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_131BpHwGoodixFingerprintDaemonFido22_hidl_authenticateFidoEPN7android8hardware10IInterfaceEPNS7_7details16HidlInstrumentorEjRKNS7_8hidl_vecIhEESG_
+   251: 0000000000050560  1012 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_130BpHwGoodixFingerprintDaemonExt17_hidl_pauseEnrollEPN7android8hardware10IInterfaceEPNS7_7details16HidlInstrumentorE
+   265: 0000000000042cd0   764 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_135BnHwGoodixFingerprintDaemonCallback20_hidl_onEnrollResultEPN7android4hidl4base4V1_08BnHwBaseERKNS6_8hardware6ParcelEPSD_NSt3__18functionIFvRSD_EEE
+   266: 0000000000050160  1012 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_130BpHwGoodixFingerprintDaemonExt13_hidl_lockoutEPN7android8hardware10IInterfaceEPNS7_7details16HidlInstrumentorE
+   278: 00000000000748a0  1088 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_130BnHwGoodixFingerprintDaemonHbd18_hidl_initCallbackEPN7android4hidl4base4V1_08BnHwBaseERKNS6_8hardware6ParcelEPSD_NSt3__18functionIFvRSD_EEE
+   288: 000000000004e8d0  1048 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_130BpHwGoodixFingerprintDaemonExt21_hidl_enableFfFeatureEPN7android8hardware10IInterfaceEPNS7_7details16HidlInstrumentorEh
+   299: 00000000000402d0   936 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_135BpHwGoodixFingerprintDaemonCallback20_hidl_onEnrollResultEPN7android8hardware10IInterfaceEPNS7_7details16HidlInstrumentorEmjjj
+   300: 00000000000435e0   692 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_135BnHwGoodixFingerprintDaemonCallback13_hidl_onErrorEPN7android4hidl4base4V1_08BnHwBaseERKNS6_8hardware6ParcelEPSD_NSt3__18functionIFvRSD_EEE
+   305: 000000000004f8f0  1012 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_130BpHwGoodixFingerprintDaemonExt19_hidl_reset_lockoutEPN7android8hardware10IInterfaceEPNS7_7details16HidlInstrumentorE
+   306: 000000000004fcf0  1132 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_130BpHwGoodixFingerprintDaemonExt13_hidl_dumpCmdEPN7android8hardware10IInterfaceEPNS7_7details16HidlInstrumentorEjRKNS7_8hidl_vecIhEE
+   312: 0000000000035400   928 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_127BpHwGoodixFingerprintDaemon18_hidl_initCallbackEPN7android8hardware10IInterfaceEPNS7_7details16HidlInstrumentorERKNS6_2spINS4_32IGoodixFingerprintDaemonCallbackEEE
+   316: 0000000000051ef0  1088 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_130BnHwGoodixFingerprintDaemonExt18_hidl_initCallbackEPN7android4hidl4base4V1_08BnHwBaseERKNS6_8hardware6ParcelEPSD_NSt3__18functionIFvRSD_EEE
+   320: 0000000000041110   896 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_135BpHwGoodixFingerprintDaemonCallback15_hidl_onRemovedEPN7android8hardware10IInterfaceEPNS7_7details16HidlInstrumentorEmjj
+   327: 0000000000036120   892 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_127BpHwGoodixFingerprintDaemon17_hidl_sendCommandEPN7android8hardware10IInterfaceEPNS7_7details16HidlInstrumentorEjRKNS7_8hidl_vecIhEENSt3__18functionIFviRKNSD_IaEEEEE
+   337: 0000000000064db0  1088 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_131BnHwGoodixFingerprintDaemonFido18_hidl_initCallbackEPN7android4hidl4base4V1_08BnHwBaseERKNS6_8hardware6ParcelEPSD_NSt3__18functionIFvRSD_EEE
+   343: 000000000004d8b0  1012 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_130BpHwGoodixFingerprintDaemonExt20_hidl_stopNavigationEPN7android8hardware10IInterfaceEPNS7_7details16HidlInstrumentorE
+   349: 0000000000052b60   720 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_130BnHwGoodixFingerprintDaemonExt29_hidl_enableFingerprintModuleEPN7android4hidl4base4V1_08BnHwBaseERKNS6_8hardware6ParcelEPSD_NSt3__18functionIFvRSD_EEE
+   353: 000000000005d670   792 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_138BnHwGoodixFingerprintDaemonExtCallback12_hidl_onDumpEPN7android4hidl4base4V1_08BnHwBaseERKNS6_8hardware6ParcelEPSD_NSt3__18functionIFvRSD_EEE
+   357: 0000000000052600   720 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_130BnHwGoodixFingerprintDaemonExt14_hidl_navigateEPN7android4hidl4base4V1_08BnHwBaseERKNS6_8hardware6ParcelEPSD_NSt3__18functionIFvRSD_EEE
+   358: 0000000000053350   720 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_130BnHwGoodixFingerprintDaemonExt21_hidl_enableFfFeatureEPN7android4hidl4base4V1_08BnHwBaseERKNS6_8hardware6ParcelEPSD_NSt3__18functionIFvRSD_EEE
+   377: 0000000000038210   740 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_127BnHwGoodixFingerprintDaemon17_hidl_sendCommandEPN7android4hidl4base4V1_08BnHwBaseERKNS6_8hardware6ParcelEPSD_NSt3__18functionIFvRSD_EEE
+   406: 000000000004ccd0   928 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_130BpHwGoodixFingerprintDaemonExt18_hidl_initCallbackEPN7android8hardware10IInterfaceEPNS7_7details16HidlInstrumentorERKNS6_2spINS4_35IGoodixFingerprintDaemonExtCallbackEEE
+   431: 0000000000037b90   828 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_127BnHwGoodixFingerprintDaemon15_hidl_setNotifyEPN7android4hidl4base4V1_08BnHwBaseERKNS6_8hardware6ParcelEPSD_NSt3__18functionIFvRSD_EEE
+   433: 000000000004d070  1048 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_130BpHwGoodixFingerprintDaemonExt18_hidl_setSafeClassEPN7android8hardware10IInterfaceEPNS7_7details16HidlInstrumentorEj
+   438: 0000000000053dd0   656 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_130BnHwGoodixFingerprintDaemonExt19_hidl_reset_lockoutEPN7android4hidl4base4V1_08BnHwBaseERKNS6_8hardware6ParcelEPSD_NSt3__18functionIFvRSD_EEE
+   447: 00000000000651f0   912 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_131BnHwGoodixFingerprintDaemonFido22_hidl_authenticateFidoEPN7android4hidl4base4V1_08BnHwBaseERKNS6_8hardware6ParcelEPSD_NSt3__18functionIFvRSD_EEE
+   452: 000000000007a850  1064 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_138BpHwGoodixFingerprintDaemonHbdCallback15_hidl_onHbdDataEPN7android8hardware10IInterfaceEPNS7_7details16HidlInstrumentorEmjjRKNS7_8hidl_vecIjEESG_
+   465: 0000000000043e90   836 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_135BnHwGoodixFingerprintDaemonCallback21_hidl_onDaemonMessageEPN7android4hidl4base4V1_08BnHwBaseERKNS6_8hardware6ParcelEPSD_NSt3__18functionIFvRSD_EEE
+   482: 0000000000074f70   656 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_130BnHwGoodixFingerprintDaemonHbd13_hidl_stopHbdEPN7android4hidl4base4V1_08BnHwBaseERKNS6_8hardware6ParcelEPSD_NSt3__18functionIFvRSD_EEE
+   486: 000000000004e4d0  1012 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_130BpHwGoodixFingerprintDaemonExt23_hidl_stopCameraCaptureEPN7android8hardware10IInterfaceEPNS7_7details16HidlInstrumentorE
+   487: 0000000000054060   828 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_130BnHwGoodixFingerprintDaemonExt13_hidl_dumpCmdEPN7android4hidl4base4V1_08BnHwBaseERKNS6_8hardware6ParcelEPSD_NSt3__18functionIFvRSD_EEE
+   510: 0000000000053b40   656 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_130BnHwGoodixFingerprintDaemonExt15_hidl_enumerateEPN7android4hidl4base4V1_08BnHwBaseERKNS6_8hardware6ParcelEPSD_NSt3__18functionIFvRSD_EEE
+   518: 0000000000041840   972 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_135BpHwGoodixFingerprintDaemonCallback21_hidl_onDaemonMessageEPN7android8hardware10IInterfaceEPNS7_7details16HidlInstrumentorEmjjRKNS7_8hidl_vecIhEE
+   532: 00000000000543a0   656 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_130BnHwGoodixFingerprintDaemonExt13_hidl_lockoutEPN7android4hidl4base4V1_08BnHwBaseERKNS6_8hardware6ParcelEPSD_NSt3__18functionIFvRSD_EEE
+   533: 00000000000630f0  1084 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_131BpHwGoodixFingerprintDaemonFido15_hidl_isIdValidEPN7android8hardware10IInterfaceEPNS7_7details16HidlInstrumentorEjj
+   538: 0000000000065da0   688 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_131BnHwGoodixFingerprintDaemonFido23_hidl_invokeFidoCommandEPN7android4hidl4base4V1_08BnHwBaseERKNS6_8hardware6ParcelEPSD_NSt3__18functionIFvRSD_EEE
+   541: 0000000000065b20   636 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_131BnHwGoodixFingerprintDaemonFido15_hidl_getIdListEPN7android4hidl4base4V1_08BnHwBaseERKNS6_8hardware6ParcelEPSD_NSt3__18functionIFvRSD_EEE
+   551: 000000000004e0d0  1012 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_130BpHwGoodixFingerprintDaemonExt19_hidl_cameraCaptureEPN7android8hardware10IInterfaceEPNS7_7details16HidlInstrumentorE
+   555: 000000000006c750   936 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_139BpHwGoodixFingerprintDaemonFidoCallback25_hidl_onAuthenticatedFidoEPN7android8hardware10IInterfaceEPNS7_7details16HidlInstrumentorEmjRKNS7_8hidl_vecIhEE
+   556: 0000000000073480  1048 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_130BpHwGoodixFingerprintDaemonHbd27_hidl_enableBioAssayFeatureEPN7android8hardware10IInterfaceEPNS7_7details16HidlInstrumentorEh
+   571: 0000000000035cb0  1132 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_127BpHwGoodixFingerprintDaemon13_hidl_testCmdEPN7android8hardware10IInterfaceEPNS7_7details16HidlInstrumentorEjRKNS7_8hidl_vecIhEE
+   573: 0000000000035910   928 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_127BpHwGoodixFingerprintDaemon15_hidl_setNotifyEPN7android8hardware10IInterfaceEPNS7_7details16HidlInstrumentorERKNS6_2spINS4_32IGoodixFingerprintDaemonCallbackEEE
+   574: 0000000000054630   656 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_130BnHwGoodixFingerprintDaemonExt17_hidl_pauseEnrollEPN7android4hidl4base4V1_08BnHwBaseERKNS6_8hardware6ParcelEPSD_NSt3__18functionIFvRSD_EEE
+   578: 0000000000040db0   860 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_135BpHwGoodixFingerprintDaemonCallback13_hidl_onErrorEPN7android8hardware10IInterfaceEPNS7_7details16HidlInstrumentorEmj
+   593: 00000000000528d0   656 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_130BnHwGoodixFingerprintDaemonExt20_hidl_stopNavigationEPN7android4hidl4base4V1_08BnHwBaseERKNS6_8hardware6ParcelEPSD_NSt3__18functionIFvRSD_EEE
+   596: 0000000000062cf0  1012 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_131BpHwGoodixFingerprintDaemonFido26_hidl_stopAuthenticateFidoEPN7android8hardware10IInterfaceEPNS7_7details16HidlInstrumentorE
+   597: 0000000000063530   808 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_131BpHwGoodixFingerprintDaemonFido15_hidl_getIdListEPN7android8hardware10IInterfaceEPNS7_7details16HidlInstrumentorEjNSt3__18functionIFviRKNS7_8hidl_vecIiEEEEE
+   605: 00000000000728e0   928 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_130BpHwGoodixFingerprintDaemonHbd18_hidl_initCallbackEPN7android8hardware10IInterfaceEPNS7_7details16HidlInstrumentorERKNS6_2spINS4_35IGoodixFingerprintDaemonHbdCallbackEEE
+   607: 000000000004f4f0  1012 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_130BpHwGoodixFingerprintDaemonExt15_hidl_enumerateEPN7android8hardware10IInterfaceEPNS7_7details16HidlInstrumentorE
+   609: 0000000000075200   720 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_130BnHwGoodixFingerprintDaemonHbd27_hidl_enableBioAssayFeatureEPN7android4hidl4base4V1_08BnHwBaseERKNS6_8hardware6ParcelEPSD_NSt3__18functionIFvRSD_EEE
+   613: 0000000000065810   772 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_131BnHwGoodixFingerprintDaemonFido15_hidl_isIdValidEPN7android4hidl4base4V1_08BnHwBaseERKNS6_8hardware6ParcelEPSD_NSt3__18functionIFvRSD_EEE
+   618: 0000000000072c80  1012 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_130BpHwGoodixFingerprintDaemonHbd14_hidl_startHbdEPN7android8hardware10IInterfaceEPNS7_7details16HidlInstrumentorE
+   626: 000000000004dcb0  1048 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_130BpHwGoodixFingerprintDaemonExt29_hidl_enableFingerprintModuleEPN7android8hardware10IInterfaceEPNS7_7details16HidlInstrumentorEh
+   627: 00000000000548c0   656 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_130BnHwGoodixFingerprintDaemonExt18_hidl_resumeEnrollEPN7android4hidl4base4V1_08BnHwBaseERKNS6_8hardware6ParcelEPSD_NSt3__18functionIFvRSD_EEE
+   632: 0000000000043b70   792 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_135BnHwGoodixFingerprintDaemonCallback15_hidl_onTestCmdEPN7android4hidl4base4V1_08BnHwBaseERKNS6_8hardware6ParcelEPSD_NSt3__18functionIFvRSD_EEE
+   642: 00000000000530c0   656 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_130BnHwGoodixFingerprintDaemonExt23_hidl_stopCameraCaptureEPN7android4hidl4base4V1_08BnHwBaseERKNS6_8hardware6ParcelEPSD_NSt3__18functionIFvRSD_EEE
+   647: 000000000004f0f0  1012 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_130BpHwGoodixFingerprintDaemonExt15_hidl_screenOffEPN7android8hardware10IInterfaceEPNS7_7details16HidlInstrumentorE
+   651: 0000000000042fd0   692 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_135BnHwGoodixFingerprintDaemonCallback16_hidl_onAcquiredEPN7android4hidl4base4V1_08BnHwBaseERKNS6_8hardware6ParcelEPSD_NSt3__18functionIFvRSD_EEE
+   658: 0000000000050960  1012 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_130BpHwGoodixFingerprintDaemonExt18_hidl_resumeEnrollEPN7android8hardware10IInterfaceEPNS7_7details16HidlInstrumentorE
+   661: 0000000000063860   848 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_131BpHwGoodixFingerprintDaemonFido23_hidl_invokeFidoCommandEPN7android8hardware10IInterfaceEPNS7_7details16HidlInstrumentorERKNS7_8hidl_vecIhEENSt3__18functionIFviRKNSD_IaEEEEE
+   665: 0000000000062490   928 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_131BpHwGoodixFingerprintDaemonFido18_hidl_initCallbackEPN7android8hardware10IInterfaceEPNS7_7details16HidlInstrumentorERKNS6_2spINS4_36IGoodixFingerprintDaemonFidoCallbackEEE
+   667: 0000000000053620   656 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_130BnHwGoodixFingerprintDaemonExt14_hidl_screenOnEPN7android4hidl4base4V1_08BnHwBaseERKNS6_8hardware6ParcelEPSD_NSt3__18functionIFvRSD_EEE
+   692: 0000000000041490   936 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_135BpHwGoodixFingerprintDaemonCallback15_hidl_onTestCmdEPN7android8hardware10IInterfaceEPNS7_7details16HidlInstrumentorEmjRKNS7_8hidl_vecIhEE
+   702: 000000000005c300   936 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_138BpHwGoodixFingerprintDaemonExtCallback12_hidl_onDumpEPN7android8hardware10IInterfaceEPNS7_7details16HidlInstrumentorEmjRKNS7_8hidl_vecIhEE
+   709: 0000000000073080  1012 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_130BpHwGoodixFingerprintDaemonHbd13_hidl_stopHbdEPN7android8hardware10IInterfaceEPNS7_7details16HidlInstrumentorE
+   712: 000000000007bc50   920 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_138BnHwGoodixFingerprintDaemonHbdCallback15_hidl_onHbdDataEPN7android4hidl4base4V1_08BnHwBaseERKNS6_8hardware6ParcelEPSD_NSt3__18functionIFvRSD_EEE
+   713: 00000000000409e0   972 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_135BpHwGoodixFingerprintDaemonCallback21_hidl_onAuthenticatedEPN7android8hardware10IInterfaceEPNS7_7details16HidlInstrumentorEmjjRKNS7_8hidl_vecIhEE
+   714: 00000000000438a0   720 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_135BnHwGoodixFingerprintDaemonCallback15_hidl_onRemovedEPN7android4hidl4base4V1_08BnHwBaseERKNS6_8hardware6ParcelEPSD_NSt3__18functionIFvRSD_EEE
+   716: 0000000000074ce0   656 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_130BnHwGoodixFingerprintDaemonHbd14_hidl_startHbdEPN7android4hidl4base4V1_08BnHwBaseERKNS6_8hardware6ParcelEPSD_NSt3__18functionIFvRSD_EEE
+   746: 000000000004d490  1048 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_130BpHwGoodixFingerprintDaemonExt14_hidl_navigateEPN7android8hardware10IInterfaceEPNS7_7details16HidlInstrumentorEj
+   749: 000000000006dac0   792 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_139BnHwGoodixFingerprintDaemonFidoCallback25_hidl_onAuthenticatedFidoEPN7android4hidl4base4V1_08BnHwBaseERKNS6_8hardware6ParcelEPSD_NSt3__18functionIFvRSD_EEE
+   779: 0000000000040680   860 FUNC    GLOBAL DEFAULT   15 _ZN6vendor6goodix8hardware10biometrics11fingerprint4V2_135BpHwGoodixFingerprintDaemonCallback16_hidl_onAcquiredEPN7android8hardware10IInterfaceEPNS7_7details16HidlInstrumentorEmj
+=== 2. Symboles & strings dans fingerprint.goodix_fod.sm6150.so ===
+     3: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _Z24xiaomi_perf_lock_acquirei
+     5: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZN6goodix11EventCenter9postEventE15gf_event_type_t
+     6: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZN6goodix12DelmarSensor17setCoordinateInfoEP27gf_delmar_coordinate_info_t
+     7: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZN6goodix12DelmarSensor20updateSensorPriorityEv
+     8: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZN6goodix13HalContextExtC1Ev
+     9: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZN6goodix15FingerprintCore10postEnrollEv
+    10: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZN6goodix15FingerprintCore12authenticateEmj
+    11: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZN6goodix15FingerprintCore14setActiveGroupEjPKc
+    12: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZN6goodix15FingerprintCore18getAuthenticatorIdEv
+    13: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZN6goodix15FingerprintCore6cancelEb
+    14: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZN6goodix15FingerprintCore6enrollEPKvjj
+    15: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZN6goodix15FingerprintCore6removeEjj
+    16: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZN6goodix15FingerprintCore9enumerateEv
+    17: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZN6goodix15FingerprintCore9preEnrollEv
+    18: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZN6goodix15FingerprintCore9setNotifyEPFvPK18gf_fingerprint_msgE
+    19: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZN6goodix15registerServiceEPNS_10HalContextE
+    20: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZN6goodix25CustomizedFingerprintCore15setClientCancelEb
+goodixExtCmd
+[%s] touchCenterX=%d, touchCenterY=%d
+[%s] receive MIUI cmd=%u, param=%u
+[%s] set HBM and CYAN status : %d
+=== 3. Symboles & strings dans libudfpshandler + service xiaomi ===
+    41: 0000000000004030    24 OBJECT  WEAK   DEFAULT   25 _ZN4aidl7android8hardware10biometrics11fingerprint8ISession4hashE
+    42: 0000000000004050    24 OBJECT  WEAK   DEFAULT   25 _ZN4aidl7android8hardware10biometrics11fingerprint16ISessionCallback4hashE
+    43: 0000000000004088     8 OBJECT  WEAK   DEFAULT   25 _ZGVN4aidl7android8hardware10biometrics11fingerprint12IFingerprint4hashE
+    44: 0000000000003008    88 OBJECT  WEAK   DEFAULT   17 _ZTV18XiaomiUdfpsHandler
+    46: 0000000000004048     8 OBJECT  WEAK   DEFAULT   25 _ZGVN4aidl7android8hardware10biometrics11fingerprint8ISession4hashE
+    47: 0000000000004068     8 OBJECT  WEAK   DEFAULT   25 _ZGVN4aidl7android8hardware10biometrics11fingerprint16ISessionCallback4hashE
+    48: 0000000000004070    24 OBJECT  WEAK   DEFAULT   25 _ZN4aidl7android8hardware10biometrics11fingerprint12IFingerprint4hashE
+    49: 0000000000004000    16 OBJECT  GLOBAL DEFAULT   24 UDFPS_HANDLER_FACTORY
+_ZTV18XiaomiUdfpsHandler
+/dev/xiaomi-touch
+/sys/devices/platform/soc/soc:qcom,dsi-display/fod_ui
+UdfpsHandler.xiaomi_sm6150
+device/xiaomi/sm6150-common/udfps/UdfpsHandler.cpp
+.text
+goodix:gf_fingerprint
+goodix
+goodix_fod
+goodix_fod6
+~ #

@@ -1,0 +1,8 @@
+service fodbridged /system/bin/fodbridged --cmd 10 --mode both --param-format u32_3
+    class late_start
+    user root
+    group root
+    disabled
+
+on property:sys.boot_completed=1
+    start fodbridged

@@ -1,0 +1,59 @@
+name: Build fodbridged (arm64-v8a)
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  test-host:
+    name: Unit Tests (Host x86_64)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run C++ unit tests
+        run: |
+          make -C fodbridged test
+
+  build-android-arm64:
+    name: Build Android arm64-v8a Binary
+    needs: test-host
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Android NDK
+        uses: nttld/setup-ndk@v1
+        id: setup-ndk
+        with:
+          ndk-version: r27c
+          add-to-path: true
+
+      - name: Build fodbridged static arm64-v8a
+        env:
+          NDK_ROOT: ${{ steps.setup-ndk.outputs.ndk-path }}
+        run: |
+          make -C fodbridged android-arm64 NDK="${NDK_ROOT}"
+          file fodbridged/build/arm64-v8a/fodbridged
+          ls -lh fodbridged/build/arm64-v8a/fodbridged
+
+      - name: Package release bundle
+        run: |
+          mkdir -p dist
+          cp fodbridged/build/arm64-v8a/fodbridged dist/fodbridged
+          cp fodbridged/deploy/fodbridge.rc dist/fodbridge.rc
+          cp fodbridged/deploy/magisk-test.sh dist/magisk-test.sh
+          chmod +x dist/fodbridged dist/magisk-test.sh
+          sha256sum dist/fodbridged > dist/fodbridged.sha256
+
+      - name: Upload fodbridged artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: fodbridged-arm64-v8a
+          path: dist/
+          retention-days: 30

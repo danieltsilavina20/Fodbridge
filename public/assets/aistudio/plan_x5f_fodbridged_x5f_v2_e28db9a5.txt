@@ -1,0 +1,255 @@
+PLAN FODBRIDGED V2 - PONT MIUI ExtCmd + HBM POUR GSI
+=====================================================
+Date : 08 decembre 2026
+Cible : GSI deployee sur Tucana, partition system / system_ext uniquement
+Principe : ne pas toucher vendor, framework, SystemUI, APK
+
+-----------------------------------------------------
+1. OBJECTIF
+-----------------------------------------------------
+Faire aboutir l'enrolement d'empreinte sur GSI.
+Au repos, la GSI detecte le doigt mais n'enrole jamais.
+Objectif final : dumpsys fingerprint passe de count 0 a count 1,
+avec onEnrollResult visible dans logcat.
+
+-----------------------------------------------------
+2. CONSTAT MESURE
+-----------------------------------------------------
+MistOS (qui marche) :
+- brightness : 154 -> 246 -> 267 -> 314 pendant l'appui
+- fod_ui : 0 -> 1
+- goodixExtCmd : 30 fois
+- Sequence : waitSensorUIReady -> goodixExtCmd cmd=10 param=1
+  -> set HBM and CYAN status : 1 -> setSensorUIReady UI ready
+  -> onEnrollResult
+- Delai waitSensorUIReady -> goodixExtCmd : environ 38 ms
+- dumpsys fingerprint : count 2 -> 3
+
+GSI (qui bloque) :
+- brightness : bloque a 393
+- fod_ui : reste a 0, hbm reste a 0
+- goodixExtCmd : 0 fois
+- Sequence : waitSensorUIReady -> rien -> finger has left
+  while waiting UI ready (7 fois)
+- onEnrollResult : 0 fois
+- dumpsys fingerprint : count 0 -> 0
+
+Points deja bons sur GSI, a ne pas casser :
+- HAL vendor identique, GF_SUCCESS sur toutes les commandes
+- Tactile OK : fp_state passe bien a 1
+- Geometrie identique : 540,1810,95
+- Bounds identiques : Rect(445,1715 - 635,1905)
+- Overlay UdfpsControllerOverlay deja affiche, cercle lumineux deja present
+
+Conclusion :
+Le HAL Goodix attend le signal MIUI cmd=10 pour debloquer
+setSensorUIReady. SystemUI AOSP de la GSI ne l'envoie pas.
+Il faut un pont qui traduit doigt pose -> MIUI cmd=10 + HBM.
+
+-----------------------------------------------------
+3. PRINCIPE DE LA SOLUTION
+-----------------------------------------------------
+Un seul binaire, fodbridged v2, qui fait 2 actions atomiques
+a chaque appui :
+
+DOIGT POSE :
+  1. Envoyer goodixExtCmd(cmd=10, param=1, x, y)
+     au service :
+     vendor.goodix.hardware.biometrics.fingerprint@2.1::IGoodixFingerprintDaemon/default
+  2. Ecrire 1 dans :
+     /sys/devices/platform/soc/soc:qcom,dsi-display/hbm
+
+DOIGT LEVE :
+  1. Envoyer goodixExtCmd(cmd=10, param=0, 0, 0)
+  2. Ecrire 0 dans le meme noeud hbm
+
+Notes importantes :
+- Ecrire dans hbm, pas dans fod_ui.
+  fod_ui est en lecture seule (-r--r--r--), c'est un miroir d'etat.
+  hbm est en ecriture (-rw-rw----), c'est le noeud de commande.
+  Le noyau mettra fod_ui a 1 tout seul apres.
+- Ne pas toucher a brightness directement. HBM s'en charge.
+- Delai max tolere : moins de 40 ms entre waitSensorUIReady
+  et l'envoi du cmd=10. Pas de sleep, polling rapide.
+
+-----------------------------------------------------
+4. ARCHITECTURE FODBRIDGED V2
+-----------------------------------------------------
+Composants internes :
+
+A. WATCHER fp_state
+   - Source : /sys/class/touch/tp_dev/fp_state
+   - Format : x,y,etat  exemple : 548,1845,1
+   - Polling : toutes les 5 a 10 ms
+   - Condition de declenchement :
+     etat == 1
+     ET x dans [445, 635]
+     ET y dans [1715, 1905]
+   - Utiliser x,y reels de fp_state pour touchCenterX/Y,
+     comme MistOS : 548-594 en X, 1802-1845 en Y
+
+B. CLIENT HIDL GOODIX
+   - Interface : vendor.goodix.hardware.biometrics.fingerprint@2.1
+   - Service : IGoodixFingerprintDaemon/default
+   - Methode : goodixExtCmd(cmd, param, x, y)
+   - Payload observe sur MistOS :
+     pose : cmd=10, param=1, x=centre doigt, y=centre doigt
+     leve : cmd=10, param=0, x=0, y=0
+   - Lier avec vendor.goodix.hardware.biometrics.fingerprint@2.1.so
+     depuis /vendor/lib64
+
+C. WRITER HBM
+   - Cible : /sys/devices/platform/soc/soc:qcom,dsi-display/hbm
+   - Valeurs : 1 pose, 0 leve
+   - Ouvrir une fois au demarrage, ecrire sans rouvrir a chaque fois
+     pour respecter le delai 40 ms
+
+D. MACHINE A ETATS
+   - ETAT_REPOS -> si fp_state==1 dans rectangle -> ENVOYE_POSE
+   - ENVOYE_POSE -> si fp_state==0 ou timeout -> ENVOYE_LEVE -> REPOS
+   - Anti-rebond : ne pas renvoyer cmd=10 param=1 tant que
+     l'etat est deja ENVOYE_POSE
+   - Securite : si le doigt reste plus de 5 secondes sans
+     reponse HAL, envoyer leve + hbm=0 et revenir a REPOS
+
+-----------------------------------------------------
+5. STRUCTURE DES FICHIERS DANS LA GSI DEBALEE
+-----------------------------------------------------
+Racine de la GSI deballee :
+
+system/
+  bin/
+    fodbridged                <- binaire compile, 0755
+                                contexte : hal_fingerprint_default_exec
+  etc/
+    init/
+      fodbridge.rc            <- service init
+
+system_ext/
+  etc/
+    selinux/
+      system_ext_sepolicy.cil <- ajouter les 3 regles CIL
+
+Contenu de system/etc/init/fodbridge.rc :
+
+  service fodbridged /system/bin/fodbridged
+      class late_start
+      user root
+      group root
+      seclabel u:r:hal_fingerprint_default:s0
+
+Contenu a ajouter dans system_ext_sepolicy.cil :
+
+  (allow hal_camera_default vendor_persist_sensors_file (dir (search)))
+  (allow tee unlabeled (dir (search)))
+  (allow hal_fingerprint_default default_android_hwservice (hwservice_manager (find)))
+
+-----------------------------------------------------
+6. ETAPES A SUIVRE
+-----------------------------------------------------
+ETAPE 0 - VERIFIER LA SIGNATURE ExtCmd DANS VENDOR
+  Objectif : ne pas coder la signature de memoire.
+  Commandes :
+    strings /vendor/lib64/vendor.goodix.hardware.biometrics.fingerprint@2.1.so | grep -i goodixExtCmd
+    nm -D /vendor/lib64/vendor.goodix.hardware.biometrics.fingerprint@2.1.so | grep -i ExtCmd
+  Resultat attendu : retrouver la methode goodixExtCmd
+  avec ses parametres cmd, param, x, y.
+  Si la signature differe, adapter le client HIDL avant de coder.
+
+ETAPE 1 - CODER FODBRIDGED V2
+  - Implementer Watcher fp_state 5-10 ms
+  - Implementer Client HIDL Goodix
+  - Implementer Writer HBM
+  - Implementer Machine a etats avec anti-rebond
+  - Log minimal pour debug :
+    FODBRIDGE: DOWN x=... y=... -> ExtCmd 10,1 + HBM 1
+    FODBRIDGE: UP -> ExtCmd 10,0 + HBM 0
+  - Ne pas ajouter de UI, pas de service Android, pas de JNI.
+
+ETAPE 2 - INTEGRER DANS LA GSI DEBALEE
+  - Copier system/bin/fodbridged avec droits 0755
+  - Copier system/etc/init/fodbridge.rc
+  - Ajouter les 3 regles dans system_ext_sepolicy.cil
+  - Verifier les permissions et contextes SELinux des 2 fichiers.
+
+ETAPE 3 - NETTOYER LA GSI
+  - Desactiver les services compat qui n'existent pas sur MistOS :
+    fps_hal.oplus.compat
+    fps_hal.oppo.compat
+  - Dans system/etc/init/, mettre disabled dans leurs .rc
+    ou renommer leurs .rc.
+  - Ne pas toucher a vendor, framework, SystemUI.
+  - Ne pas ajouter persist.sys.hbmservice_file.
+    MistOS n'en a pas besoin.
+
+ETAPE 4 - REPACK ET FLASH
+  - Repack la GSI avec la structure habituelle.
+  - Flash, wipe data fingerprint si necessaire avant test.
+  - Redemarrer et laisser le systeme se stabiliser 30 secondes.
+
+ETAPE 5 - TEST D'ENROLEMENT
+  - Aller dans Parametres > Securite > Empreinte
+  - Lancer un nouvel enrolement
+  - Poser le doigt dans le cercle, tenir 1 seconde,
+    lever, reposer, comme sur MistOS.
+  - Observer logcat en parallele si possible.
+
+ETAPE 6 - VALIDATION EN 3 POINTS
+  Point 1 - Signal ExtCmd recu :
+    logcat | grep goodixExtCmd
+    Attendu :
+      [goodixExtCmd] receive MIUI cmd=10, param=1
+      [goodixExtCmd] set HBM and CYAN status : 1
+      [setSensorUIReady] UI ready
+
+  Point 2 - HBM reel :
+    cat /sys/devices/platform/soc/soc:qcom,dsi-display/fod_ui
+    Attendu : 0 -> 1 quand le doigt est pose, 1 -> 0 quand leve.
+
+  Point 3 - Enrolement reel :
+    dumpsys fingerprint
+    Attendu : count 0 -> 1
+    Attendu : onEnrollResult visible dans logcat.
+
+ETAPE 7 - DEBUG SI ECHEC
+  Cas A : Point 1 = NON
+    - Verifier que fodbridged tourne : ps -A | grep fodbridged
+    - Verifier fp_state bouge : cat /sys/class/touch/tp_dev/fp_state
+      pendant appui, doit passer a x,y,1
+    - Verifier la signature HIDL de l'Etape 0
+    - Verifier AVC : dmesg | grep avc | grep -i fingerprint
+
+  Cas B : Point 1 = OUI, Point 2 = NON
+    - HBM bloque par SELinux ou mauvais noeud
+    - Verifier droits : ls -lZ /sys/devices/platform/soc/soc:qcom,dsi-display/hbm
+    - Verifier AVC hbm / sysfs_hbm
+
+  Cas C : Point 1 et 2 = OUI, Point 3 = NON
+    - TEE / persist bloque encore
+    - Verifier les 3 regles CIL bien presentes
+    - Verifier AVC : dmesg | grep -E 'qseecomd|tee|persist'
+
+-----------------------------------------------------
+7. REGLES A RESPECTER
+-----------------------------------------------------
+- Ne pas modifier vendor.
+- Ne pas modifier framework.
+- Ne pas modifier SystemUI ou les APK.
+- Ne pas utiliser de hack build.prop.
+- Ne pas mettre SELinux en permissive global.
+- Une seule source de verite : les logs reels.
+- Si un test echoue, corriger une seule chose a la fois,
+  puis retester.
+
+-----------------------------------------------------
+8. CRITERES DE SUCCES FINAL
+-----------------------------------------------------
+- goodixExtCmd cmd=10 param=1 recu a chaque appui.
+- fod_ui passe a 1 a chaque appui, revient a 0 au leve.
+- Enrolement complet sans boucle finger has left.
+- Empreinte utilisable pour deverrouillage apres reboot.
+- Aucun nouveau AVC critique lie a fingerprint / tee / hbm.
+
+-----------------------------------------------------
+FIN DU PLAN
+-----------------------------------------------------
