@@ -1,0 +1,377 @@
+=== DATE ===
+Wed Dec  9 07:24:32 EAT 2026
+=== SELINUX CONTEXT ===
+u:r:magisk:s0
+=== DAEMON STDOUT ===
+FODBRIDGE: Watcher tactile actif sur /dev/input/event4
+FODBRIDGE: Connecte a IGoodixFingerprintDaemon/default via /dev/binderfs/hwbinder (handle=1)
+FODBRIDGE: Daemon pret (center=540,1810 radius=160 cmd=10 timeout=5000ms)
+FODBRIDGE: fp_state x=554 y=1827 state=0
+FODBRIDGE: fp_state x=572 y=1832 state=1
+FODBRIDGE: DOWN x=572 y=1832 -> HBM 1 + cmd=10,1
+FODBRIDGE: testCmd(10, 12B) OK
+FODBRIDGE ERR: sendCommand(10, 12B) echec: BR_DEAD_REPLY (service mort ou redemarre)
+FODBRIDGE: fp_state x=567 y=1839 state=1
+FODBRIDGE: fp_state x=569 y=1840 state=1
+FODBRIDGE: fp_state x=573 y=1842 state=1
+FODBRIDGE: fp_state x=575 y=1843 state=1
+FODBRIDGE: fp_state x=576 y=1843 state=1
+FODBRIDGE: fp_state x=579 y=1843 state=1
+FODBRIDGE: fp_state x=579 y=1842 state=1
+FODBRIDGE: fp_state x=580 y=1842 state=1
+FODBRIDGE: fp_state x=581 y=1841 state=1
+FODBRIDGE: fp_state x=582 y=1837 state=1
+FODBRIDGE: fp_state x=583 y=1836 state=1
+FODBRIDGE: fp_state x=584 y=1835 state=1
+FODBRIDGE: fp_state x=587 y=1835 state=1
+FODBRIDGE: fp_state x=589 y=1836 state=1
+FODBRIDGE: fp_state x=591 y=1837 state=1
+FODBRIDGE: fp_state x=594 y=1838 state=1
+FODBRIDGE: fp_state x=595 y=1839 state=1
+FODBRIDGE: fp_state x=597 y=1839 state=1
+FODBRIDGE: fp_state x=598 y=1840 state=1
+FODBRIDGE: fp_state x=583 y=1831 state=1
+FODBRIDGE: fp_state x=580 y=1828 state=1
+FODBRIDGE: fp_state x=579 y=1826 state=1
+FODBRIDGE: fp_state x=579 y=1825 state=1
+FODBRIDGE: fp_state x=578 y=1822 state=1
+FODBRIDGE: fp_state x=583 y=1823 state=1
+FODBRIDGE: fp_state x=602 y=1832 state=1
+FODBRIDGE: fp_state x=610 y=1841 state=1
+FODBRIDGE: fp_state x=610 y=1841 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE ERR: Connexion hwbinder echouee: IServiceManager::get: service introuvable (type=1935813253, handle=0)
+FODBRIDGE: fp_state x=590 y=1867 state=1
+FODBRIDGE: DOWN x=590 y=1867 -> HBM 1 + cmd=10,1
+FODBRIDGE: Connecte a IGoodixFingerprintDaemon/default via /dev/binderfs/hwbinder (handle=1)
+FODBRIDGE: testCmd(10, 12B) OK
+FODBRIDGE ERR: sendCommand(10, 12B) echec: BR_DEAD_REPLY (service mort ou redemarre)
+FODBRIDGE: fp_state x=585 y=1860 state=1
+FODBRIDGE: fp_state x=584 y=1860 state=1
+FODBRIDGE: fp_state x=591 y=1872 state=1
+FODBRIDGE: fp_state x=592 y=1873 state=1
+FODBRIDGE: fp_state x=596 y=1876 state=1
+FODBRIDGE: fp_state x=597 y=1878 state=1
+FODBRIDGE: fp_state x=600 y=1879 state=1
+FODBRIDGE: fp_state x=601 y=1880 state=1
+FODBRIDGE: fp_state x=598 y=1880 state=1
+FODBRIDGE: fp_state x=593 y=1881 state=1
+FODBRIDGE: fp_state x=584 y=1864 state=1
+FODBRIDGE: fp_state x=578 y=1858 state=1
+FODBRIDGE: fp_state x=566 y=1851 state=1
+FODBRIDGE: fp_state x=555 y=1843 state=1
+FODBRIDGE: fp_state x=547 y=1835 state=1
+FODBRIDGE: fp_state x=547 y=1835 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE ERR: Connexion hwbinder echouee: IServiceManager::get: service introuvable (type=1935813253, handle=0)
+FODBRIDGE: fp_state x=527 y=1758 state=1
+FODBRIDGE: DOWN x=527 y=1758 -> HBM 1 + cmd=10,1
+FODBRIDGE: Connecte a IGoodixFingerprintDaemon/default via /dev/binderfs/hwbinder (handle=1)
+FODBRIDGE: testCmd(10, 12B) OK
+FODBRIDGE ERR: sendCommand(10, 12B) echec: BR_DEAD_REPLY (service mort ou redemarre)
+FODBRIDGE: fp_state x=551 y=1780 state=1
+FODBRIDGE: fp_state x=555 y=1781 state=1
+FODBRIDGE: fp_state x=562 y=1783 state=1
+FODBRIDGE: fp_state x=567 y=1784 state=1
+FODBRIDGE: fp_state x=572 y=1785 state=1
+FODBRIDGE: fp_state x=575 y=1785 state=1
+FODBRIDGE: fp_state x=577 y=1785 state=1
+FODBRIDGE: fp_state x=580 y=1786 state=1
+FODBRIDGE: fp_state x=582 y=1787 state=1
+FODBRIDGE: fp_state x=581 y=1786 state=1
+FODBRIDGE: fp_state x=583 y=1786 state=1
+FODBRIDGE: fp_state x=584 y=1788 state=1
+FODBRIDGE: fp_state x=584 y=1789 state=1
+FODBRIDGE: fp_state x=584 y=1788 state=1
+FODBRIDGE: fp_state x=586 y=1791 state=1
+FODBRIDGE: fp_state x=587 y=1791 state=1
+FODBRIDGE: fp_state x=588 y=1791 state=1
+FODBRIDGE: fp_state x=573 y=1777 state=1
+FODBRIDGE: fp_state x=566 y=1769 state=1
+FODBRIDGE: fp_state x=560 y=1764 state=1
+FODBRIDGE: fp_state x=552 y=1753 state=1
+FODBRIDGE: fp_state x=541 y=1745 state=1
+FODBRIDGE: fp_state x=540 y=1742 state=1
+FODBRIDGE: fp_state x=540 y=1742 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE ERR: Connexion hwbinder echouee: IServiceManager::get: service introuvable (type=1935813253, handle=0)
+FODBRIDGE: Arret propre (HBM remis a 0)
+=== LOGCAT HAL / FOD ===
+12-09 07:24:29.344  9673  9673 E [GF_HAL][Device]: [open] Success to open device (/dev/goodix_fp) g_fd=7
+12-09 07:24:29.349  2967  2967 D UdfpsTouchOverlayBinder: [com.android.systemui.biometrics.ui.view.UdfpsTouchOverlay{e45be4 V.E...... ........ 0,0-1080,2340 #7f0b0a1a app:id/udfps_touch_overlay}-detached]: update shouldHandleTouches=false
+12-09 07:24:29.351  2632  2892 W FingerprintProvider/default: java.lang.NullPointerException: Attempt to invoke virtual method 'android.hardware.biometrics.fingerprint.ISession com.android.server.biometrics.sensors.fingerprint.aidl.AidlSession.getSession()' on a null object reference
+12-09 07:24:29.351  2632  2892 W FingerprintProvider/default: 	at com.android.server.biometrics.sensors.fingerprint.aidl.FingerprintProvider.lambda$setIgnoreDisplayTouches$19(FingerprintProvider.java:817)
+12-09 07:24:29.351  2632  2892 W FingerprintProvider/default: 	at com.android.server.biometrics.sensors.fingerprint.aidl.FingerprintProvider.$r8$lambda$OaAn6iZ6qWlNKUhOH1Vkyr9spi4(FingerprintProvider.java:0)
+12-09 07:24:29.351  2632  2892 W FingerprintProvider/default: 	at com.android.server.biometrics.sensors.fingerprint.aidl.FingerprintProvider$$ExternalSyntheticLambda19.run(R8$$SyntheticClass:0)
+12-09 07:24:29.403  2632  5061 D CoreBackPreview: Window{6b49001 u0 com.android.settings/com.android.settings.biometrics.fingerprint.FingerprintEnrollEnrolling}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@7ef4e5c, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-09 07:24:29.445  9673  9673 D [GF_HAL][CaEntry]: [startTap] Load ta: gftuc succeeded.
+12-09 07:24:29.445  9673  9673 D [GF_HAL][CaEntry]: [fetchHmacKeyFromKeyMaster] start keymaster ta succeeded, handle=0xb400007096ea5850
+12-09 07:24:29.448  9673  9673 D [GF_HAL][CaEntry]: [fetchHmacKeyFromKeyMaster] fetch hmac key from keymaster succeeded, key offset:12, key len:152
+12-09 07:24:29.448  9673  9673 D [GF_HAL][CaEntry]: [sendCommand] request token: 1, target: 1000, cmd id: 10
+12-09 07:24:29.448  9673  9673 D [GF_HAL][CaEntry]: [sendCommand] carveout_ion_handle_fd = 0,carveout_ion_handle_len = 0 
+12-09 07:24:29.453  9673  9673 D [GF_HAL][CaEntry]: [sendCommand] request token: 2, target: 1002, cmd id: 9
+12-09 07:24:29.454  9673  9673 D [GF_HAL][CaEntry]: [sendCommand] carveout_ion_handle_fd = 0,carveout_ion_handle_len = 0 
+12-09 07:24:29.458  9673  9673 D [GF_HAL][HalContext]: [invokeCommand] err = 0, errno = GF_SUCCESS
+12-09 07:24:29.459  9673  9673 D [GF_HAL][CaEntry]: [sendCommand] request token: 3, target: 1002, cmd id: 0
+12-09 07:24:29.459  9673  9673 D [GF_HAL][CaEntry]: [sendCommand] carveout_ion_handle_fd = 0,carveout_ion_handle_len = 0 
+12-09 07:24:29.460  9673  9673 D [GF_HAL][HalContext]: [invokeCommand] err = 0, errno = GF_SUCCESS
+12-09 07:24:29.460  9673  9673 D [GF_HAL][CaEntry]: [sendCommand] request token: 4, target: 1002, cmd id: 1
+12-09 07:24:29.460  9673  9673 D [GF_HAL][CaEntry]: [sendCommand] carveout_ion_handle_fd = 0,carveout_ion_handle_len = 0 
+12-09 07:24:29.465  9673  9673 D [GF_HAL][HalContext]: [invokeCommand] err = 0, errno = GF_SUCCESS
+12-09 07:24:29.465  9673  9673 I [GF_HAL][Device]: [enable] g_netlink_route=25
+12-09 07:24:29.465  9673  9673 D [GF_HAL][Thread]: [createThread] Thread id = 1945545728
+12-09 07:24:29.465  9673  9673 D [GF_HAL][DelmarCustomizedProperty]: [getProductDeviceName] get product device name ret=6, buf=tucana.
+12-09 07:24:29.465  9673  9673 D [GF_HAL][CustomizedSensorConfigProvider]: [getProductId] mProductId=0
+12-09 07:24:29.466  9673  9676 D [GF_HAL][Device]: [threadLoop] GF netlink thread started
+12-09 07:24:29.466  9673  9673 D [GF_HAL][DelmarCustomizedProperty]: [getDisplayVendor] get display vendor ret=11
+12-09 07:24:29.466  9673  9673 D [GF_HAL][CaEntry]: [sendCommand] request token: 5, target: 1002, cmd id: 2
+12-09 07:24:29.466  9673  9673 D [GF_HAL][CaEntry]: [sendCommand] carveout_ion_handle_fd = 0,carveout_ion_handle_len = 0 
+12-09 07:24:29.466  9673  9676 D [GF_HAL][Device]: [threadLoop] native process pid=9673
+12-09 07:24:29.466  9673  9676 D [GF_HAL][Device]: [threadLoop] bind done
+12-09 07:24:29.466  9673  9676 D [GF_HAL][Device]: [threadLoop] send init msg to kernel
+12-09 07:24:29.610  9673  9673 D [GF_HAL][HalContext]: [invokeCommand] err = 0, errno = GF_SUCCESS
+12-09 07:24:29.610  9673  9673 I [GF_HAL][DelmarSensor]: [init] update new otp data to HAL storage
+12-09 07:24:29.610  9673  9673 D [GF_HAL][CaEntry]: [sendCommand] request token: 6, target: 1001, cmd id: 0
+12-09 07:24:29.610  9673  9673 D [GF_HAL][CaEntry]: [sendCommand] carveout_ion_handle_fd = 0,carveout_ion_handle_len = 0 
+12-09 07:24:29.657  9581  9581 I FODBRIDGE: UP -> HBM 0 + cmd=10,0
+12-09 07:24:29.657   661   661 I hwservicemanager: Since vendor.goodix.hardware.biometrics.fingerprint@2.1::IGoodixFingerprintDaemon/default is not registered, trying to start it as a lazy HAL (if it's not configured to be a lazy HAL, it may be stuck starting or still starting).
+12-09 07:24:29.658  9581  9581 E FODBRIDGE: Connexion hwbinder echouee: IServiceManager::get: service introuvable (type=1935813253, handle=0)
+12-09 07:24:29.661   661  9677 W libc    : Unable to set property "ctl.interface_start" to "vendor.goodix.hardware.biometrics.fingerprint@2.1::IGoodixFingerprintDaemon/default": PROP_ERROR_HANDLE_CONTROL_MESSAGE (0x20)
+12-09 07:24:29.661   661  9677 I hwservicemanager: Tried to start vendor.goodix.hardware.biometrics.fingerprint@2.1::IGoodixFingerprintDaemon/default as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+12-09 07:24:29.660     0     0 E init    : Control message: Could not find 'vendor.goodix.hardware.biometrics.fingerprint@2.1::IGoodixFingerprintDaemon/default' for ctl.interface_start from pid: 661 (/system/system_ext/bin/hwservicemanager)
+12-09 07:24:29.678  9673  9673 D [GF_HAL][HalContext]: [invokeCommand] err = 0, errno = GF_SUCCESS
+12-09 07:24:29.678  9673  9673 D [GF_HAL][CaEntry]: [sendCommand] request token: 7, target: 1001, cmd id: 20
+12-09 07:24:29.678  9673  9673 D [GF_HAL][CaEntry]: [sendCommand] carveout_ion_handle_fd = 0,carveout_ion_handle_len = 0 
+12-09 07:24:29.692  9673  9673 D [GF_HAL][HalContext]: [invokeCommand] err = 0, errno = GF_SUCCESS
+12-09 07:24:29.692  9673  9673 D [GF_HAL][Thread]: [createThread] Thread id = 1927703552
+12-09 07:24:29.692  9673  9673 D [GF_HAL][Thread]: [createThread] Thread id = 1926638592
+12-09 07:24:29.692  9673  9673 D [GF_HAL][CustomizedSensor]: msg : 0
+12-09 07:24:29.692  9673  9673 D [GF_HAL][CustomizedHalDump]: [getDumpPropertyValue] dump val=0
+12-09 07:24:29.692  9673  9673 D [GF_HAL][CustomizedHalDump]: [getDumpPropertyValue] dump val=0
+12-09 07:24:29.692  9673  9673 D [GF_HAL][CustomizedHalDump]: [getDumpPropertyValue] dump val=0
+12-09 07:24:29.692  9673  9673 D [GF_HAL][CustomizedHalDump]: [getDumpPropertyValue] dump val=0
+12-09 07:24:29.692  9673  9673 D [GF_HAL][CustomizedHalDump]: [getDumpPropertyValue] dump val=0
+12-09 07:24:29.692  9673  9673 D [GF_HAL][Thread]: [createThread] Thread id = 1925573632
+12-09 07:24:29.692  9673  9673 D [GF_HAL][CaEntry]: [sendCommand] request token: 8, target: 1002, cmd id: 8
+12-09 07:24:29.692  9673  9673 D [GF_HAL][CaEntry]: [sendCommand] carveout_ion_handle_fd = 0,carveout_ion_handle_len = 0 
+12-09 07:24:29.693  9673  9679 D [GF_HAL][EventCenter]: [threadLoop] Wait get event
+12-09 07:24:29.702  9673  9673 D [GF_HAL][HalContext]: [invokeCommand] err = 0, errno = GF_SUCCESS
+12-09 07:24:29.702  9673  9673 D [GF_HAL][Sensor]: [doSleep] ### sleep ###
+12-09 07:24:29.702  9673  9673 D [GF_HAL][HalContext]: [createExtModules] add DebugTools into list
+12-09 07:24:29.702  9673  9673 D [GF_HAL][DelmarCustomizedProperty]: [getProductDeviceName] get product device name ret=6, buf=tucana.
+12-09 07:24:29.702  9673  9673 D [GF_HAL][CaEntry]: [sendCommand] request token: 9, target: 1003, cmd id: 7
+12-09 07:24:29.702  9673  9673 D [GF_HAL][CaEntry]: [sendCommand] carveout_ion_handle_fd = 0,carveout_ion_handle_len = 0 
+12-09 07:24:29.704  9673  9673 D [GF_HAL][HalContext]: [invokeCommand] err = 0, errno = GF_SUCCESS
+12-09 07:24:29.704  9673  9673 D [GF_HAL][CustomizedDelmarProductTest]: SMT Date 2020-3-4
+12-09 07:24:29.704  9673  9673 D [GF_HAL][CustomizedDelmarProductTest]: SMT Vendor 0x05
+12-09 07:24:29.704  9673  9673 D [GF_HAL][CustomizedDelmarProductTest]: SMT IC Type 0x00
+12-09 07:24:29.705  9673  9680 D [GF_HAL][CaEntry]: [sendCommand] request token: 10, target: 1000, cmd id: 13
+12-09 07:24:29.705  9673  9680 D [GF_HAL][CaEntry]: [sendCommand] carveout_ion_handle_fd = 0,carveout_ion_handle_len = 0 
+12-09 07:24:29.706  9673  9673 I [GF_HAL][CustomizedDelmarProductTest]: setprop[persist.vendor.sys.fp.module] = Ofilm OK
+12-09 07:24:29.706  9673  9673 E [GF_HAL][CustomizedDelmarProductTest]: [setOtpSystemPropInfo] Failed getting vendor.panel.touch_vendor property
+12-09 07:24:29.706  9673  9673 E [GF_HAL][CustomizedDelmarProductTest]: [setOtpSystemPropInfo] Failed getting vendor.panel.display property
+12-09 07:24:29.707  9673  9673 I [GF_HAL][CustomizedDelmarProductTest]: setprop[persist.vendor.sys.fp.info] to 0xff00004304000000 OK
+12-09 07:24:29.707  9673  9673 D [GF_HAL][CustomizedDelmarProductTest]: OTP info property set success!
+12-09 07:24:29.708  9673  9673 I [GF_HAL][CustomizedDelmarProductTest]: setprop[persist.vendor.sys.fp.uid] = 51305554-36312E01-87837C64-71A20000 OK
+12-09 07:24:29.709  9673  9673 I [GF_HAL][CustomizedDelmarProductTest]: setprop[persist.vendor.sys.fp.fod.large_field] = 0 OK
+12-09 07:24:29.722  9673  9673 I [GF_HAL][CustomizedDelmarProductTest]: setprop[persist.vendor.sys.fp.expolevel] = 0xE0 OK
+12-09 07:24:29.733  9673  9673 I [GF_HAL][CustomizedDelmarProductTest]: setprop[persist.vendor.sys.fp.mulexposupport] = 1 OK
+12-09 07:24:29.734  9673  9673 I [GF_HAL][CustomizedDelmarProductTest]: setprop[persist.vendor.sys.fp.vendor] = goodix_fod OK
+12-09 07:24:29.734  9673  9673 D [GF_HAL][HalContext]: [createExtModules] add ProductTest into list
+12-09 07:24:29.734  9673  9673 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->badPointNum: 300
+12-09 07:24:29.734  9673  9673 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->clusterNum: 20
+12-09 07:24:29.734  9673  9673 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->pixelOfLargestBadCluster: 100
+12-09 07:24:29.734  9673  9673 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->bpnInClusters: 130
+12-09 07:24:29.734  9673  9673 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->lightHBadLineNum: 0
+12-09 07:24:29.734  9673  9673 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->lightVBadLineNum: 0
+12-09 07:24:29.734  9673  9673 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->maxHotConnectedNum: 25
+12-09 07:24:29.734  9673  9673 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->lowCorrPitchLPF: 100
+12-09 07:24:29.734  9673  9673 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->minValidArea: 500
+12-09 07:24:29.734  9673  9673 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->minChartDirection: 0
+12-09 07:24:29.734  9673  9673 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->maxChartDirection: 15
+12-09 07:24:29.734  9673  9673 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->aaDarkDiff: 22
+12-09 07:24:29.734  9673  9673 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->minAngle: -1.5
+12-09 07:24:29.734  9673  9673 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->maxAngle: 1.5
+12-09 07:24:29.734  9673  9673 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->chipCenterOffsetX: 8.0
+12-09 07:24:29.734  9673  9673 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->chipCenterOffsetY: 8.0
+12-09 07:24:29.734  9673  9673 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->minLightHighMean: 1000
+12-09 07:24:29.734  9673  9673 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->maxLightHighMean: 2500
+12-09 07:24:29.734  9673  9673 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->minDiffFleshHM: 200
+12-09 07:24:29.734  9673  9673 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->minDiffFleshML: 100
+12-09 07:24:29.734  9673  9673 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->minDiffBlackHM: 100
+12-09 07:24:29.734  9673  9673 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->minDiffBlackML: 50
+12-09 07:24:29.734  9673  9673 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->maxDiffOffset: 1000
+12-09 07:24:29.734  9673  9673 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->darkTNoise: 3
+12-09 07:24:29.734  9673  9673 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->lightTNoise: 8
+12-09 07:24:29.734  9673  9673 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->darkSNoise: 4
+12-09 07:24:29.734  9673  9673 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->lightSNoise: 300
+12-09 07:24:29.734  9673  9673 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->dataNoiseFlatLPF: 5
+12-09 07:24:29.734  9673  9673 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->unorSignalLPF: 45
+12-09 07:24:29.734  9673  9673 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->signalLPF: 70
+12-09 07:24:29.734  9673  9673 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->ssnrLPF: 10
+12-09 07:24:29.737     0     0 E init    : Unable to set property 'ro.hardware.fp.udfps' from uid:1000 gid:1000 pid:9673: Read-only property was already set
+12-09 07:24:29.734  9673  9673 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->sharpnessLPF: 0.350
+12-09 07:24:29.734  9673  9673 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->tSNR: 17.000
+12-09 07:24:29.734  9673  9673 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->maxTNoise: 10.000
+12-09 07:24:29.734  9673  9673 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->standardAngle: 90.000
+12-09 07:24:29.734  9673  9673 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->standardCenterX: 60.0
+12-09 07:24:29.734  9673  9673 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->standardCenterY: 90.0
+12-09 07:24:29.734  9673  9673 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->blackPixelNum: 150
+12-09 07:24:29.734  9673  9673 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->whitePixelNum: 150
+12-09 07:24:29.734  9673  9673 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->lightLeakRatio: 0.75
+12-09 07:24:29.734  9673  9673 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->maxITODepth: 0.0
+12-09 07:24:29.734  9673  9673 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->dpBadPointNum: 50
+12-09 07:24:29.734  9673  9673 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->dpMaxBpnInRow: 8
+12-09 07:24:29.734  9673  9673 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->dpMeanDiff: 25
+12-09 07:24:29.734  9673  9673 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->dPSNoiseDark: 13
+12-09 07:24:29.734  9673  9673 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->dPSNoiseLight: 19
+12-09 07:24:29.734  9673  9673 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->maxHAFBadPointNum: 45
+12-09 07:24:29.734  9673  9673 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->maxHAFBadBlockNum: 7
+12-09 07:24:29.734  9673  9673 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->maxHAFBadRatioNum: 200
+12-09 07:24:29.734  9673  9673 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->realChartDirection: 0
+12-09 07:24:29.734  9673  9673 D [GF_HAL][HalContext]: [createExtModules] module list size=2
+12-09 07:24:29.736  9673  9673 I HidlServiceManagement: Registered vendor.goodix.hardware.biometrics.fingerprint@2.1::IGoodixFingerprintDaemon/default
+12-09 07:24:29.736  9673  9673 E [GF_HAL][XIAOMI_BOOST]: xiaomi_perf_lock_init: get Perf lock callback Success 
+12-09 07:24:29.736  9673  9673 D FingerprintHal: [open] create gfFingerTouchEventDetectingThread success
+12-09 07:24:29.736  9673  9673 I android.hardware.biometrics.fingerprint-service.xiaomi: Opened fingerprint HAL, class: goodix_fod, module_id: fingerprint
+12-09 07:24:29.737  9673  9682 D [GF_HAL][CustomizedSensorConfigProvider]: [getConfig] sensorNum=1
+12-09 07:24:29.737  9673  9682 E [GF_HAL][SensorConfigProvider]: [getConfig] open /data/vendor/goodix/gf_sensors.conf fail.
+12-09 07:24:29.737  9673  9682 E [GF_HAL][SensorConfigProvider]: [getConfig] exit. err=GF_ERROR_FILE_OPEN_FAILED, errno=1080
+12-09 07:24:29.737  9673  9682 D [GF_HAL][CustomizedSensorConfigProvider]: [getSingleSensorLocation] get sensor location ret=3, property=0,0.
+12-09 07:24:29.737  9673  9682 D [GF_HAL][CustomizedSensorConfigProvider]: [getSingleSensorLocation] get sensor size ret=7, property=190,190.
+12-09 07:24:29.737  9673  9682 D [GF_HAL][CustomizedSensorConfigProvider]: [getSingleSensorLocation] center_x=95, center_y=95, radius=95
+12-09 07:24:29.737  9673  9682 D FingerprintHal: [getSensorLocations] sensor0 centerX=95
+12-09 07:24:29.737  9673  9682 D FingerprintHal: [getSensorLocations] sensor0 centerY=95
+12-09 07:24:29.737  9673  9682 D FingerprintHal: [getSensorLocations] light radius=95
+12-09 07:24:29.737  9673  9682 D FingerprintHal: [getForcePath] TP have 3 default vendor
+12-09 07:24:29.737  9673  9682 D FingerprintHal: [getForcePath] open /dev/input/event7
+12-09 07:24:29.738  9673  9682 D FingerprintHal: [getForcePath] open /dev/input/event6
+12-09 07:24:29.738  9673  9673 W libc    : Unable to set property "ro.hardware.fp.udfps" to "true": PROP_ERROR_READ_ONLY_PROPERTY (0xb)
+12-09 07:24:29.738  9673  9682 D FingerprintHal: [getForcePath] open /dev/input/event5
+12-09 07:24:29.738  9673  9682 D FingerprintHal: [getForcePath] open /dev/input/event0
+12-09 07:24:29.738  9673  9682 D FingerprintHal: [getForcePath] open /dev/input/event3
+12-09 07:24:29.739  9673  9673 I android.hardware.biometrics.fingerprint-service.xiaomi: sensorTypeProp: udfps_optical
+12-09 07:24:29.739  9673  9682 D FingerprintHal: [getForcePath] open /dev/input/event1
+12-09 07:24:29.739  9673  9683 D FingerprintHal: [goodixExtCmd] receive MIUI cmd=10, param=0
+12-09 07:24:29.739  9673  9683 D FingerprintHal: [goodixExtCmd] set HBM and CYAN status : 0
+12-09 07:24:29.739  9673  9683 D FingerprintHal: [goodixExtCmd] touchCenterX=0, touchCenterY=0
+12-09 07:24:29.739  9673  9683 I [GF_HAL][Sensor]: [doPost]sem value = 0
+12-09 07:24:29.739  9673  9682 D FingerprintHal: [getForcePath] open /dev/input/event4
+12-09 07:24:29.739  9673  9682 I FingerprintHal: [getForcePath] touch_event_path = /dev/input/event4
+12-09 07:24:29.740  9673  9673 W libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: android.hardware.biometrics.fingerprint.IFingerprint/default
+12-09 07:24:29.740     0     0 I servicemanager: Caller(pid=9673,uid=1000,sid=u:r:hal_fingerprint_default:s0) Found android.hardware.biometrics.fingerprint.IFingerprint/default in device VINTF manifest.
+12-09 07:24:29.766  9673  9680 D [GF_HAL][HalContext]: [invokeCommand] err = 0, errno = GF_SUCCESS
+12-09 07:24:29.766  9673  9680 D [GF_HAL][HalContext]: [threadLoop] Init finished thead exit.
+12-09 07:24:30.087  9673  9682 D FingerprintHal: [gfFingerTouchEventDetectingThread] EVENT_FINGER_DOWN
+12-09 07:24:30.087  9581  9581 I FODBRIDGE: DOWN x=527 y=1758 -> HBM 1 + cmd=10,1
+12-09 07:24:30.092  9581  9581 I FODBRIDGE: Connecte a IGoodixFingerprintDaemon/default via /dev/binderfs/hwbinder (handle=1)
+12-09 07:24:30.133  9686  9686 F DEBUG   : Executable: /vendor/bin/hw/android.hardware.biometrics.fingerprint-service.xiaomi
+12-09 07:24:30.133  9686  9686 F DEBUG   : Cmdline: /vendor/bin/hw/android.hardware.biometrics.fingerprint-service.xiaomi
+12-09 07:24:30.133  9686  9686 F DEBUG   : pid: 9673, tid: 9681, name: HwBinder:9673_1  >>> /vendor/bin/hw/android.hardware.biometrics.fingerprint-service.xiaomi <<<
+12-09 07:24:30.133  9686  9686 F DEBUG   :       #04 pc 0000000000037fcc  /vendor/lib64/vendor.goodix.hardware.biometrics.fingerprint@2.1.so (vendor::goodix::hardware::biometrics::fingerprint::V2_1::BnHwGoodixFingerprintDaemon::_hidl_testCmd(android::hidl::base::V1_0::BnHwBase*, android::hardware::Parcel const&, android::hardware::Parcel*, std::__1::function<void (android::hardware::Parcel&)>)+252) (BuildId: 74017fc3f86f89575d1e6cd7c021a3ee)
+12-09 07:24:30.133  9686  9686 F DEBUG   :       #05 pc 000000000003886c  /vendor/lib64/vendor.goodix.hardware.biometrics.fingerprint@2.1.so (vendor::goodix::hardware::biometrics::fingerprint::V2_1::BnHwGoodixFingerprintDaemon::onTransact(unsigned int, android::hardware::Parcel const&, android::hardware::Parcel*, unsigned int, std::__1::function<void (android::hardware::Parcel&)>)+684) (BuildId: 74017fc3f86f89575d1e6cd7c021a3ee)
+12-09 07:24:30.144  9581  9581 E FODBRIDGE: sendCommand(10, 12B) echec: BR_DEAD_REPLY (service mort ou redemarre)
+12-09 07:24:30.392  9581  9581 I FODBRIDGE: UP -> HBM 0 + cmd=10,0
+12-09 07:24:30.393   661   661 I hwservicemanager: Since vendor.goodix.hardware.biometrics.fingerprint@2.1::IGoodixFingerprintDaemon/default is not registered, trying to start it as a lazy HAL (if it's not configured to be a lazy HAL, it may be stuck starting or still starting).
+12-09 07:24:30.394  9581  9581 E FODBRIDGE: Connexion hwbinder echouee: IServiceManager::get: service introuvable (type=1935813253, handle=0)
+12-09 07:24:30.395     0     0 E init    : Control message: Could not find 'vendor.goodix.hardware.biometrics.fingerprint@2.1::IGoodixFingerprintDaemon/default' for ctl.interface_start from pid: 661 (/system/system_ext/bin/hwservicemanager)
+12-09 07:24:30.397   661  9689 W libc    : Unable to set property "ctl.interface_start" to "vendor.goodix.hardware.biometrics.fingerprint@2.1::IGoodixFingerprintDaemon/default": PROP_ERROR_HANDLE_CONTROL_MESSAGE (0x20)
+12-09 07:24:30.397   661  9689 I hwservicemanager: Tried to start vendor.goodix.hardware.biometrics.fingerprint@2.1::IGoodixFingerprintDaemon/default as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+12-09 07:24:30.712  2632  5061 D CoreBackPreview: Window{6b49001 u0 com.android.settings/com.android.settings.biometrics.fingerprint.FingerprintEnrollEnrolling}: Setting back callback null
+12-09 07:24:30.767  2632  3380 D CoreBackPreview: Window{cda936 u0 com.android.settings/com.android.settings.biometrics.fingerprint.FingerprintEnrollFindSensor}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@451068c, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+12-09 07:24:30.837  2632  3380 D CoreBackPreview: Window{86b3314 u0 com.android.settings/com.android.settings.biometrics.fingerprint.FingerprintEnrollIntroduction}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@14dff78, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+12-09 07:24:31.005  9448  9448 D FaceEnroll: forward to class com.android.settings.biometrics.face.FaceEnrollIntroduction
+12-09 07:24:31.044  2632  3262 D CoreBackPreview: Window{a2daeb5 u0 com.android.settings/com.android.settings.biometrics.face.FaceEnroll}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@43ba0bb, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-09 07:24:31.103  9448  9448 E SetupLibrary: [PartnerCustomizationLayout] Attribute sucUsePartnerResource not found in ComponentInfo{com.android.settings/com.android.settings.biometrics.face.FaceEnrollIntroduction}
+12-09 07:24:31.188  2632  3386 D CoreBackPreview: Window{268af25 u0 com.android.settings/com.android.settings.biometrics.face.FaceEnrollIntroduction}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@9922eab, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-09 07:24:31.189  2632  3386 D CoreBackPreview: Window{268af25 u0 com.android.settings/com.android.settings.biometrics.face.FaceEnrollIntroduction}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b82908, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+12-09 07:24:31.244  2632  2699 I ActivityTaskManager: Displayed com.android.settings/.biometrics.face.FaceEnrollIntroduction for user 0: +294ms
+12-09 07:24:31.829  2632  3380 W ActivityTaskManager: Duplicate finish request for r=ActivityRecord{227382807 u0 com.android.settings/.biometrics.fingerprint.FingerprintEnrollEnrolling t62 f}}
+12-09 07:24:31.829  2632  7625 D CoreBackPreview: Window{2403ba5 u0 com.android.settings/com.android.settings.biometrics.fingerprint.FingerprintEnrollEnrolling}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@7faa4aa, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-09 07:24:31.831  2632  3262 D CoreBackPreview: Window{2403ba5 u0 com.android.settings/com.android.settings.biometrics.fingerprint.FingerprintEnrollEnrolling}: Setting back callback null
+12-09 07:24:31.841  2632  3380 D ActivityTaskManager: Remove task fragment: removeLastChild ActivityRecord{227382807 u0 com.android.settings/.biometrics.fingerprint.FingerprintEnrollEnrolling t-1 f}}
+12-09 07:24:31.846  2632  3262 D CoreBackPreview: Window{cda936 u0 com.android.settings/com.android.settings.biometrics.fingerprint.FingerprintEnrollFindSensor}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@db66176, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-09 07:24:31.848  2632  3262 D CoreBackPreview: Window{cda936 u0 com.android.settings/com.android.settings.biometrics.fingerprint.FingerprintEnrollFindSensor}: Setting back callback null
+12-09 07:24:31.855  2632  3262 D CoreBackPreview: Window{86b3314 u0 com.android.settings/com.android.settings.biometrics.fingerprint.FingerprintEnrollIntroduction}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f27b84d, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-09 07:24:31.856  2632  3262 D CoreBackPreview: Window{86b3314 u0 com.android.settings/com.android.settings.biometrics.fingerprint.FingerprintEnrollIntroduction}: Setting back callback null
+12-09 07:24:31.864  2632  3262 D ActivityTaskManager: Remove task fragment: removeLastChild ActivityRecord{98325777 u0 com.android.settings/.biometrics.fingerprint.FingerprintEnrollIntroduction t-1 f}}
+12-09 07:24:31.867  2632  7625 D CoreBackPreview: Window{4a0314d u0 com.android.settings/com.android.settings.biometrics.fingerprint.FingerprintEnroll}: Setting back callback null
+12-09 07:24:32.859  9581  9581 I FODBRIDGE: Arret propre (HBM remis a 0)
+=== DMESG BINDER / AVC ===
+[  423.860455] init: Sending SIGKILL to service 'vendor.fingerprint-default' (pid 8697) process group...
+[  424.741772] init: Control message: Could not find 'vendor.goodix.hardware.biometrics.fingerprint@2.1::IGoodixFingerprintDaemon/default' for ctl.interface_start from pid: 661 (/system/system_ext/bin/hwservicemanager)
+[  425.172556] init: Control message: Could not find 'vendor.goodix.hardware.biometrics.fingerprint@2.1::IGoodixFingerprintDaemon/default' for ctl.interface_start from pid: 661 (/system/system_ext/bin/hwservicemanager)
+[  428.126966] init: starting service 'vendor.fingerprint-default'...
+[  428.132150] init: ... started service 'vendor.fingerprint-default' has pid 8735
+[  428.540031] servicemanager: Caller(pid=8735,uid=1000,sid=u:r:hal_fingerprint_default:s0) Found android.hardware.biometrics.fingerprint.IFingerprint/default in device VINTF manifest.
+[  437.338238] servicemanager: Caller(pid=2632,uid=1000,sid=u:r:system_server:s0) Found android.hardware.biometrics.fingerprint.IFingerprint/default in device VINTF manifest.
+[  556.610938] init: Service 'vendor.fingerprint-default' (pid 8735) received SIGABRT
+[  556.610958] init: Sending SIGKILL to service 'vendor.fingerprint-default' (pid 8735) process group...
+[  556.612737] init: Untracked process (pid: 9305 name: (HwBinder:8735_1) ppid: 1 pgrp: 9305 state: Z) exited with status 0
+[  556.612784] init: Untracked process (pid: 9305 name: (HwBinder:8735_1) ppid: 1 pgrp: 9305 state: Z) did not have an associated service entry and will not be reaped
+[  556.613612] init: starting service 'vendor.fingerprint-default'...
+[  556.615370] binder: send failed reply for transaction 528786 to 9283:9283
+[  556.619138] init: ... started service 'vendor.fingerprint-default' has pid 9309
+[  557.016496] init: Control message: Could not find 'vendor.goodix.hardware.biometrics.fingerprint@2.1::IGoodixFingerprintDaemon/default' for ctl.interface_start from pid: 661 (/system/system_ext/bin/hwservicemanager)
+[  557.178425] servicemanager: Caller(pid=9309,uid=1000,sid=u:r:hal_fingerprint_default:s0) Found android.hardware.biometrics.fingerprint.IFingerprint/default in device VINTF manifest.
+[  557.470109] init: Untracked process (pid: 9333 name: (HwBinder:9309_1) ppid: 1 pgrp: 9333 state: Z) exited with status 0
+[  557.470126] init: Untracked process (pid: 9333 name: (HwBinder:9309_1) ppid: 1 pgrp: 9333 state: Z) did not have an associated service entry and will not be reaped
+[  557.470851] init: Service 'vendor.fingerprint-default' (pid 9309) received SIGABRT
+[  557.470874] init: Sending SIGKILL to service 'vendor.fingerprint-default' (pid 9309) process group...
+[  557.471272] init: process with updatable components 'vendor.fingerprint-default' exited 4 times in 4 minutes
+[  557.473270] binder: send failed reply for transaction 529896 to 9283:9283
+[  557.958699] init: Control message: Could not find 'vendor.goodix.hardware.biometrics.fingerprint@2.1::IGoodixFingerprintDaemon/default' for ctl.interface_start from pid: 661 (/system/system_ext/bin/hwservicemanager)
+[  558.279104] init: Control message: Could not find 'vendor.goodix.hardware.biometrics.fingerprint@2.1::IGoodixFingerprintDaemon/default' for ctl.interface_start from pid: 661 (/system/system_ext/bin/hwservicemanager)
+[  559.140347] init: Control message: Could not find 'vendor.goodix.hardware.biometrics.fingerprint@2.1::IGoodixFingerprintDaemon/default' for ctl.interface_start from pid: 661 (/system/system_ext/bin/hwservicemanager)
+[  559.321566] init: Control message: Could not find 'vendor.goodix.hardware.biometrics.fingerprint@2.1::IGoodixFingerprintDaemon/default' for ctl.interface_start from pid: 661 (/system/system_ext/bin/hwservicemanager)
+[  560.735962] init: Control message: Could not find 'vendor.goodix.hardware.biometrics.fingerprint@2.1::IGoodixFingerprintDaemon/default' for ctl.interface_start from pid: 661 (/system/system_ext/bin/hwservicemanager)
+[  561.001867] init: Control message: Could not find 'vendor.goodix.hardware.biometrics.fingerprint@2.1::IGoodixFingerprintDaemon/default' for ctl.interface_start from pid: 661 (/system/system_ext/bin/hwservicemanager)
+[  561.255747] init: Control message: Could not find 'vendor.goodix.hardware.biometrics.fingerprint@2.1::IGoodixFingerprintDaemon/default' for ctl.interface_start from pid: 661 (/system/system_ext/bin/hwservicemanager)
+[  561.618784] init: starting service 'vendor.fingerprint-default'...
+[  561.628080] init: ... started service 'vendor.fingerprint-default' has pid 9346
+[  562.056196] servicemanager: Caller(pid=9346,uid=1000,sid=u:r:hal_fingerprint_default:s0) Found android.hardware.biometrics.fingerprint.IFingerprint/default in device VINTF manifest.
+[  568.971391] binder: undelivered transaction 539148, process died.
+[  568.972023] binder: undelivered transaction 539104, process died.
+[  612.445525] servicemanager: Caller(pid=2632,uid=1000,sid=u:r:system_server:s0) Found android.hardware.biometrics.fingerprint.IFingerprint/default in device VINTF manifest.
+[  631.080650] init: Untracked process (pid: 9618 name: (HwBinder:9346_1) ppid: 1 pgrp: 9618 state: Z) exited with status 0
+[  631.080666] init: Untracked process (pid: 9618 name: (HwBinder:9346_1) ppid: 1 pgrp: 9618 state: Z) did not have an associated service entry and will not be reaped
+[  631.082480] init: Service 'vendor.fingerprint-default' (pid 9346) received SIGABRT
+[  631.082506] init: Sending SIGKILL to service 'vendor.fingerprint-default' (pid 9346) process group...
+[  631.084229] init: starting service 'vendor.fingerprint-default'...
+[  631.087256] binder: send failed reply for transaction 594820 to 9581:9581
+[  631.097387] init: ... started service 'vendor.fingerprint-default' has pid 9619
+[  631.367174] init: Control message: Could not find 'vendor.goodix.hardware.biometrics.fingerprint@2.1::IGoodixFingerprintDaemon/default' for ctl.interface_start from pid: 661 (/system/system_ext/bin/hwservicemanager)
+[  631.591622] servicemanager: Caller(pid=9619,uid=1000,sid=u:r:hal_fingerprint_default:s0) Found android.hardware.biometrics.fingerprint.IFingerprint/default in device VINTF manifest.
+[  642.144109] servicemanager: Caller(pid=2632,uid=1000,sid=u:r:system_server:s0) Found android.hardware.biometrics.fingerprint.IFingerprint/default in device VINTF manifest.
+[  643.684196] init: Service 'vendor.fingerprint-default' (pid 9619) received SIGABRT
+[  643.684214] init: Sending SIGKILL to service 'vendor.fingerprint-default' (pid 9619) process group...
+[  643.686892] init: Untracked process (pid: 9672 name: (HwBinder:9619_1) ppid: 1 pgrp: 9672 state: Z) exited with status 0
+[  643.686907] init: Untracked process (pid: 9672 name: (HwBinder:9619_1) ppid: 1 pgrp: 9672 state: Z) did not have an associated service entry and will not be reaped
+[  643.687588] init: starting service 'vendor.fingerprint-default'...
+[  643.687595] binder: send failed reply for transaction 608488 to 9581:9581
+[  643.696155] init: ... started service 'vendor.fingerprint-default' has pid 9673
+[  644.024668] init: Control message: Could not find 'vendor.goodix.hardware.biometrics.fingerprint@2.1::IGoodixFingerprintDaemon/default' for ctl.interface_start from pid: 661 (/system/system_ext/bin/hwservicemanager)
+[  644.104113] servicemanager: Caller(pid=9673,uid=1000,sid=u:r:hal_fingerprint_default:s0) Found android.hardware.biometrics.fingerprint.IFingerprint/default in device VINTF manifest.
+[  644.504367] init: Untracked process (pid: 9688 name: (HwBinder:9673_1) ppid: 1 pgrp: 9688 state: Z) exited with status 0
+[  644.504384] init: Untracked process (pid: 9688 name: (HwBinder:9673_1) ppid: 1 pgrp: 9688 state: Z) did not have an associated service entry and will not be reaped
+[  644.506334] init: Service 'vendor.fingerprint-default' (pid 9673) received SIGABRT
+[  644.506387] init: Sending SIGKILL to service 'vendor.fingerprint-default' (pid 9673) process group...
+[  644.507588] binder: send failed reply for transaction 609545 to 9581:9581
+[  644.759348] init: Control message: Could not find 'vendor.goodix.hardware.biometrics.fingerprint@2.1::IGoodixFingerprintDaemon/default' for ctl.interface_start from pid: 661 (/system/system_ext/bin/hwservicemanager)
+=== COMPTEUR EMPREINTES ===
+Dumping for sensorId: 0, provider: FingerprintProvider
+{"service":"FingerprintProvider\/default","prints":[{"id":0,"count":0,"accept":0,"reject":0,"acquire":0,"lockout":0,"permanentLockout":0,"acceptCrypto":0,"rejectCrypto":0,"acquireCrypto":0}]}
+#0     resetLockoutFor(userId=0 ,biometricStrength=15, requestId=-1)
+#1     resetLockoutFor(userId=0 ,biometricStrength=15, requestId=-1)
+#2     resetLockoutFor(userId=0 ,biometricStrength=15, requestId=-1)
+#3     resetLockoutFor(userId=0 ,biometricStrength=15, requestId=-1)
+#4     resetLockoutFor(userId=0 ,biometricStrength=15, requestId=-1)
+#5     resetLockoutFor(userId=0 ,biometricStrength=15, requestId=-1)
+#6     resetLockoutFor(userId=0 ,biometricStrength=15, requestId=-1)
+#7     resetLockoutFor(userId=0 ,biometricStrength=15, requestId=-1)
+#8     resetLockoutFor(userId=0 ,biometricStrength=15, requestId=-1)
+UserId=0, {(BIOMETRIC_STRONG, permanentLockout=false, timedLockout=false), (BIOMETRIC_WEAK, permanentLockout=false, timedLockout=false), (BIOMETRIC_CONVENIENCE, permanentLockout=false, timedLockout=false)}
+Crash State 2026-12-09 07:20:48.762: Current Operation: {{[14] com.android.server.biometrics.sensors.fingerprint.aidl.FingerprintEnrollClient, proto=2, owner=com.android.settings, cookie=0, requestId=1, userId=0}, State: 5}, Pending Operations(0)
+Crash State 2026-12-09 07:23:02.256: Current Operation: {{[24] com.android.server.biometrics.sensors.fingerprint.aidl.FingerprintEnrollClient, proto=2, owner=com.android.settings, cookie=0, requestId=3, userId=0}, State: 5}, Pending Operations(0)
+Crash State 2026-12-09 07:24:16.741: Current Operation: {{[34] com.android.server.biometrics.sensors.fingerprint.aidl.FingerprintEnrollClient, proto=2, owner=com.android.settings, cookie=0, requestId=5, userId=0}, State: 5}, Pending Operations(0)
+Crash State 2026-12-09 07:24:29.336: Current Operation: {{[42] com.android.server.biometrics.sensors.fingerprint.aidl.FingerprintEnrollClient, proto=2, owner=com.android.settings, cookie=0, requestId=6, userId=0}, State: 5}, Pending Operations(0)

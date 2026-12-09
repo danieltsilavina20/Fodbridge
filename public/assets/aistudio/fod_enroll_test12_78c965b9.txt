@@ -1,0 +1,354 @@
+=== DATE ===
+Wed Dec  9 07:21:03 EAT 2026
+=== SELINUX CONTEXT ===
+u:r:magisk:s0
+=== DAEMON STDOUT ===
+FODBRIDGE: Watcher tactile actif sur /dev/input/event4
+FODBRIDGE: Connecte a IGoodixFingerprintDaemon/default via /dev/binderfs/hwbinder (handle=1)
+FODBRIDGE: Daemon pret (center=540,1810 radius=160 cmd=10 timeout=5000ms)
+FODBRIDGE: fp_state x=0 y=0 state=0
+FODBRIDGE: fp_state x=531 y=1860 state=1
+FODBRIDGE: DOWN x=531 y=1860 -> HBM 1 + cmd=10,1
+FODBRIDGE: testCmd(10, 12B) OK
+FODBRIDGE ERR: sendCommand(10, 12B) echec: BR_DEAD_REPLY (service mort ou redemarre)
+FODBRIDGE: fp_state x=541 y=1866 state=1
+FODBRIDGE: fp_state x=548 y=1869 state=1
+FODBRIDGE: fp_state x=555 y=1869 state=1
+FODBRIDGE: fp_state x=559 y=1870 state=1
+FODBRIDGE: fp_state x=563 y=1870 state=1
+FODBRIDGE: fp_state x=564 y=1869 state=1
+FODBRIDGE: fp_state x=566 y=1868 state=1
+FODBRIDGE: fp_state x=569 y=1868 state=1
+FODBRIDGE: fp_state x=569 y=1867 state=1
+FODBRIDGE: fp_state x=570 y=1865 state=1
+FODBRIDGE: fp_state x=571 y=1865 state=1
+FODBRIDGE: fp_state x=572 y=1864 state=1
+FODBRIDGE: fp_state x=572 y=1863 state=1
+FODBRIDGE: fp_state x=570 y=1859 state=1
+FODBRIDGE: fp_state x=569 y=1858 state=1
+FODBRIDGE: fp_state x=571 y=1858 state=1
+FODBRIDGE: fp_state x=574 y=1858 state=1
+FODBRIDGE: fp_state x=575 y=1858 state=1
+FODBRIDGE: fp_state x=572 y=1856 state=1
+FODBRIDGE: fp_state x=571 y=1854 state=1
+FODBRIDGE: fp_state x=576 y=1858 state=1
+FODBRIDGE: fp_state x=571 y=1853 state=1
+FODBRIDGE: fp_state x=570 y=1853 state=1
+FODBRIDGE: fp_state x=578 y=1858 state=1
+FODBRIDGE: fp_state x=569 y=1851 state=1
+FODBRIDGE: fp_state x=568 y=1851 state=1
+FODBRIDGE: fp_state x=582 y=1864 state=1
+FODBRIDGE: fp_state x=585 y=1865 state=1
+FODBRIDGE: fp_state x=589 y=1867 state=1
+FODBRIDGE: fp_state x=593 y=1869 state=1
+FODBRIDGE: fp_state x=593 y=1868 state=1
+FODBRIDGE: fp_state x=594 y=1867 state=1
+FODBRIDGE: fp_state x=594 y=1867 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE: Connecte a IGoodixFingerprintDaemon/default via /dev/binderfs/hwbinder (handle=1)
+FODBRIDGE: testCmd(10, 12B) OK
+FODBRIDGE ERR: sendCommand(10, 12B) echec: BR_DEAD_REPLY (service mort ou redemarre)
+FODBRIDGE: fp_state x=539 y=1771 state=1
+FODBRIDGE: DOWN x=539 y=1771 -> HBM 1 + cmd=10,1
+FODBRIDGE ERR: Connexion hwbinder echouee: IServiceManager::get: service introuvable (type=1935813253, handle=0)
+FODBRIDGE: fp_state x=548 y=1775 state=1
+FODBRIDGE: fp_state x=558 y=1779 state=1
+FODBRIDGE: fp_state x=565 y=1784 state=1
+FODBRIDGE: fp_state x=572 y=1788 state=1
+FODBRIDGE: fp_state x=578 y=1794 state=1
+FODBRIDGE: fp_state x=581 y=1795 state=1
+FODBRIDGE: fp_state x=584 y=1797 state=1
+FODBRIDGE: fp_state x=586 y=1799 state=1
+FODBRIDGE: fp_state x=588 y=1800 state=1
+FODBRIDGE: fp_state x=590 y=1800 state=1
+FODBRIDGE: fp_state x=591 y=1800 state=1
+FODBRIDGE: fp_state x=593 y=1802 state=1
+FODBRIDGE: fp_state x=594 y=1803 state=1
+FODBRIDGE: fp_state x=593 y=1804 state=1
+FODBRIDGE: fp_state x=597 y=1808 state=1
+FODBRIDGE: fp_state x=583 y=1804 state=1
+FODBRIDGE: fp_state x=584 y=1804 state=1
+FODBRIDGE: fp_state x=590 y=1809 state=1
+FODBRIDGE: fp_state x=591 y=1810 state=1
+FODBRIDGE: fp_state x=591 y=1811 state=1
+FODBRIDGE: fp_state x=591 y=1812 state=1
+FODBRIDGE: fp_state x=580 y=1797 state=1
+FODBRIDGE: fp_state x=572 y=1789 state=1
+FODBRIDGE: fp_state x=563 y=1783 state=1
+FODBRIDGE: fp_state x=558 y=1776 state=1
+FODBRIDGE: fp_state x=558 y=1776 state=0
+FODBRIDGE: UP -> HBM 0 + cmd=10,0
+FODBRIDGE ERR: Connexion hwbinder echouee: IServiceManager::get: service introuvable (type=1935813253, handle=0)
+FODBRIDGE: Arret propre (HBM remis a 0)
+=== LOGCAT HAL / FOD ===
+12-09 07:20:54.148  8735  8735 E [GF_HAL][CustomizedDelmarProductTest]: [setOtpSystemPropInfo] Failed getting vendor.panel.touch_vendor property
+12-09 07:20:54.148  8735  8735 E [GF_HAL][CustomizedDelmarProductTest]: [setOtpSystemPropInfo] Failed getting vendor.panel.display property
+12-09 07:20:54.148  8735  8735 I [GF_HAL][CustomizedDelmarProductTest]: setprop[persist.vendor.sys.fp.info] to 0xff00004304000000 OK
+12-09 07:20:54.148  8735  8735 D [GF_HAL][CustomizedDelmarProductTest]: OTP info property set success!
+12-09 07:20:54.149  8735  8735 I [GF_HAL][CustomizedDelmarProductTest]: setprop[persist.vendor.sys.fp.uid] = 51305554-36312E01-87837C64-71A20000 OK
+12-09 07:20:54.150  8735  8735 I [GF_HAL][CustomizedDelmarProductTest]: setprop[persist.vendor.sys.fp.fod.large_field] = 0 OK
+12-09 07:20:54.162  2632  3262 D CoreBackPreview: Window{db16a1b u0 com.android.settings/com.android.settings.biometrics.face.FaceEnrollIntroduction}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@58833a8, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-09 07:20:54.162  8735  8735 I [GF_HAL][CustomizedDelmarProductTest]: setprop[persist.vendor.sys.fp.expolevel] = 0xE0 OK
+12-09 07:20:54.166  2632  3262 D CoreBackPreview: Window{db16a1b u0 com.android.settings/com.android.settings.biometrics.face.FaceEnrollIntroduction}: Setting back callback null
+12-09 07:20:54.170  8735  8735 I [GF_HAL][CustomizedDelmarProductTest]: setprop[persist.vendor.sys.fp.mulexposupport] = 1 OK
+12-09 07:20:54.171  8735  8735 I [GF_HAL][CustomizedDelmarProductTest]: setprop[persist.vendor.sys.fp.vendor] = goodix_fod OK
+12-09 07:20:54.171  8735  8735 D [GF_HAL][HalContext]: [createExtModules] add ProductTest into list
+12-09 07:20:54.171  8735  8735 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->badPointNum: 300
+12-09 07:20:54.171  8735  8735 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->clusterNum: 20
+12-09 07:20:54.171  8735  8735 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->pixelOfLargestBadCluster: 100
+12-09 07:20:54.171  8735  8735 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->bpnInClusters: 130
+12-09 07:20:54.171  8735  8735 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->lightHBadLineNum: 0
+12-09 07:20:54.171  8735  8735 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->lightVBadLineNum: 0
+12-09 07:20:54.171  8735  8735 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->maxHotConnectedNum: 25
+12-09 07:20:54.171  8735  8735 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->lowCorrPitchLPF: 100
+12-09 07:20:54.171  8735  8735 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->minValidArea: 500
+12-09 07:20:54.171  8735  8735 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->minChartDirection: 0
+12-09 07:20:54.171  8735  8735 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->maxChartDirection: 15
+12-09 07:20:54.171  8735  8735 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->aaDarkDiff: 22
+12-09 07:20:54.171  8735  8735 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->minAngle: -1.5
+12-09 07:20:54.171  8735  8735 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->maxAngle: 1.5
+12-09 07:20:54.171  8735  8735 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->chipCenterOffsetX: 8.0
+12-09 07:20:54.171  8735  8735 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->chipCenterOffsetY: 8.0
+12-09 07:20:54.171  8735  8735 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->minLightHighMean: 1000
+12-09 07:20:54.171  8735  8735 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->maxLightHighMean: 2500
+12-09 07:20:54.171  8735  8735 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->minDiffFleshHM: 200
+12-09 07:20:54.171  8735  8735 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->minDiffFleshML: 100
+12-09 07:20:54.171  8735  8735 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->minDiffBlackHM: 100
+12-09 07:20:54.171  8735  8735 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->minDiffBlackML: 50
+12-09 07:20:54.171  8735  8735 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->maxDiffOffset: 1000
+12-09 07:20:54.171  8735  8735 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->darkTNoise: 3
+12-09 07:20:54.171  8735  8735 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->lightTNoise: 8
+12-09 07:20:54.171  8735  8735 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->darkSNoise: 4
+12-09 07:20:54.171  8735  8735 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->lightSNoise: 300
+12-09 07:20:54.171  8735  8735 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->dataNoiseFlatLPF: 5
+12-09 07:20:54.171  8735  8735 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->unorSignalLPF: 45
+12-09 07:20:54.171  8735  8735 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->signalLPF: 70
+12-09 07:20:54.171  8735  8735 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->ssnrLPF: 10
+12-09 07:20:54.171  8735  8735 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->sharpnessLPF: 0.350
+12-09 07:20:54.171  8735  8735 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->tSNR: 17.000
+12-09 07:20:54.171  8735  8735 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->maxTNoise: 10.000
+12-09 07:20:54.171  8735  8735 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->standardAngle: 90.000
+12-09 07:20:54.171  8735  8735 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->standardCenterX: 60.0
+12-09 07:20:54.171  8735  8735 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->standardCenterY: 90.0
+12-09 07:20:54.171  8735  8735 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->blackPixelNum: 150
+12-09 07:20:54.171  8735  8735 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->whitePixelNum: 150
+12-09 07:20:54.171  8735  8735 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->lightLeakRatio: 0.75
+12-09 07:20:54.171  8735  8735 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->maxITODepth: 0.0
+12-09 07:20:54.171  8735  8735 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->dpBadPointNum: 50
+12-09 07:20:54.171  8735  8735 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->dpMaxBpnInRow: 8
+12-09 07:20:54.171  8735  8735 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->dpMeanDiff: 25
+12-09 07:20:54.171  8735  8735 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->dPSNoiseDark: 13
+12-09 07:20:54.171  8735  8735 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->dPSNoiseLight: 19
+12-09 07:20:54.171  8735  8735 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->maxHAFBadPointNum: 45
+12-09 07:20:54.171  8735  8735 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->maxHAFBadBlockNum: 7
+12-09 07:20:54.171  8735  8735 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->maxHAFBadRatioNum: 200
+12-09 07:20:54.171  8735  8735 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->realChartDirection: 0
+12-09 07:20:54.171  8735  8735 D [GF_HAL][HalContext]: [createExtModules] module list size=2
+12-09 07:20:54.173  8735  8735 I HidlServiceManagement: Registered vendor.goodix.hardware.biometrics.fingerprint@2.1::IGoodixFingerprintDaemon/default
+12-09 07:20:54.174     0     0 E init    : Unable to set property 'ro.hardware.fp.udfps' from uid:1000 gid:1000 pid:8735: Read-only property was already set
+12-09 07:20:54.173  8735  8735 E [GF_HAL][XIAOMI_BOOST]: xiaomi_perf_lock_init: get Perf lock callback Success 
+12-09 07:20:54.173  8735  8735 D FingerprintHal: [open] create gfFingerTouchEventDetectingThread success
+12-09 07:20:54.173  8735  8735 I android.hardware.biometrics.fingerprint-service.xiaomi: Opened fingerprint HAL, class: goodix_fod, module_id: fingerprint
+12-09 07:20:54.173  8735  8742 D [GF_HAL][CustomizedSensorConfigProvider]: [getConfig] sensorNum=1
+12-09 07:20:54.174  8735  8742 E [GF_HAL][SensorConfigProvider]: [getConfig] open /data/vendor/goodix/gf_sensors.conf fail.
+12-09 07:20:54.174  8735  8742 E [GF_HAL][SensorConfigProvider]: [getConfig] exit. err=GF_ERROR_FILE_OPEN_FAILED, errno=1080
+12-09 07:20:54.174  8735  8742 D [GF_HAL][CustomizedSensorConfigProvider]: [getSingleSensorLocation] get sensor location ret=3, property=0,0.
+12-09 07:20:54.174  8735  8742 D [GF_HAL][CustomizedSensorConfigProvider]: [getSingleSensorLocation] get sensor size ret=7, property=190,190.
+12-09 07:20:54.174  8735  8742 D [GF_HAL][CustomizedSensorConfigProvider]: [getSingleSensorLocation] center_x=95, center_y=95, radius=95
+12-09 07:20:54.174  8735  8742 D FingerprintHal: [getSensorLocations] sensor0 centerX=95
+12-09 07:20:54.174  8735  8742 D FingerprintHal: [getSensorLocations] sensor0 centerY=95
+12-09 07:20:54.174  8735  8742 D FingerprintHal: [getSensorLocations] light radius=95
+12-09 07:20:54.174  8735  8742 D FingerprintHal: [getForcePath] TP have 3 default vendor
+12-09 07:20:54.174  8735  8742 D FingerprintHal: [getForcePath] open /dev/input/event7
+12-09 07:20:54.174  8735  8742 D FingerprintHal: [getForcePath] open /dev/input/event6
+12-09 07:20:54.174  8735  8742 D FingerprintHal: [getForcePath] open /dev/input/event5
+12-09 07:20:54.175  8735  8742 D FingerprintHal: [getForcePath] open /dev/input/event0
+12-09 07:20:54.175  8735  8735 W libc    : Unable to set property "ro.hardware.fp.udfps" to "true": PROP_ERROR_READ_ONLY_PROPERTY (0xb)
+12-09 07:20:54.175  8735  8742 D FingerprintHal: [getForcePath] open /dev/input/event3
+12-09 07:20:54.175  8735  8742 D FingerprintHal: [getForcePath] open /dev/input/event1
+12-09 07:20:54.175  8735  8742 D FingerprintHal: [getForcePath] open /dev/input/event4
+12-09 07:20:54.175  8735  8742 I FingerprintHal: [getForcePath] touch_event_path = /dev/input/event4
+12-09 07:20:54.175  8735  8735 I android.hardware.biometrics.fingerprint-service.xiaomi: sensorTypeProp: udfps_optical
+12-09 07:20:54.175  8735  8743 D FingerprintHal: [goodixExtCmd] receive MIUI cmd=10, param=0
+12-09 07:20:54.175  8735  8743 D FingerprintHal: [goodixExtCmd] set HBM and CYAN status : 0
+12-09 07:20:54.175  8735  8743 D FingerprintHal: [goodixExtCmd] touchCenterX=0, touchCenterY=0
+12-09 07:20:54.175  8735  8743 I [GF_HAL][Sensor]: [doPost]sem value = 0
+12-09 07:20:54.176  8735  8735 W libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: android.hardware.biometrics.fingerprint.IFingerprint/default
+12-09 07:20:54.176     0     0 I servicemanager: Caller(pid=8735,uid=1000,sid=u:r:hal_fingerprint_default:s0) Found android.hardware.biometrics.fingerprint.IFingerprint/default in device VINTF manifest.
+12-09 07:20:54.180  8735  8740 D [GF_HAL][HalContext]: [invokeCommand] err = 0, errno = GF_SUCCESS
+12-09 07:20:54.180  8735  8740 D [GF_HAL][HalContext]: [threadLoop] Init finished thead exit.
+12-09 07:20:54.181  2632  3262 D ActivityTaskManager: Remove task fragment: removeLastChild ActivityRecord{211464048 u0 com.android.settings/.biometrics.face.FaceEnrollIntroduction t-1 f}}
+12-09 07:20:54.187  2632  3033 D CoreBackPreview: Window{653529c u0 com.android.settings/com.android.settings.biometrics.face.FaceEnroll}: Setting back callback null
+12-09 07:20:54.196  2632  3262 D CoreBackPreview: Window{19197fd u0 com.android.settings/com.android.settings.biometrics.BiometricEnrollActivity$InternalActivity}: Setting back callback null
+12-09 07:20:55.487  2632  3033 V SafetyCenterRefreshTrac: Refresh with id: d858c9c5-cea2-4f8d-95d5-c54d1f1d6b8a_5 started for source id: AndroidBiometrics, user id: 0, elapsed millis: 531047, tracking: true, now 4 tracked sources in flight
+12-09 07:20:55.525  2632  3262 V SafetyCenterRefreshTrac: Refresh with id: d858c9c5-cea2-4f8d-95d5-c54d1f1d6b8a_5 completed for source id: AndroidBiometrics, user id: 0, duration: PT0.039S, successful: true, data changed: false, tracking: true, now 8 tracked sources in flight
+12-09 07:20:55.616  2632  3033 D BiometricService: canAuthenticate: User=0, Caller=0, Authenticators=15
+12-09 07:20:55.616  2632  3033 D BiometricService/PreAuthInfo: Package: com.android.settings Sensor ID: 1008 Modality: 8 User id: 0 Status: 4
+12-09 07:20:55.617  2632  3033 D BiometricService/PreAuthInfo: Package: com.android.settings Sensor ID: 0 Modality: 2 User id: 0 Status: 7
+12-09 07:20:55.617  2632  3033 D BiometricService/PreAuthInfo: getCanAuthenticateInternal Modality: 2 AuthenticatorStatus: 7
+12-09 07:20:56.741  2632  3248 V SafetyCenterRefreshTrac: Refresh with id: e84e0e0d-fe62-414b-bebe-4d8ed639d9cd_6 started for source id: AndroidBiometrics, user id: 0, elapsed millis: 532301, tracking: true, now 4 tracked sources in flight
+12-09 07:20:56.749  2632  3033 V SafetyCenterRefreshTrac: Refresh with id: e84e0e0d-fe62-414b-bebe-4d8ed639d9cd_6 completed for source id: AndroidBiometrics, user id: 0, duration: PT0.008S, successful: true, data changed: false, tracking: true, now 4 tracked sources in flight
+12-09 07:20:56.776  2632  2767 D BiometricService: canAuthenticate: User=0, Caller=0, Authenticators=15
+12-09 07:20:56.776  2632  2767 D BiometricService/PreAuthInfo: Package: com.android.settings Sensor ID: 1008 Modality: 8 User id: 0 Status: 4
+12-09 07:20:56.776  2632  2767 D BiometricService/PreAuthInfo: Package: com.android.settings Sensor ID: 0 Modality: 2 User id: 0 Status: 7
+12-09 07:20:56.776  2632  2767 D BiometricService/PreAuthInfo: getCanAuthenticateInternal Modality: 2 AuthenticatorStatus: 7
+12-09 07:20:58.000  2967  2987 V ShellDesktopMode: DesktopTasksController: handleRequest request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=52 effectiveUid=1000 displayId=0 isRunning=true baseIntent=Intent { act=android.settings.SETTINGS flg=0x14100000 cmp=com.android.settings/.homepage.SettingsHomepageActivity } baseActivity=ComponentInfo{com.android.settings/com.android.settings.homepage.SettingsHomepageActivity} topActivity=ComponentInfo{com.android.settings/com.android.settings.biometrics.BiometricEnrollActivity$InternalActivity} origActivity=null realActivity=ComponentInfo{com.android.settings/com.android.settings.homepage.SettingsHomepageActivity} numActivities=4 lastActiveTime=533554 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.os.BinderProxy@38c5240} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{acd633f com.android.settings.biometrics.BiometricEnrollActivity$InternalActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=null capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 1080, 2340) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatMode=undefinedundefined} topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false isTopAppLocked=false}, pipChange = null, remoteTransitionInfo = null, displayChange = null, requestedLocation = null, userChange = null, windowingLayerChange = null, flags = 0, debugId = 67 }
+12-09 07:20:58.034  2632  3033 D BiometricService: canAuthenticate: User=0, Caller=0, Authenticators=255
+12-09 07:20:58.035  2632  3033 D BiometricService/PreAuthInfo: Package: com.android.settings Sensor ID: 1008 Modality: 8 User id: 0 Status: 7
+12-09 07:20:58.035  2632  3033 D BiometricService/PreAuthInfo: Package: com.android.settings Sensor ID: 0 Modality: 2 User id: 0 Status: 7
+12-09 07:20:58.035  2632  3033 D BiometricService/PreAuthInfo: getCanAuthenticateInternal Modality: 2 AuthenticatorStatus: 7
+12-09 07:20:58.080  2632  7625 D CoreBackPreview: Window{94eca5d u0 com.android.settings/com.android.settings.biometrics.BiometricEnrollActivity$InternalActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@3c308a3, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-09 07:20:58.314  2632  2699 V WindowManager: Sent Transition (#67) createdAt=12-09 07:20:57.984 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=52 effectiveUid=1000 displayId=0 isRunning=true baseIntent=Intent { act=android.settings.SETTINGS flg=0x14100000 cmp=com.android.settings/.homepage.SettingsHomepageActivity } baseActivity=ComponentInfo{com.android.settings/com.android.settings.homepage.SettingsHomepageActivity} topActivity=ComponentInfo{com.android.settings/com.android.settings.biometrics.BiometricEnrollActivity$InternalActivity} origActivity=null realActivity=ComponentInfo{com.android.settings/com.android.settings.homepage.SettingsHomepageActivity} numActivities=4 lastActiveTime=533554 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{fc1e32c Task{15e583d #52 type=standard A=1000:com.android.settings.root}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{50d72ef com.android.settings.biometrics.BiometricEnrollActivity$InternalActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=null capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 1080, 2340) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatMode=undefinedundefined} topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false isTopAppLocked=false}, pipChange = null, remoteTransitionInfo = null, displayChange = null, requestedLocation = null, userChange = null, windowingLayerChange = null, flags = 0, debugId = 67 }
+12-09 07:21:00.331  2632  2834 D BiometricService: resetLockout(userId=0, hat=present)
+12-09 07:21:00.449  3197  3197 D FingerprintEnroll: forward to class com.android.settings.biometrics.fingerprint.FingerprintEnrollIntroduction
+12-09 07:21:00.490  2632  2675 D CoreBackPreview: Window{850a8db u0 com.android.settings/com.android.settings.biometrics.fingerprint.FingerprintEnroll}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@31b1651, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-09 07:21:00.556  3197  3197 E SetupLibrary: [PartnerCustomizationLayout] Attribute sucUsePartnerResource not found in ComponentInfo{com.android.settings/com.android.settings.biometrics.fingerprint.FingerprintEnrollIntroduction}
+12-09 07:21:00.641  2632  3262 D CoreBackPreview: Window{fce059a u0 com.android.settings/com.android.settings.biometrics.fingerprint.FingerprintEnrollIntroduction}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@e2f06a8, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-09 07:21:00.642  2632  3262 D CoreBackPreview: Window{fce059a u0 com.android.settings/com.android.settings.biometrics.fingerprint.FingerprintEnrollIntroduction}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@bfd35c1, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+12-09 07:21:00.694  2632  2699 I ActivityTaskManager: Displayed com.android.settings/.biometrics.fingerprint.FingerprintEnrollIntroduction for user 0: +314ms
+12-09 07:21:00.725  2632  3248 D CoreBackPreview: Window{fce059a u0 com.android.settings/com.android.settings.biometrics.fingerprint.FingerprintEnrollIntroduction}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ed6b73e, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+12-09 07:21:00.728  2632  3248 D CoreBackPreview: Window{fce059a u0 com.android.settings/com.android.settings.biometrics.fingerprint.FingerprintEnrollIntroduction}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@5648aec, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+12-09 07:21:02.904  2967  2987 V ShellDesktopMode: DesktopTasksController: handleRequest request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=52 effectiveUid=1000 displayId=0 isRunning=true baseIntent=Intent { act=android.settings.SETTINGS flg=0x14100000 cmp=com.android.settings/.homepage.SettingsHomepageActivity } baseActivity=ComponentInfo{com.android.settings/com.android.settings.homepage.SettingsHomepageActivity} topActivity=ComponentInfo{com.android.settings/com.android.settings.biometrics.fingerprint.FingerprintEnrollFindSensor} origActivity=null realActivity=ComponentInfo{com.android.settings/com.android.settings.homepage.SettingsHomepageActivity} numActivities=7 lastActiveTime=538459 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.os.BinderProxy@38c5240} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{ffccb93 com.android.settings.biometrics.fingerprint.FingerprintEnrollFindSensor} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=null capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 1080, 2340) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatMode=undefinedundefined} topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false isTopAppLocked=false}, pipChange = null, remoteTransitionInfo = null, displayChange = null, requestedLocation = null, userChange = null, windowingLayerChange = null, flags = 0, debugId = 69 }
+12-09 07:21:02.973  2632  2892 D BiometricScheduler: [Added] {[17] com.android.server.biometrics.sensors.fingerprint.aidl.FingerprintGenerateChallengeClient, proto=10, owner=com.android.settings, cookie=0, requestId=-1, userId=0}, new queue size: 1
+12-09 07:21:02.973  2632  2892 D BiometricScheduler: [Starting User] {[18] com.android.server.biometrics.sensors.fingerprint.aidl.FingerprintStartUserClient, proto=17, owner=android, cookie=0, requestId=-1, userId=0}
+12-09 07:21:02.976  8735  8735 D FingerprintHal: fingerprint_set_active_group
+12-09 07:21:02.976  8735  8735 D [GF_HAL][CustomizedFingerprintCore]: [setClientCancel],1
+12-09 07:21:02.976  8735  8735 D [GF_HAL][CaEntry]: [sendCommand] request token: 11, target: 1000, cmd id: 0
+12-09 07:21:02.976  8735  8735 D [GF_HAL][CaEntry]: [sendCommand] carveout_ion_handle_fd = 0,carveout_ion_handle_len = 0 
+12-09 07:21:02.974     0     0 I servicemanager: Caller(pid=2632,uid=1000,sid=u:r:system_server:s0) Found android.hardware.biometrics.fingerprint.IFingerprint/default in device VINTF manifest.
+12-09 07:21:03.005  2632  3262 D CoreBackPreview: Window{ef1d823 u0 com.android.settings/com.android.settings.biometrics.fingerprint.FingerprintEnrollFindSensor}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d38cad9, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-09 07:21:03.006  2632  3262 D CoreBackPreview: Window{ef1d823 u0 com.android.settings/com.android.settings.biometrics.fingerprint.FingerprintEnrollFindSensor}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@bd2ac9e, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+12-09 07:21:03.020  8735  8735 D [GF_HAL][HalContext]: [invokeCommand] err = 0, errno = GF_SUCCESS
+12-09 07:21:03.020  8735  8735 D [GF_HAL][CustomizedFingerprintCore]: [setClientCancel],0
+12-09 07:21:03.020  8735  8735 W android.hardware.biometrics.fingerprint-service.xiaomi: AIBinder_linkToDeath is being called with a non-null cookie and no onUnlink callback set. This might not be intended. AIBinder_DeathRecipient_setOnUnlinked should be called first.
+12-09 07:21:03.021  2632  2892 D BiometricScheduler: [Added] {[19] com.android.server.biometrics.sensors.fingerprint.aidl.FingerprintGetAuthenticatorIdClient, proto=5, owner=android, cookie=0, requestId=-1, userId=0}, new queue size: 2
+12-09 07:21:03.021  2632  2892 V BiometricScheduler: Not idle, current operation: {[18] com.android.server.biometrics.sensors.fingerprint.aidl.FingerprintStartUserClient, proto=17, owner=android, cookie=0, requestId=-1, userId=0}, State: 2
+12-09 07:21:03.021  2632  2892 D BiometricScheduler: [Added] {[20] com.android.server.biometrics.sensors.fingerprint.aidl.FingerprintInternalCleanupClient, proto=7, owner=android, cookie=0, requestId=-1, userId=0}, new queue size: 3
+12-09 07:21:03.021  2632  2892 V BiometricScheduler: Not idle, current operation: {[18] com.android.server.biometrics.sensors.fingerprint.aidl.FingerprintStartUserClient, proto=17, owner=android, cookie=0, requestId=-1, userId=0}, State: 2
+12-09 07:21:03.022  2632  2892 D BiometricScheduler: [Client finished] {[18] com.android.server.biometrics.sensors.fingerprint.aidl.FingerprintStartUserClient, proto=17, owner=android, cookie=0, requestId=-1, userId=0}, success: true
+12-09 07:21:03.022  2632  2892 D BiometricScheduler: [Polled] {[17] com.android.server.biometrics.sensors.fingerprint.aidl.FingerprintGenerateChallengeClient, proto=10, owner=com.android.settings, cookie=0, requestId=-1, userId=0}, State: 0
+12-09 07:21:03.022  2632  2892 D BiometricScheduler: [Started] {[17] com.android.server.biometrics.sensors.fingerprint.aidl.FingerprintGenerateChallengeClient, proto=10, owner=com.android.settings, cookie=0, requestId=-1, userId=0}
+12-09 07:21:03.022  8735  8735 D FingerprintHal: fingerprint_pre_enroll
+12-09 07:21:03.022  8735  8735 D [GF_HAL][CustomizedSensorConfigProvider]: [getConfig] sensorNum=1
+12-09 07:21:03.022  8735  8735 E [GF_HAL][SensorConfigProvider]: [getConfig] open /data/vendor/goodix/gf_sensors.conf fail.
+12-09 07:21:03.022  8735  8735 E [GF_HAL][SensorConfigProvider]: [getConfig] exit. err=GF_ERROR_FILE_OPEN_FAILED, errno=1080
+12-09 07:21:03.022  8735  8735 D [GF_HAL][CustomizedSensorConfigProvider]: [getSingleSensorLocation] get sensor location ret=3, property=0,0.
+12-09 07:21:03.022  8735  8735 D [GF_HAL][CustomizedSensorConfigProvider]: [getSingleSensorLocation] get sensor size ret=7, property=190,190.
+12-09 07:21:03.022  8735  8735 D [GF_HAL][CustomizedSensorConfigProvider]: [getSingleSensorLocation] center_x=95, center_y=95, radius=95
+12-09 07:21:03.022  8735  8735 D FingerprintHal: [getSensorLocations] sensor0 centerX=95
+12-09 07:21:03.022  8735  8735 D FingerprintHal: [getSensorLocations] sensor0 centerY=95
+12-09 07:21:03.022  8735  8735 D FingerprintHal: [getSensorLocations] light radius=95
+12-09 07:21:03.022  8735  8735 D [GF_HAL][CaEntry]: [sendCommand] request token: 12, target: 1000, cmd id: 2
+12-09 07:21:03.022  8735  8735 D [GF_HAL][CaEntry]: [sendCommand] carveout_ion_handle_fd = 0,carveout_ion_handle_len = 0 
+12-09 07:21:03.025  8735  8735 D [GF_HAL][HalContext]: [invokeCommand] err = 0, errno = GF_SUCCESS
+12-09 07:21:03.025  8735  8735 I android.hardware.biometrics.fingerprint-service.xiaomi: generateChallenge: 1806524692325429890
+12-09 07:21:03.026  2632  2892 V BiometricSchedulerOperation: started: {[17] com.android.server.biometrics.sensors.fingerprint.aidl.FingerprintGenerateChallengeClient, proto=10, owner=com.android.settings, cookie=0, requestId=-1, userId=0}, State: 2
+12-09 07:21:03.026  2632  2892 D BiometricSchedulerOperation: [Finished / destroy]: {[17] com.android.server.biometrics.sensors.fingerprint.aidl.FingerprintGenerateChallengeClient, proto=10, owner=com.android.settings, cookie=0, requestId=-1, userId=0}
+12-09 07:21:03.027  2632  2892 D BiometricScheduler: [Finishing] {[17] com.android.server.biometrics.sensors.fingerprint.aidl.FingerprintGenerateChallengeClient, proto=10, owner=com.android.settings, cookie=0, requestId=-1, userId=0}, success: true
+12-09 07:21:03.027  2632  2892 D BiometricScheduler: [Polled] {[19] com.android.server.biometrics.sensors.fingerprint.aidl.FingerprintGetAuthenticatorIdClient, proto=5, owner=android, cookie=0, requestId=-1, userId=0}, State: 0
+12-09 07:21:03.027  2632  2892 D BiometricScheduler: [Started] {[19] com.android.server.biometrics.sensors.fingerprint.aidl.FingerprintGetAuthenticatorIdClient, proto=5, owner=android, cookie=0, requestId=-1, userId=0}
+12-09 07:21:03.027  8735  8735 D FingerprintHal: fingerprint_get_auth_id
+12-09 07:21:03.027  8735  8735 D [GF_HAL][CustomizedFingerprintCore]: [setClientCancel],1
+12-09 07:21:03.027  8735  8735 D [GF_HAL][CaEntry]: [sendCommand] request token: 13, target: 1000, cmd id: 5
+12-09 07:21:03.027  8735  8735 D [GF_HAL][CaEntry]: [sendCommand] carveout_ion_handle_fd = 0,carveout_ion_handle_len = 0 
+12-09 07:21:03.031  8735  8735 D [GF_HAL][HalContext]: [invokeCommand] err = 0, errno = GF_SUCCESS
+12-09 07:21:03.031  8735  8735 D [GF_HAL][CustomizedFingerprintCore]: [setClientCancel],0
+12-09 07:21:03.031  8735  8735 I android.hardware.biometrics.fingerprint-service.xiaomi: getAuthenticatorId: 965030271421506786
+12-09 07:21:03.031  2632  2892 V BiometricSchedulerOperation: started: {[19] com.android.server.biometrics.sensors.fingerprint.aidl.FingerprintGetAuthenticatorIdClient, proto=5, owner=android, cookie=0, requestId=-1, userId=0}, State: 2
+12-09 07:21:03.031  2632  2892 D BiometricSchedulerOperation: [Finished / destroy]: {[19] com.android.server.biometrics.sensors.fingerprint.aidl.FingerprintGetAuthenticatorIdClient, proto=5, owner=android, cookie=0, requestId=-1, userId=0}
+12-09 07:21:03.031  2632  2892 D BiometricScheduler: [Finishing] {[19] com.android.server.biometrics.sensors.fingerprint.aidl.FingerprintGetAuthenticatorIdClient, proto=5, owner=android, cookie=0, requestId=-1, userId=0}, success: true
+12-09 07:21:03.032  2632  2892 D BiometricScheduler: [Polled] {[20] com.android.server.biometrics.sensors.fingerprint.aidl.FingerprintInternalCleanupClient, proto=7, owner=android, cookie=0, requestId=-1, userId=0}, State: 0
+12-09 07:21:03.032  2632  2892 D BiometricScheduler: [Started] {[20] com.android.server.biometrics.sensors.fingerprint.aidl.FingerprintInternalCleanupClient, proto=7, owner=android, cookie=0, requestId=-1, userId=0}
+12-09 07:21:03.032  2632  2892 W BiometricStateCallback: Other authentication client: FingerprintInternalCleanupClient
+12-09 07:21:03.032  2632  2892 D BiometricStateCallback: State updated from 0 to 0, client {[20] com.android.server.biometrics.sensors.fingerprint.aidl.FingerprintInternalCleanupClient, proto=7, owner=android, cookie=0, requestId=-1, userId=0}
+12-09 07:21:03.032  2632  2892 D InternalCleanupClient: Starting enumerate: {[21] com.android.server.biometrics.sensors.fingerprint.aidl.FingerprintInternalEnumerateClient, proto=6, owner=android, cookie=0, requestId=-1, userId=0} enrolledList size:0
+12-09 07:21:03.032  8735  8735 D FingerprintHal: fingerprint_enumerate
+12-09 07:21:03.032  8735  8735 D [GF_HAL][CustomizedFingerprintCore]: [setClientCancel],1
+12-09 07:21:03.032  8735  8735 D [GF_HAL][CaEntry]: [sendCommand] request token: 14, target: 1000, cmd id: 7
+12-09 07:21:03.032  8735  8735 D [GF_HAL][CaEntry]: [sendCommand] carveout_ion_handle_fd = 0,carveout_ion_handle_len = 0 
+12-09 07:21:03.056  2632  2699 I ActivityTaskManager: Displayed com.android.settings/.biometrics.fingerprint.FingerprintEnrollFindSensor for user 0: +160ms
+12-09 07:21:03.065  2632  2699 V WindowManager: Sent Transition (#69) createdAt=12-09 07:21:02.892 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=52 effectiveUid=1000 displayId=0 isRunning=true baseIntent=Intent { act=android.settings.SETTINGS flg=0x14100000 cmp=com.android.settings/.homepage.SettingsHomepageActivity } baseActivity=ComponentInfo{com.android.settings/com.android.settings.homepage.SettingsHomepageActivity} topActivity=ComponentInfo{com.android.settings/com.android.settings.biometrics.fingerprint.FingerprintEnrollFindSensor} origActivity=null realActivity=ComponentInfo{com.android.settings/com.android.settings.homepage.SettingsHomepageActivity} numActivities=7 lastActiveTime=538459 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{fc1e32c Task{15e583d #52 type=standard A=1000:com.android.settings.root}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{342dbe4 com.android.settings.biometrics.fingerprint.FingerprintEnrollFindSensor} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=null capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 1080, 2340) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatMode=undefinedundefined} topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false isTopAppLocked=false}, pipChange = null, remoteTransitionInfo = null, displayChange = null, requestedLocation = null, userChange = null, windowingLayerChange = null, flags = 0, debugId = 69 }
+12-09 07:21:03.067  2632  2699 V WindowManager:         {m=OPEN f=IN_TASK_WITH_EMBEDDED_ACTIVITY|FILLS_TASK leash=Surface(name=ActivityRecord{178563233 u0 com.android.settings/.biometrics.fingerprint.FingerprintEnrollFindSensor#1048)/@0xe77fc11 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2340) epz=Point(1080, 2340) d=-1->0 r=-1->0:-1 bc=fff8f4e4 activity=ActivityTransitionInfo { component = ComponentInfo{com.android.settings/com.android.settings.biometrics.fingerprint.FingerprintEnrollFindSensor}, taskId = 52, appCompatTransitionInfo = null } opt={t=FROM_STYLE mUserId=0}},
+12-09 07:21:03.067  2632  2699 V WindowManager:         {m=TO_BACK f=IN_TASK_WITH_EMBEDDED_ACTIVITY|FILLS_TASK leash=Surface(name=ActivityRecord{219467711 u0 com.android.settings/.biometrics.fingerprint.FingerprintEnrollIntroduction#1032)/@0x131dbf9 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) epz=Point(1080, 2340) d=0 bc=fff8f4e4 activity=ActivityTransitionInfo { component = ComponentInfo{com.android.settings/com.android.settings.biometrics.fingerprint.FingerprintEnrollIntroduction}, taskId = 52, appCompatTransitionInfo = null } opt={t=FROM_STYLE mUserId=0}}
+12-09 07:21:03.078  8735  8735 D [GF_HAL][HalContext]: [invokeCommand] err = 0, errno = GF_SUCCESS
+12-09 07:21:03.078  8735  8735 D android.hardware.biometrics.fingerprint-service.xiaomi: onEnumerate(fid=0, gid=0, rem=0)
+12-09 07:21:03.079  8735  8735 D [GF_HAL][CustomizedFingerprintCore]: [setClientCancel],0
+12-09 07:21:03.079  2632  2892 V BiometricSchedulerOperation: started: {[20] com.android.server.biometrics.sensors.fingerprint.aidl.FingerprintInternalCleanupClient, proto=7, owner=android, cookie=0, requestId=-1, userId=0}, State: 2
+12-09 07:21:03.080  2632  2892 D InternalCleanupClient: Enumerate onClientFinished: {[21] com.android.server.biometrics.sensors.fingerprint.aidl.FingerprintInternalEnumerateClient, proto=6, owner=android, cookie=0, requestId=-1, userId=0}, success: true
+12-09 07:21:03.080  2632  2892 D BiometricStateCallback: Client finished, state updated to 0, client {[20] com.android.server.biometrics.sensors.fingerprint.aidl.FingerprintInternalCleanupClient, proto=7, owner=android, cookie=0, requestId=-1, userId=0}
+12-09 07:21:03.080  2632  2892 D BiometricStateCallback: Enrollment state changed: false
+12-09 07:21:03.080  2632  2892 D BiometricSchedulerOperation: [Finished / destroy]: {[20] com.android.server.biometrics.sensors.fingerprint.aidl.FingerprintInternalCleanupClient, proto=7, owner=android, cookie=0, requestId=-1, userId=0}
+12-09 07:21:03.081  2632  2892 D BiometricScheduler: [Finishing] {[20] com.android.server.biometrics.sensors.fingerprint.aidl.FingerprintInternalCleanupClient, proto=7, owner=android, cookie=0, requestId=-1, userId=0}, success: true
+12-09 07:21:03.081  2632  2892 D BiometricScheduler: No operations, returning to idle
+12-09 07:21:03.105  8668  8668 I FODBRIDGE: Arret propre (HBM remis a 0)
+=== DMESG BINDER / AVC ===
+[  130.857541] [binder][0x993f35b3][04:14:15.297201] wlan: [4104:I:HDD] __wlan_hdd_bus_suspend: 1098: starting bus suspend
+[  130.857585] [binder][0x993f3963][04:14:15.297250] wlan: [4104:I:PMO] pmo_core_enable_wow_in_fw: 813: Prevent link down, non-drv wow is enabled
+[  130.857591] [binder][0x993f39e9][04:14:15.297256] wlan: [4104:I:PMO] pmo_core_enable_wow_in_fw: 817: system suspend wow
+[  130.857610] [binder][0x993f3b4b][04:14:15.297275] wlan: [4104:I:WMI] send_wow_enable_cmd_tlv: 1832: suspend type: WOW_IFACE_PAUSE_DISABLED flag is 0x20
+[  130.857902] [binder][0x993f5127][04:14:15.297566] wlan: [4104:I:HDD] __wlan_hdd_bus_suspend: 1176: bus suspend succeeded
+[  131.093221] [binder][0xe8b6415b][04:15:24.734796] wlan: [4104:I:HDD] wlan_hdd_bus_resume: 1315: starting bus resume
+[  131.093364] [binder][0xe8b64cfe][04:15:24.734951] wlan: [4104:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: 1225: Host wakeup indication sent to fw
+[  131.099369] [binder][0xe8b80f5b][04:15:24.740956] wlan: [4104:I:HDD] wlan_hdd_bus_resume: 1384: bus resume succeeded
+[  136.829164] [binder][0xef46b5a1][04:15:30.470747] wlan: [4104:I:HDD] __wlan_hdd_bus_suspend: 1098: starting bus suspend
+[  136.829210] [binder][0xef46b975][04:15:30.470797] wlan: [4104:I:PMO] pmo_core_enable_wow_in_fw: 813: Prevent link down, non-drv wow is enabled
+[  136.829217] [binder][0xef46ba05][04:15:30.470805] wlan: [4104:I:PMO] pmo_core_enable_wow_in_fw: 817: system suspend wow
+[  136.829236] [binder][0xef46bb6b][04:15:30.470824] wlan: [4104:I:WMI] send_wow_enable_cmd_tlv: 1832: suspend type: WOW_IFACE_PAUSE_DISABLED flag is 0x20
+[  136.829550] [binder][0xef46d2e3][04:15:30.471137] wlan: [4104:I:HDD] __wlan_hdd_bus_suspend: 1176: bus suspend succeeded
+[  136.954907] [binder][0xf89a842c][04:15:38.621128] wlan: [4104:I:HDD] wlan_hdd_bus_resume: 1315: starting bus resume
+[  136.955004] [binder][0xf89a8c4d][04:15:38.621235] wlan: [4104:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: 1225: Host wakeup indication sent to fw
+[  136.960824] [binder][0xf89c40bf][04:15:38.627055] wlan: [4104:I:HDD] wlan_hdd_bus_resume: 1384: bus resume succeeded
+[  178.444638] [binder][0x12815b24b][04:16:20.110813] wlan: [4104:I:HDD] __wlan_hdd_bus_suspend: 1098: starting bus suspend
+[  178.444704] [binder][0x12815bb64][04:16:20.110934] wlan: [4104:I:PMO] pmo_core_enable_wow_in_fw: 813: Prevent link down, non-drv wow is enabled
+[  178.444717] [binder][0x12815bc78][04:16:20.110948] wlan: [4104:I:PMO] pmo_core_enable_wow_in_fw: 817: system suspend wow
+[  178.444746] [binder][0x12815bea0][04:16:20.110977] wlan: [4104:I:WMI] send_wow_enable_cmd_tlv: 1832: suspend type: WOW_IFACE_PAUSE_DISABLED flag is 0x20
+[  178.445125] [binder][0x12815dad8][04:16:20.111354] wlan: [4104:I:HDD] __wlan_hdd_bus_suspend: 1176: bus suspend succeeded
+[  178.627563] [binder][0x143b9d9c9][04:16:44.264087] wlan: [4104:I:HDD] wlan_hdd_bus_resume: 1315: starting bus resume
+[  178.627716] [binder][0x143b9e62f][04:16:44.264251] wlan: [4104:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: 1225: Host wakeup indication sent to fw
+[  178.633992] [binder][0x143bbbcc0][04:16:44.270526] wlan: [4104:I:HDD] wlan_hdd_bus_resume: 1384: bus resume succeeded
+[  239.329422] type=1400 audit(1796789864.961:70): avc:  granted  { execute } for  comm=".mt.plus.canary" path="/data/data/bin.mt.plus.canary/cache/6323.so" dev="dm-51" ino=30065 scontext=u:r:untrusted_app_30:s0:c141,c257,c512,c768 tcontext=u:object_r:app_data_file:s0:c141,c257,c512,c768 tclass=file app=bin.mt.plus.canary
+[  334.544488] binder: 2632:5061 transaction failed 29189/-22, size 68-0 line 3284
+[  347.393150] init: Untracked process (pid: 8350 name: (HwBinder:1995_1) ppid: 1 pgrp: 8350 state: Z) exited with status 0
+[  347.393171] init: Untracked process (pid: 8350 name: (HwBinder:1995_1) ppid: 1 pgrp: 8350 state: Z) did not have an associated service entry and will not be reaped
+[  347.400022] binder: send failed reply for transaction 377398 to 8345:8345
+[  347.400560] init: Service 'vendor.fingerprint-default' (pid 1995) received SIGABRT
+[  347.400591] init: Sending SIGKILL to service 'vendor.fingerprint-default' (pid 1995) process group...
+[  347.401892] binder: 8345:8345 transaction failed 29189/-22, size 160-16 line 3284
+[  347.401906] binder: 8345:8345 transaction failed 29189/-22, size 160-16 line 3284
+[  347.401936] binder: 8345:8345 transaction failed 29189/-22, size 160-16 line 3284
+[  347.401971] binder: 8345:8345 transaction failed 29189/-22, size 160-16 line 3284
+[  347.401999] binder: 8345:8345 transaction failed 29189/-22, size 120-8 line 3284
+[  347.402007] binder: 8345:8345 transaction failed 29189/-22, size 120-8 line 3284
+[  347.403758] init: starting service 'vendor.fingerprint-default'...
+[  347.409104] init: ... started service 'vendor.fingerprint-default' has pid 8351
+[  347.879738] servicemanager: Caller(pid=8351,uid=1000,sid=u:r:hal_fingerprint_default:s0) Found android.hardware.biometrics.fingerprint.IFingerprint/default in device VINTF manifest.
+[  420.876634] servicemanager: Caller(pid=2632,uid=1000,sid=u:r:system_server:s0) Found android.hardware.biometrics.fingerprint.IFingerprint/default in device VINTF manifest.
+[  423.116759] init: Untracked process (pid: 8695 name: (HwBinder:8351_1) ppid: 1 pgrp: 8695 state: Z) exited with status 0
+[  423.116775] init: Untracked process (pid: 8695 name: (HwBinder:8351_1) ppid: 1 pgrp: 8695 state: Z) did not have an associated service entry and will not be reaped
+[  423.117530] init: Service 'vendor.fingerprint-default' (pid 8351) received SIGABRT
+[  423.117548] init: Sending SIGKILL to service 'vendor.fingerprint-default' (pid 8351) process group...
+[  423.119043] init: starting service 'vendor.fingerprint-default'...
+[  423.120613] binder: send failed reply for transaction 429364 to 8668:8668
+[  423.125588] init: ... started service 'vendor.fingerprint-default' has pid 8697
+[  423.600196] servicemanager: Caller(pid=8697,uid=1000,sid=u:r:hal_fingerprint_default:s0) Found android.hardware.biometrics.fingerprint.IFingerprint/default in device VINTF manifest.
+[  423.856092] init: Untracked process (pid: 8720 name: (HwBinder:8697_1) ppid: 1 pgrp: 8720 state: Z) exited with status 0
+[  423.856118] init: Untracked process (pid: 8720 name: (HwBinder:8697_1) ppid: 1 pgrp: 8720 state: Z) did not have an associated service entry and will not be reaped
+[  423.860042] binder: send failed reply for transaction 430587 to 8668:8668
+[  423.860420] init: Service 'vendor.fingerprint-default' (pid 8697) received SIGABRT
+[  423.860455] init: Sending SIGKILL to service 'vendor.fingerprint-default' (pid 8697) process group...
+[  424.741772] init: Control message: Could not find 'vendor.goodix.hardware.biometrics.fingerprint@2.1::IGoodixFingerprintDaemon/default' for ctl.interface_start from pid: 661 (/system/system_ext/bin/hwservicemanager)
+[  425.172556] init: Control message: Could not find 'vendor.goodix.hardware.biometrics.fingerprint@2.1::IGoodixFingerprintDaemon/default' for ctl.interface_start from pid: 661 (/system/system_ext/bin/hwservicemanager)
+[  428.126966] init: starting service 'vendor.fingerprint-default'...
+[  428.132150] init: ... started service 'vendor.fingerprint-default' has pid 8735
+[  428.540031] servicemanager: Caller(pid=8735,uid=1000,sid=u:r:hal_fingerprint_default:s0) Found android.hardware.biometrics.fingerprint.IFingerprint/default in device VINTF manifest.
+[  437.338238] servicemanager: Caller(pid=2632,uid=1000,sid=u:r:system_server:s0) Found android.hardware.biometrics.fingerprint.IFingerprint/default in device VINTF manifest.
+=== COMPTEUR EMPREINTES ===
+Dumping for sensorId: 0, provider: FingerprintProvider
+{"service":"FingerprintProvider\/default","prints":[{"id":0,"count":0,"accept":0,"reject":0,"acquire":0,"lockout":0,"permanentLockout":0,"acceptCrypto":0,"rejectCrypto":0,"acquireCrypto":0}]}
+#0     resetLockoutFor(userId=0 ,biometricStrength=15, requestId=-1)
+#1     resetLockoutFor(userId=0 ,biometricStrength=15, requestId=-1)
+#2     resetLockoutFor(userId=0 ,biometricStrength=15, requestId=-1)
+#3     resetLockoutFor(userId=0 ,biometricStrength=15, requestId=-1)
+#4     resetLockoutFor(userId=0 ,biometricStrength=15, requestId=-1)
+UserId=0, {(BIOMETRIC_STRONG, permanentLockout=false, timedLockout=false), (BIOMETRIC_WEAK, permanentLockout=false, timedLockout=false), (BIOMETRIC_CONVENIENCE, permanentLockout=false, timedLockout=false)}
+Crash State 2026-12-09 07:20:48.762: Current Operation: {{[14] com.android.server.biometrics.sensors.fingerprint.aidl.FingerprintEnrollClient, proto=2, owner=com.android.settings, cookie=0, requestId=1, userId=0}, State: 5}, Pending Operations(0)

@@ -1,0 +1,130 @@
+=== DATE ===
+Wed Dec  9 07:19:32 EAT 2026
+=== SELINUX CONTEXT ===
+u:r:magisk:s0
+=== BINARY ===
+-rwxr-xr-x. 1 root root 392240 Dec  9 07:18 /data/local/tmp/fodbridged
+=== FODBRIDGE PROBE ===
+FODBRIDGE: === MODE PROBE ===
+FODBRIDGE: fp_state (/sys/class/touch/tp_dev/fp_state): 0,0,0
+
+FODBRIDGE: fod_ui (/sys/devices/platform/soc/soc:qcom,dsi-display/fod_ui): 0
+
+FODBRIDGE: hbm (/sys/devices/platform/soc/soc:qcom,dsi-display/hbm) avant: 0
+
+FODBRIDGE: hbm write 1->0: w1=1 hbm_mid=1
+ fod_ui_mid=0
+ w0=1
+FODBRIDGE: Tactile fts detecte sur: /dev/input/event4
+FODBRIDGE: hwbinder connecte via /dev/binderfs/hwbinder -> IGoodixFingerprintDaemon/default handle=1
+FODBRIDGE: Probe cmd=10 fmt=u32_3 (12B) -> testCmd:OK | sendCommand:BR_DEAD_REPLY (service mort ou redemarre) (ret=-1, reply=0B)
+FODBRIDGE: Probe cmd=10 fmt=u32_1 (4B) -> testCmd:BR_DEAD_REPLY (service mort ou redemarre) | sendCommand:BR_DEAD_REPLY (service mort ou redemarre) (ret=-1, reply=0B)
+FODBRIDGE: Probe cmd=10 fmt=u8_1 (1B) -> testCmd:BR_DEAD_REPLY (service mort ou redemarre) | sendCommand:BR_DEAD_REPLY (service mort ou redemarre) (ret=-1, reply=0B)
+FODBRIDGE: Probe cmd=10 fmt=empty (0B) -> testCmd:BR_DEAD_REPLY (service mort ou redemarre) | sendCommand:BR_DEAD_REPLY (service mort ou redemarre) (ret=-1, reply=0B)
+FODBRIDGE: Probe termine. Verifie logcat -d | grep -iE 'goodixExtCmd|GF_HAL|FingerprintHal'
+=== LOGCAT HAL GOODIX ===
+12-09 07:19:32.828  8345  8345 I FODBRIDGE: === MODE PROBE ===
+12-09 07:19:32.828  8345  8345 I FODBRIDGE: fp_state (/sys/class/touch/tp_dev/fp_state): 0,0,0
+12-09 07:19:32.828  8345  8345 I FODBRIDGE: fod_ui (/sys/devices/platform/soc/soc:qcom,dsi-display/fod_ui): 0
+12-09 07:19:32.828  8345  8345 I FODBRIDGE: hbm (/sys/devices/platform/soc/soc:qcom,dsi-display/hbm) avant: 0
+12-09 07:19:32.935  8345  8345 I FODBRIDGE: hbm write 1->0: w1=1 hbm_mid=1
+12-09 07:19:32.935  8345  8345 I FODBRIDGE:  fod_ui_mid=0
+12-09 07:19:32.935  8345  8345 I FODBRIDGE:  w0=1
+12-09 07:19:32.938  8345  8345 I FODBRIDGE: Tactile fts detecte sur: /dev/input/event4
+12-09 07:19:32.941  8345  8345 I FODBRIDGE: hwbinder connecte via /dev/binderfs/hwbinder -> IGoodixFingerprintDaemon/default handle=1
+12-09 07:19:33.038  8345  8345 I FODBRIDGE: Probe cmd=10 fmt=u32_3 (12B) -> testCmd:OK | sendCommand:BR_DEAD_REPLY (service mort ou redemarre) (ret=-1, reply=0B)
+12-09 07:19:33.038  8345  8345 I FODBRIDGE: Probe cmd=10 fmt=u32_1 (4B) -> testCmd:BR_DEAD_REPLY (service mort ou redemarre) | sendCommand:BR_DEAD_REPLY (service mort ou redemarre) (ret=-1, reply=0B)
+12-09 07:19:33.038  8345  8345 I FODBRIDGE: Probe cmd=10 fmt=u8_1 (1B) -> testCmd:BR_DEAD_REPLY (service mort ou redemarre) | sendCommand:BR_DEAD_REPLY (service mort ou redemarre) (ret=-1, reply=0B)
+12-09 07:19:33.038  8345  8345 I FODBRIDGE: Probe cmd=10 fmt=empty (0B) -> testCmd:BR_DEAD_REPLY (service mort ou redemarre) | sendCommand:BR_DEAD_REPLY (service mort ou redemarre) (ret=-1, reply=0B)
+12-09 07:19:33.038  8345  8345 I FODBRIDGE: Probe termine. Verifie logcat -d | grep -iE 'goodixExtCmd|GF_HAL|FingerprintHal'
+12-09 07:19:33.059  8351  8351 E [GF_HAL][Device]: [open] Success to open device (/dev/goodix_fp) g_fd=7
+12-09 07:19:33.161  8351  8351 D [GF_HAL][CaEntry]: [startTap] Load ta: gftuc succeeded.
+12-09 07:19:33.161  8351  8351 D [GF_HAL][CaEntry]: [fetchHmacKeyFromKeyMaster] start keymaster ta succeeded, handle=0xb400007d9460e910
+12-09 07:19:33.163  8351  8351 D [GF_HAL][CaEntry]: [fetchHmacKeyFromKeyMaster] fetch hmac key from keymaster succeeded, key offset:12, key len:152
+12-09 07:19:33.164  8351  8351 D [GF_HAL][CaEntry]: [sendCommand] request token: 1, target: 1000, cmd id: 10
+12-09 07:19:33.164  8351  8351 D [GF_HAL][CaEntry]: [sendCommand] carveout_ion_handle_fd = 0,carveout_ion_handle_len = 0 
+12-09 07:19:33.168  8351  8351 D [GF_HAL][CaEntry]: [sendCommand] request token: 2, target: 1002, cmd id: 9
+12-09 07:19:33.168  8351  8351 D [GF_HAL][CaEntry]: [sendCommand] carveout_ion_handle_fd = 0,carveout_ion_handle_len = 0 
+12-09 07:19:33.174  8351  8351 D [GF_HAL][HalContext]: [invokeCommand] err = 0, errno = GF_SUCCESS
+12-09 07:19:33.174  8351  8351 D [GF_HAL][CaEntry]: [sendCommand] request token: 3, target: 1002, cmd id: 0
+12-09 07:19:33.174  8351  8351 D [GF_HAL][CaEntry]: [sendCommand] carveout_ion_handle_fd = 0,carveout_ion_handle_len = 0 
+12-09 07:19:33.176  8351  8351 D [GF_HAL][HalContext]: [invokeCommand] err = 0, errno = GF_SUCCESS
+12-09 07:19:33.176  8351  8351 D [GF_HAL][CaEntry]: [sendCommand] request token: 4, target: 1002, cmd id: 1
+12-09 07:19:33.176  8351  8351 D [GF_HAL][CaEntry]: [sendCommand] carveout_ion_handle_fd = 0,carveout_ion_handle_len = 0 
+12-09 07:19:33.179  8351  8351 D [GF_HAL][HalContext]: [invokeCommand] err = 0, errno = GF_SUCCESS
+12-09 07:19:33.179  8351  8351 I [GF_HAL][Device]: [enable] g_netlink_route=25
+12-09 07:19:33.179  8351  8351 D [GF_HAL][Thread]: [createThread] Thread id = 2983590912
+12-09 07:19:33.180  8351  8351 D [GF_HAL][DelmarCustomizedProperty]: [getProductDeviceName] get product device name ret=6, buf=tucana.
+12-09 07:19:33.180  8351  8351 D [GF_HAL][CustomizedSensorConfigProvider]: [getProductId] mProductId=0
+12-09 07:19:33.180  8351  8361 D [GF_HAL][Device]: [threadLoop] GF netlink thread started
+12-09 07:19:33.180  8351  8351 D [GF_HAL][DelmarCustomizedProperty]: [getDisplayVendor] get display vendor ret=11
+12-09 07:19:33.180  8351  8351 D [GF_HAL][CaEntry]: [sendCommand] request token: 5, target: 1002, cmd id: 2
+12-09 07:19:33.180  8351  8351 D [GF_HAL][CaEntry]: [sendCommand] carveout_ion_handle_fd = 0,carveout_ion_handle_len = 0 
+12-09 07:19:33.180  8351  8361 D [GF_HAL][Device]: [threadLoop] native process pid=8351
+12-09 07:19:33.180  8351  8361 D [GF_HAL][Device]: [threadLoop] bind done
+12-09 07:19:33.180  8351  8361 D [GF_HAL][Device]: [threadLoop] send init msg to kernel
+12-09 07:19:33.344  8351  8351 D [GF_HAL][HalContext]: [invokeCommand] err = 0, errno = GF_SUCCESS
+12-09 07:19:33.344  8351  8351 I [GF_HAL][DelmarSensor]: [init] update new otp data to HAL storage
+12-09 07:19:33.344  8351  8351 D [GF_HAL][CaEntry]: [sendCommand] request token: 6, target: 1001, cmd id: 0
+12-09 07:19:33.344  8351  8351 D [GF_HAL][CaEntry]: [sendCommand] carveout_ion_handle_fd = 0,carveout_ion_handle_len = 0 
+=== DMESG BINDER / AVC ===
+[   30.375116] [binder][0x2640ffd3][04:12:36.926085] wlan: [1741:I:HDD] wlan_hdd_state_ctrl_param_write: 15646: Wifi Turning On from UI
+[   31.485368] libbinder.AidlLazyServiceRegistrar: Process has 0 (of 1 available) client(s) in use after notification apexservice has clients: 0
+[   31.485373] libbinder.AidlLazyServiceRegistrar: Shutdown prevented by forcePersist override flag.
+[   39.415743] binder: undelivered transaction 53873, process died.
+[   39.884053] libbinder.AidlLazyServiceRegistrar: Process has 1 (of 1 available) client(s) in use after notification apexservice has clients: 1
+[   39.884057] libbinder.AidlLazyServiceRegistrar: Shutdown prevented by forcePersist override flag.
+[   40.848413] type=1400 audit(1796789567.395:69): avc:  denied  { fsetid } for  comm="chmod" capability=4  scontext=u:r:phhsu_daemon:s0 tcontext=u:r:phhsu_daemon:s0 tclass=capability permissive=1
+[   41.485637] libbinder.AidlLazyServiceRegistrar: Process has 0 (of 1 available) client(s) in use after notification apexservice has clients: 0
+[   41.485642] libbinder.AidlLazyServiceRegistrar: Trying to shut down the service. No clients in use for any service in process.
+[   41.486335] libbinder.AidlLazyServiceRegistrar: Unregistered all clients and exiting
+[   55.123671] libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: vold
+[   57.252304] libbinder.AidlLazyServiceRegistrar: Registering service apexservice
+[   57.252972] libbinder.AidlLazyServiceRegistrar: Trying to shut down the service. No clients in use for any service in process.
+[   57.253123] libbinder.AidlLazyServiceRegistrar: Failed to unregister service apexservice (Status(-5, EX_ILLEGAL_STATE): 'Can't unregister, known client.')
+[   57.253171] libbinder.AidlLazyServiceRegistrar: Process has 1 (of 1 available) client(s) in use after notification apexservice has clients: 1
+[   66.485611] libbinder.AidlLazyServiceRegistrar: Process has 0 (of 1 available) client(s) in use after notification apexservice has clients: 0
+[   66.485621] libbinder.AidlLazyServiceRegistrar: Trying to shut down the service. No clients in use for any service in process.
+[   66.486042] libbinder.AidlLazyServiceRegistrar: Unregistered all clients and exiting
+[   67.850790] binder_alloc: 4875: binder_alloc_buf size 4227072 failed, no address space
+[   67.850798] binder_alloc: allocated: 896 (num: 2 largest: 576), free: 4185216 (num: 2 largest: 4184880)
+[   67.850803] binder: 3870:5215 transaction failed 29201/-28, size 4227072-0 line 3453
+[  130.857541] [binder][0x993f35b3][04:14:15.297201] wlan: [4104:I:HDD] __wlan_hdd_bus_suspend: 1098: starting bus suspend
+[  130.857585] [binder][0x993f3963][04:14:15.297250] wlan: [4104:I:PMO] pmo_core_enable_wow_in_fw: 813: Prevent link down, non-drv wow is enabled
+[  130.857591] [binder][0x993f39e9][04:14:15.297256] wlan: [4104:I:PMO] pmo_core_enable_wow_in_fw: 817: system suspend wow
+[  130.857610] [binder][0x993f3b4b][04:14:15.297275] wlan: [4104:I:WMI] send_wow_enable_cmd_tlv: 1832: suspend type: WOW_IFACE_PAUSE_DISABLED flag is 0x20
+[  130.857902] [binder][0x993f5127][04:14:15.297566] wlan: [4104:I:HDD] __wlan_hdd_bus_suspend: 1176: bus suspend succeeded
+[  131.093221] [binder][0xe8b6415b][04:15:24.734796] wlan: [4104:I:HDD] wlan_hdd_bus_resume: 1315: starting bus resume
+[  131.093364] [binder][0xe8b64cfe][04:15:24.734951] wlan: [4104:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: 1225: Host wakeup indication sent to fw
+[  131.099369] [binder][0xe8b80f5b][04:15:24.740956] wlan: [4104:I:HDD] wlan_hdd_bus_resume: 1384: bus resume succeeded
+[  136.829164] [binder][0xef46b5a1][04:15:30.470747] wlan: [4104:I:HDD] __wlan_hdd_bus_suspend: 1098: starting bus suspend
+[  136.829210] [binder][0xef46b975][04:15:30.470797] wlan: [4104:I:PMO] pmo_core_enable_wow_in_fw: 813: Prevent link down, non-drv wow is enabled
+[  136.829217] [binder][0xef46ba05][04:15:30.470805] wlan: [4104:I:PMO] pmo_core_enable_wow_in_fw: 817: system suspend wow
+[  136.829236] [binder][0xef46bb6b][04:15:30.470824] wlan: [4104:I:WMI] send_wow_enable_cmd_tlv: 1832: suspend type: WOW_IFACE_PAUSE_DISABLED flag is 0x20
+[  136.829550] [binder][0xef46d2e3][04:15:30.471137] wlan: [4104:I:HDD] __wlan_hdd_bus_suspend: 1176: bus suspend succeeded
+[  136.954907] [binder][0xf89a842c][04:15:38.621128] wlan: [4104:I:HDD] wlan_hdd_bus_resume: 1315: starting bus resume
+[  136.955004] [binder][0xf89a8c4d][04:15:38.621235] wlan: [4104:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: 1225: Host wakeup indication sent to fw
+[  136.960824] [binder][0xf89c40bf][04:15:38.627055] wlan: [4104:I:HDD] wlan_hdd_bus_resume: 1384: bus resume succeeded
+[  178.444638] [binder][0x12815b24b][04:16:20.110813] wlan: [4104:I:HDD] __wlan_hdd_bus_suspend: 1098: starting bus suspend
+[  178.444704] [binder][0x12815bb64][04:16:20.110934] wlan: [4104:I:PMO] pmo_core_enable_wow_in_fw: 813: Prevent link down, non-drv wow is enabled
+[  178.444717] [binder][0x12815bc78][04:16:20.110948] wlan: [4104:I:PMO] pmo_core_enable_wow_in_fw: 817: system suspend wow
+[  178.444746] [binder][0x12815bea0][04:16:20.110977] wlan: [4104:I:WMI] send_wow_enable_cmd_tlv: 1832: suspend type: WOW_IFACE_PAUSE_DISABLED flag is 0x20
+[  178.445125] [binder][0x12815dad8][04:16:20.111354] wlan: [4104:I:HDD] __wlan_hdd_bus_suspend: 1176: bus suspend succeeded
+[  178.627563] [binder][0x143b9d9c9][04:16:44.264087] wlan: [4104:I:HDD] wlan_hdd_bus_resume: 1315: starting bus resume
+[  178.627716] [binder][0x143b9e62f][04:16:44.264251] wlan: [4104:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: 1225: Host wakeup indication sent to fw
+[  178.633992] [binder][0x143bbbcc0][04:16:44.270526] wlan: [4104:I:HDD] wlan_hdd_bus_resume: 1384: bus resume succeeded
+[  239.329422] type=1400 audit(1796789864.961:70): avc:  granted  { execute } for  comm=".mt.plus.canary" path="/data/data/bin.mt.plus.canary/cache/6323.so" dev="dm-51" ino=30065 scontext=u:r:untrusted_app_30:s0:c141,c257,c512,c768 tcontext=u:object_r:app_data_file:s0:c141,c257,c512,c768 tclass=file app=bin.mt.plus.canary
+[  334.544488] binder: 2632:5061 transaction failed 29189/-22, size 68-0 line 3284
+[  347.393150] init: Untracked process (pid: 8350 name: (HwBinder:1995_1) ppid: 1 pgrp: 8350 state: Z) exited with status 0
+[  347.393171] init: Untracked process (pid: 8350 name: (HwBinder:1995_1) ppid: 1 pgrp: 8350 state: Z) did not have an associated service entry and will not be reaped
+[  347.400022] binder: send failed reply for transaction 377398 to 8345:8345
+[  347.400560] init: Service 'vendor.fingerprint-default' (pid 1995) received SIGABRT
+[  347.400591] init: Sending SIGKILL to service 'vendor.fingerprint-default' (pid 1995) process group...
+[  347.401892] binder: 8345:8345 transaction failed 29189/-22, size 160-16 line 3284
+[  347.401906] binder: 8345:8345 transaction failed 29189/-22, size 160-16 line 3284
+[  347.401936] binder: 8345:8345 transaction failed 29189/-22, size 160-16 line 3284
+[  347.401971] binder: 8345:8345 transaction failed 29189/-22, size 160-16 line 3284
+[  347.401999] binder: 8345:8345 transaction failed 29189/-22, size 120-8 line 3284
+[  347.402007] binder: 8345:8345 transaction failed 29189/-22, size 120-8 line 3284
+[  347.403758] init: starting service 'vendor.fingerprint-default'...
+[  347.409104] init: ... started service 'vendor.fingerprint-default' has pid 8351
