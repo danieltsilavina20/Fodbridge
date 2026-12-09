@@ -1,0 +1,264 @@
+=== 1. CRASH LOGCAT ===
+--------- beginning of crash
+12-09 07:51:04.124  7748  7754 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 7754 (HwBinder:7748_1), pid 7748 (android.hardwar)
+12-09 07:51:04.192  9343  9343 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-09 07:51:04.192  9343  9343 F DEBUG   : Lunaris AOSP Version: '3.13'
+12-09 07:51:04.192  9343  9343 F DEBUG   : Build fingerprint: 'google/mustang_beta/mustang:CANARY/ZP11.260515.009/15513807:user/release-keys'
+12-09 07:51:04.192  9343  9343 F DEBUG   : Kernel Release: '4.14.357-openela-perf-g9678313c01ba'
+12-09 07:51:04.192  9343  9343 F DEBUG   : Revision: '0'
+12-09 07:51:04.192  9343  9343 F DEBUG   : ABI: 'arm64'
+12-09 07:51:04.192  9343  9343 F DEBUG   : Timestamp: 2026-12-09 07:51:04.154053289+0300
+12-09 07:51:04.192  9343  9343 F DEBUG   : Process uptime: 0s
+12-09 07:51:04.192  9343  9343 F DEBUG   : Executable: /vendor/bin/hw/android.hardware.biometrics.fingerprint-service.xiaomi
+12-09 07:51:04.192  9343  9343 F DEBUG   : Cmdline: /vendor/bin/hw/android.hardware.biometrics.fingerprint-service.xiaomi
+12-09 07:51:04.192  9343  9343 F DEBUG   : pid: 7748, tid: 7754, name: HwBinder:7748_1  >>> /vendor/bin/hw/android.hardware.biometrics.fingerprint-service.xiaomi <<<
+12-09 07:51:04.192  9343  9343 F DEBUG   : uid: 1000
+12-09 07:51:04.192  9343  9343 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-09 07:51:04.192  9343  9343 F DEBUG   : Abort message: 'Attempted to retrieve value from failed HIDL call: Status(-730574648): '\357\17gz''
+12-09 07:51:04.192  9343  9343 F DEBUG   :     x0  0000000000000000  x1  0000000000001e4a  x2  0000000000000006  x3  00000077d01f03e0
+12-09 07:51:04.192  9343  9343 F DEBUG   :     x4  0000007a69307000  x5  0000007a69307000  x6  0000007a69307000  x7  0000000000030a80
+12-09 07:51:04.192  9343  9343 F DEBUG   :     x8  00000000000000f0  x9  cac1e79fc830bc92  x10 000000ff00000020  x11 00000000076be20e
+12-09 07:51:04.192  9343  9343 F DEBUG   :     x12 0000000000000018  x13 000000006b18de38  x14 00071851d78baa2d  x15 0000539036cca75f
+12-09 07:51:04.192  9343  9343 F DEBUG   :     x16 0000007a6718faf8  x17 0000007a6716f900  x18 00000077cf5f8000  x19 0000000000001e44
+12-09 07:51:04.192  9343  9343 F DEBUG   :     x20 0000000000001e4a  x21 00000000ffffffff  x22 b4000077f58a43d0  x23 0000000000000050
+12-09 07:51:04.192  9343  9343 F DEBUG   :     x24 00000077d01f0f80  x25 0000000000000001  x26 0000000000001e44  x27 0000000000000000
+12-09 07:51:04.192  9343  9343 F DEBUG   :     x28 0000000000000000  x29 00000077d01f0460
+12-09 07:51:04.192  9343  9343 F DEBUG   :     lr  0000007a670ffd9c  sp  00000077d01f03e0  pc  0000007a670ffdc0  pst 0000000000000000
+12-09 07:51:04.192  9343  9343 F DEBUG   :     esr 0000000000000000
+12-09 07:51:04.192  9343  9343 F DEBUG   : 13 total frames
+12-09 07:51:04.192  9343  9343 F DEBUG   : backtrace:
+12-09 07:51:04.193  9343  9343 F DEBUG   :       #00 pc 00000000000f8dc0  /apex/com.android.runtime/lib64/bionic/libc.so (abort+156) (BuildId: 94f03839d9c973d6ff6c2bb11d02d787)
+12-09 07:51:04.193  9343  9343 F DEBUG   :       #01 pc 000000000000c978  /system/lib64/liblog.so (__android_log_default_aborter+12) (BuildId: f1ba6e3f61bfa2270acd01c20bbf3f79)
+12-09 07:51:04.193  9343  9343 F DEBUG   :       #02 pc 0000000000014250  /vendor/lib64/libbase.so (android::base::LogMessage::~LogMessage()+544) (BuildId: fac6b58750148112e75ac4400490d036)
+12-09 07:51:04.193  9343  9343 F DEBUG   :       #03 pc 0000000000044034  /vendor/lib64/libhidlbase.so (android::hardware::details::return_status::onValueRetrieval() const+244) (BuildId: 7c042a75b2948eae2f690237580bcb21)
+12-09 07:51:04.193  9343  9343 F DEBUG   :       #04 pc 0000000000037fcc  /vendor/lib64/vendor.goodix.hardware.biometrics.fingerprint@2.1.so (vendor::goodix::hardware::biometrics::fingerprint::V2_1::BnHwGoodixFingerprintDaemon::_hidl_testCmd(android::hidl::base::V1_0::BnHwBase*, android::hardware::Parcel const&, android::hardware::Parcel*, std::__1::function<void (android::hardware::Parcel&)>)+252) (BuildId: 74017fc3f86f89575d1e6cd7c021a3ee)
+12-09 07:51:04.193  9343  9343 F DEBUG   :       #05 pc 000000000003886c  /vendor/lib64/vendor.goodix.hardware.biometrics.fingerprint@2.1.so (vendor::goodix::hardware::biometrics::fingerprint::V2_1::BnHwGoodixFingerprintDaemon::onTransact(unsigned int, android::hardware::Parcel const&, android::hardware::Parcel*, unsigned int, std::__1::function<void (android::hardware::Parcel&)>)+684) (BuildId: 74017fc3f86f89575d1e6cd7c021a3ee)
+12-09 07:51:04.193  9343  9343 F DEBUG   :       #06 pc 0000000000097428  /vendor/lib64/libhidlbase.so (android::hardware::BHwBinder::transact(unsigned int, android::hardware::Parcel const&, android::hardware::Parcel*, unsigned int, std::__1::function<void (android::hardware::Parcel&)>)+104) (BuildId: 7c042a75b2948eae2f690237580bcb21)
+12-09 07:51:04.193  9343  9343 F DEBUG   :       #07 pc 0000000000041a20  /vendor/lib64/libhidlbase.so (android::hardware::IPCThreadState::joinThreadPool(bool)+1008) (BuildId: 7c042a75b2948eae2f690237580bcb21)
+12-09 07:51:04.193  9343  9343 F DEBUG   :       #08 pc 00000000000415c8  /vendor/lib64/libhidlbase.so (android::hardware::PoolThread::threadLoop()+24) (BuildId: 7c042a75b2948eae2f690237580bcb21)
+12-09 07:51:04.193  9343  9343 F DEBUG   :       #09 pc 0000000000015fcc  /vendor/lib64/libutils.so (android::Thread::_threadLoop(void*)+204) (BuildId: fc1fe4da09b5e16e5533b09f5434e65d)
+12-09 07:51:04.193  9343  9343 F DEBUG   :       #10 pc 00000000000181f4  /vendor/lib64/libutils.so (libutil_thread_trampoline(void*) (.__uniq.226528677032898775202282855395389835431)+20) (BuildId: fc1fe4da09b5e16e5533b09f5434e65d)
+12-09 07:51:04.193  9343  9343 F DEBUG   :       #11 pc 000000000010c4c0  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*) (.__uniq.67847048707805468364044055584648682506)+232) (BuildId: 94f03839d9c973d6ff6c2bb11d02d787)
+12-09 07:51:04.193  9343  9343 F DEBUG   :       #12 pc 00000000000fcbbc  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+64) (BuildId: 94f03839d9c973d6ff6c2bb11d02d787)
+=== 2. DERNIER TOMBSTONE ===
+total 1168
+-rw-rw-r--. 1 tombstoned system 77253 Dec  9 07:51 tombstone_09
+-rw-rw-r--. 1 tombstoned system 39771 Dec  9 07:51 tombstone_09.pb
+-rw-rw-r--. 1 tombstoned system 74200 Dec  9 07:48 tombstone_08
+-rw-rw-r--. 1 tombstoned system 37952 Dec  9 07:48 tombstone_08.pb
+-rw-rw-r--. 1 tombstoned system 74198 Dec  9 07:24 tombstone_07
+-rw-rw-r--. 1 tombstoned system 37934 Dec  9 07:24 tombstone_07.pb
+-rw-rw-r--. 1 tombstoned system 77793 Dec  9 07:24 tombstone_06
+*** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+Lunaris AOSP Version: '3.13'
+Build fingerprint: 'google/mustang_beta/mustang:CANARY/ZP11.260515.009/15513807:user/release-keys'
+Kernel Release: '4.14.357-openela-perf-g9678313c01ba'
+Revision: '0'
+ABI: 'arm64'
+Timestamp: 2026-12-09 07:51:04.154053289+0300
+Process uptime: 0s
+Executable: /vendor/bin/hw/android.hardware.biometrics.fingerprint-service.xiaomi
+Cmdline: /vendor/bin/hw/android.hardware.biometrics.fingerprint-service.xiaomi
+pid: 7748, tid: 7754, name: HwBinder:7748_1  >>> /vendor/bin/hw/android.hardware.biometrics.fingerprint-service.xiaomi <<<
+uid: 1000
+signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+Abort message: 'Attempted to retrieve value from failed HIDL call: Status(-730574648): '\357\17gz''
+    x0  0000000000000000  x1  0000000000001e4a  x2  0000000000000006  x3  00000077d01f03e0
+    x4  0000007a69307000  x5  0000007a69307000  x6  0000007a69307000  x7  0000000000030a80
+    x8  00000000000000f0  x9  cac1e79fc830bc92  x10 000000ff00000020  x11 00000000076be20e
+    x12 0000000000000018  x13 000000006b18de38  x14 00071851d78baa2d  x15 0000539036cca75f
+    x16 0000007a6718faf8  x17 0000007a6716f900  x18 00000077cf5f8000  x19 0000000000001e44
+    x20 0000000000001e4a  x21 00000000ffffffff  x22 b4000077f58a43d0  x23 0000000000000050
+    x24 00000077d01f0f80  x25 0000000000000001  x26 0000000000001e44  x27 0000000000000000
+    x28 0000000000000000  x29 00000077d01f0460
+    lr  0000007a670ffd9c  sp  00000077d01f03e0  pc  0000007a670ffdc0  pst 0000000000000000
+    esr 0000000000000000
+
+13 total frames
+backtrace:
+      #00 pc 00000000000f8dc0  /apex/com.android.runtime/lib64/bionic/libc.so (abort+156) (BuildId: 94f03839d9c973d6ff6c2bb11d02d787)
+      #01 pc 000000000000c978  /system/lib64/liblog.so (__android_log_default_aborter+12) (BuildId: f1ba6e3f61bfa2270acd01c20bbf3f79)
+      #02 pc 0000000000014250  /vendor/lib64/libbase.so (android::base::LogMessage::~LogMessage()+544) (BuildId: fac6b58750148112e75ac4400490d036)
+      #03 pc 0000000000044034  /vendor/lib64/libhidlbase.so (android::hardware::details::return_status::onValueRetrieval() const+244) (BuildId: 7c042a75b2948eae2f690237580bcb21)
+      #04 pc 0000000000037fcc  /vendor/lib64/vendor.goodix.hardware.biometrics.fingerprint@2.1.so (vendor::goodix::hardware::biometrics::fingerprint::V2_1::BnHwGoodixFingerprintDaemon::_hidl_testCmd(android::hidl::base::V1_0::BnHwBase*, android::hardware::Parcel const&, android::hardware::Parcel*, std::__1::function<void (android::hardware::Parcel&)>)+252) (BuildId: 74017fc3f86f89575d1e6cd7c021a3ee)
+      #05 pc 000000000003886c  /vendor/lib64/vendor.goodix.hardware.biometrics.fingerprint@2.1.so (vendor::goodix::hardware::biometrics::fingerprint::V2_1::BnHwGoodixFingerprintDaemon::onTransact(unsigned int, android::hardware::Parcel const&, android::hardware::Parcel*, unsigned int, std::__1::function<void (android::hardware::Parcel&)>)+684) (BuildId: 74017fc3f86f89575d1e6cd7c021a3ee)
+      #06 pc 0000000000097428  /vendor/lib64/libhidlbase.so (android::hardware::BHwBinder::transact(unsigned int, android::hardware::Parcel const&, android::hardware::Parcel*, unsigned int, std::__1::function<void (android::hardware::Parcel&)>)+104) (BuildId: 7c042a75b2948eae2f690237580bcb21)
+      #07 pc 0000000000041a20  /vendor/lib64/libhidlbase.so (android::hardware::IPCThreadState::joinThreadPool(bool)+1008) (BuildId: 7c042a75b2948eae2f690237580bcb21)
+      #08 pc 00000000000415c8  /vendor/lib64/libhidlbase.so (android::hardware::PoolThread::threadLoop()+24) (BuildId: 7c042a75b2948eae2f690237580bcb21)
+      #09 pc 0000000000015fcc  /vendor/lib64/libutils.so (android::Thread::_threadLoop(void*)+204) (BuildId: fc1fe4da09b5e16e5533b09f5434e65d)
+      #10 pc 00000000000181f4  /vendor/lib64/libutils.so (libutil_thread_trampoline(void*) (.__uniq.226528677032898775202282855395389835431)+20) (BuildId: fc1fe4da09b5e16e5533b09f5434e65d)
+      #11 pc 000000000010c4c0  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*) (.__uniq.67847048707805468364044055584648682506)+232) (BuildId: 94f03839d9c973d6ff6c2bb11d02d787)
+      #12 pc 00000000000fcbbc  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+64) (BuildId: 94f03839d9c973d6ff6c2bb11d02d787)
+
+memory near x3 ([anon:stack_and_tls:7754]):
+    00000077d01f03c0 b4000077f58a43d0 b4000078b5896850  .C..w...Ph..x...
+    00000077d01f03d0 00000077d01f04a9 00000077d01f0530  ....w...0...w...
+    00000077d01f03e0 0000000000000000 00000000ffffffff  ................
+    00000077d01f03f0 000003e800001e44 0000000000000000  D...............
+    00000077d01f0400 0000000000000000 0000000000000000  ................
+    00000077d01f0410 0000000000000000 0000000000000000  ................
+    00000077d01f0420 0000000000000000 0000000000000000  ................
+    00000077d01f0430 0000000000000000 0000000000000000  ................
+    00000077d01f0440 0000000000000000 0000000000000000  ................
+    00000077d01f0450 0000000000000000 0000000000000000  ................
+    00000077d01f0460 00000077d01f0490 0000007a659b397c  ....w...|9.ez...
+    00000077d01f0470 b4000078b5896850 0000000000000020  Ph..x... .......
+    00000077d01f0480 00000077d01f04a9 00000077d01f0530  ....w...0...w...
+    00000077d01f0490 00000077d01f04d0 0000007a66c55254  ....w...TR.fz...
+    00000077d01f04a0 0000000000000000 0000000000000051  ........Q.......
+    00000077d01f04b0 000000000000004d b4000077f58a43d0  M........C..w...
+
+memory near x4 ([vvar]):
+    0000007a69306fe0 0000007a69306fc0 3e8a9d7ce45d7847  .o0iz...Gx].|..>
+    0000007a69306ff0 3e8a9d7ce45d7847 0000007a68005ff0  Gx].|..>._.hz...
+    0000007a69307000 00000001c61f0440 0000000000000189  @...............
+    0000007a69307010 002d8a3cb0ca7b24 000000006b18de38  ${..<.-.8..k....
+    0000007a69307020 00097aabdb88da94 000000006b18de38  .....z..8..k....
+    0000007a69307030 00000000097aabdb ffffffff94e72351  ..z.....Q#......
+    0000007a69307040 0000000024102aa4 341555ac00030a98  .*.$.........U.4
+    0000007a69307050 3415555500000018 0000000000000000  ....UU.4........
+    0000007a69307060 0000000100000000 0000000000000000  ................
+    0000007a69307070 0000000000000000 0000000000000000  ................
+    0000007a69307080 0000000000000000 0000000000000000  ................
+    0000007a69307090 0000000000000000 0000000000000000  ................
+    0000007a693070a0 0000000000000000 0000000000000000  ................
+    0000007a693070b0 0000000000000000 0000000000000000  ................
+    0000007a693070c0 0000000000000000 0000000000000000  ................
+    0000007a693070d0 0000000000000000 0000000000000000  ................
+
+memory near x5 ([vvar]):
+    0000007a69306fe0 0000007a69306fc0 3e8a9d7ce45d7847  .o0iz...Gx].|..>
+    0000007a69306ff0 3e8a9d7ce45d7847 0000007a68005ff0  Gx].|..>._.hz...
+    0000007a69307000 00000001c61f0440 0000000000000189  @...............
+    0000007a69307010 002d8a3cb0ca7b24 000000006b18de38  ${..<.-.8..k....
+    0000007a69307020 00097aabdb88da94 000000006b18de38  .....z..8..k....
+    0000007a69307030 00000000097aabdb ffffffff94e72351  ..z.....Q#......
+    0000007a69307040 0000000024102aa4 341555ac00030a98  .*.$.........U.4
+    0000007a69307050 3415555500000018 0000000000000000  ....UU.4........
+    0000007a69307060 0000000100000000 0000000000000000  ................
+    0000007a69307070 0000000000000000 0000000000000000  ................
+    0000007a69307080 0000000000000000 0000000000000000  ................
+    0000007a69307090 0000000000000000 0000000000000000  ................
+=== 3. TEST SENDCMD SEUL ===
+FODBRIDGE: === MODE PROBE ===
+FODBRIDGE: fp_state (/sys/class/touch/tp_dev/fp_state): 595,1841,0
+
+FODBRIDGE: fod_ui (/sys/devices/platform/soc/soc:qcom,dsi-display/fod_ui): 0
+
+FODBRIDGE: hbm (/sys/devices/platform/soc/soc:qcom,dsi-display/hbm) avant: 0
+
+FODBRIDGE: hbm write 1->0: w1=1 hbm_mid=1
+ fod_ui_mid=0
+ w0=1
+FODBRIDGE: Tactile fts detecte sur: /dev/input/event4
+FODBRIDGE: hwbinder connecte via /dev/binderfs/hwbinder -> IGoodixFingerprintDaemon/default handle=1
+FODBRIDGE: Probe cmd=10 fmt=u32_3 (12B) -> testCmd:OK | sendCommand:BR_DEAD_REPLY (service mort ou redemarre) (ret=-1, reply=0B)
+FODBRIDGE: Probe cmd=10 fmt=u32_1 (4B) -> testCmd:BR_DEAD_REPLY (service mort ou redemarre) | sendCommand:BR_DEAD_REPLY (service mort ou redemarre) (ret=-1, reply=0B)
+FODBRIDGE: Probe cmd=10 fmt=u8_1 (1B) -> testCmd:BR_DEAD_REPLY (service mort ou redemarre) | sendCommand:BR_DEAD_REPLY (service mort ou redemarre) (ret=-1, reply=0B)
+FODBRIDGE: Probe cmd=10 fmt=empty (0B) -> testCmd:BR_DEAD_REPLY (service mort ou redemarre) | sendCommand:BR_DEAD_REPLY (service mort ou redemarre) (ret=-1, reply=0B)
+FODBRIDGE: Probe termine. Verifie logcat -d | grep -iE 'goodixExtCmd|GF_HAL|FingerprintHal'
+12-09 07:51:46.657  9506  9506 I [GF_HAL][CustomizedDelmarProductTest]: setprop[persist.vendor.sys.fp.fod.large_field] = 0 OK
+12-09 07:51:46.670  9506  9506 I [GF_HAL][CustomizedDelmarProductTest]: setprop[persist.vendor.sys.fp.expolevel] = 0xE0 OK
+12-09 07:51:46.682  9506  9506 I [GF_HAL][CustomizedDelmarProductTest]: setprop[persist.vendor.sys.fp.mulexposupport] = 1 OK
+12-09 07:51:46.683  9506  9506 I [GF_HAL][CustomizedDelmarProductTest]: setprop[persist.vendor.sys.fp.vendor] = goodix_fod OK
+12-09 07:51:46.683  9506  9506 D [GF_HAL][HalContext]: [createExtModules] add ProductTest into list
+12-09 07:51:46.683  9506  9506 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->badPointNum: 300
+12-09 07:51:46.683  9506  9506 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->clusterNum: 20
+12-09 07:51:46.683  9506  9506 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->pixelOfLargestBadCluster: 100
+12-09 07:51:46.683  9506  9506 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->bpnInClusters: 130
+12-09 07:51:46.683  9506  9506 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->lightHBadLineNum: 0
+12-09 07:51:46.683  9506  9506 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->lightVBadLineNum: 0
+12-09 07:51:46.683  9506  9506 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->maxHotConnectedNum: 25
+12-09 07:51:46.683  9506  9506 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->lowCorrPitchLPF: 100
+12-09 07:51:46.683  9506  9506 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->minValidArea: 500
+12-09 07:51:46.683  9506  9506 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->minChartDirection: 0
+12-09 07:51:46.683  9506  9506 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->maxChartDirection: 15
+12-09 07:51:46.683  9506  9506 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->aaDarkDiff: 22
+12-09 07:51:46.683  9506  9506 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->minAngle: -1.5
+12-09 07:51:46.683  9506  9506 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->maxAngle: 1.5
+12-09 07:51:46.683  9506  9506 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->chipCenterOffsetX: 8.0
+12-09 07:51:46.683  9506  9506 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->chipCenterOffsetY: 8.0
+12-09 07:51:46.683  9506  9506 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->minLightHighMean: 1000
+12-09 07:51:46.683  9506  9506 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->maxLightHighMean: 2500
+12-09 07:51:46.683  9506  9506 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->minDiffFleshHM: 200
+12-09 07:51:46.683  9506  9506 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->minDiffFleshML: 100
+12-09 07:51:46.683  9506  9506 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->minDiffBlackHM: 100
+12-09 07:51:46.683  9506  9506 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->minDiffBlackML: 50
+12-09 07:51:46.683  9506  9506 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->maxDiffOffset: 1000
+12-09 07:51:46.683  9506  9506 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->darkTNoise: 3
+12-09 07:51:46.683  9506  9506 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->lightTNoise: 8
+12-09 07:51:46.683  9506  9506 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->darkSNoise: 4
+12-09 07:51:46.683  9506  9506 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->lightSNoise: 300
+12-09 07:51:46.683  9506  9506 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->dataNoiseFlatLPF: 5
+12-09 07:51:46.683  9506  9506 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->unorSignalLPF: 45
+12-09 07:51:46.683  9506  9506 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->signalLPF: 70
+12-09 07:51:46.683  9506  9506 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->ssnrLPF: 10
+12-09 07:51:46.683  9506  9506 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->sharpnessLPF: 0.350
+12-09 07:51:46.683  9506  9506 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->tSNR: 17.000
+12-09 07:51:46.683  9506  9506 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->maxTNoise: 10.000
+12-09 07:51:46.683  9506  9506 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->standardAngle: 90.000
+12-09 07:51:46.683  9506  9506 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->standardCenterX: 60.0
+12-09 07:51:46.683  9506  9506 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->standardCenterY: 90.0
+12-09 07:51:46.683  9506  9506 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->blackPixelNum: 150
+12-09 07:51:46.683  9506  9506 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->whitePixelNum: 150
+12-09 07:51:46.683  9506  9506 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->lightLeakRatio: 0.75
+12-09 07:51:46.683  9506  9506 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->maxITODepth: 0.0
+12-09 07:51:46.683  9506  9506 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->dpBadPointNum: 50
+12-09 07:51:46.683  9506  9506 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->dpMaxBpnInRow: 8
+12-09 07:51:46.683  9506  9506 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->dpMeanDiff: 25
+12-09 07:51:46.683  9506  9506 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->dPSNoiseDark: 13
+12-09 07:51:46.683  9506  9506 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->dPSNoiseLight: 19
+12-09 07:51:46.683  9506  9506 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->maxHAFBadPointNum: 45
+12-09 07:51:46.683  9506  9506 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->maxHAFBadBlockNum: 7
+12-09 07:51:46.683  9506  9506 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->maxHAFBadRatioNum: 200
+12-09 07:51:46.683  9506  9506 I [GF_HAL][DelmarProductTest]: [onInitFinished] test threshold config->realChartDirection: 0
+12-09 07:51:46.683  9506  9506 D [GF_HAL][HalContext]: [createExtModules] module list size=2
+12-09 07:51:46.685  9506  9506 E [GF_HAL][XIAOMI_BOOST]: xiaomi_perf_lock_init: get Perf lock callback Success 
+12-09 07:51:46.685  9506  9506 D FingerprintHal: [open] create gfFingerTouchEventDetectingThread success
+12-09 07:51:46.685  9506  9515 D [GF_HAL][CustomizedSensorConfigProvider]: [getConfig] sensorNum=1
+12-09 07:51:46.685  9506  9515 E [GF_HAL][SensorConfigProvider]: [getConfig] open /data/vendor/goodix/gf_sensors.conf fail.
+12-09 07:51:46.685  9506  9515 E [GF_HAL][SensorConfigProvider]: [getConfig] exit. err=GF_ERROR_FILE_OPEN_FAILED, errno=1080
+12-09 07:51:46.685  9506  9515 D [GF_HAL][CustomizedSensorConfigProvider]: [getSingleSensorLocation] get sensor location ret=3, property=0,0.
+12-09 07:51:46.685  9506  9515 D [GF_HAL][CustomizedSensorConfigProvider]: [getSingleSensorLocation] get sensor size ret=7, property=190,190.
+12-09 07:51:46.685  9506  9515 D [GF_HAL][CustomizedSensorConfigProvider]: [getSingleSensorLocation] center_x=95, center_y=95, radius=95
+12-09 07:51:46.685  9506  9515 D FingerprintHal: [getSensorLocations] sensor0 centerX=95
+12-09 07:51:46.685  9506  9515 D FingerprintHal: [getSensorLocations] sensor0 centerY=95
+12-09 07:51:46.685  9506  9515 D FingerprintHal: [getSensorLocations] light radius=95
+12-09 07:51:46.685  9506  9515 D FingerprintHal: [getForcePath] TP have 3 default vendor
+12-09 07:51:46.685  9506  9515 D FingerprintHal: [getForcePath] open /dev/input/event7
+12-09 07:51:46.685  9506  9515 D FingerprintHal: [getForcePath] open /dev/input/event6
+12-09 07:51:46.685  9506  9515 D FingerprintHal: [getForcePath] open /dev/input/event5
+12-09 07:51:46.685  9506  9515 D FingerprintHal: [getForcePath] open /dev/input/event1
+12-09 07:51:46.685  9506  9515 D FingerprintHal: [getForcePath] open /dev/input/event3
+12-09 07:51:46.685  9506  9515 D FingerprintHal: [getForcePath] open /dev/input/event0
+12-09 07:51:46.685  9506  9515 D FingerprintHal: [getForcePath] open /dev/input/event4
+12-09 07:51:46.685  9506  9515 I FingerprintHal: [getForcePath] touch_event_path = /dev/input/event4
+12-09 07:51:46.688  9506  9516 D FingerprintHal: [goodixExtCmd] receive MIUI cmd=10, param=0
+12-09 07:51:46.688  9506  9516 D FingerprintHal: [goodixExtCmd] set HBM and CYAN status : 0
+12-09 07:51:46.688  9506  9516 D FingerprintHal: [goodixExtCmd] touchCenterX=0, touchCenterY=0
+12-09 07:51:46.688  9506  9516 I [GF_HAL][Sensor]: [doPost]sem value = 0
+=== 4. DISASM _hidl_testCmd / sendCommand ===
+Pas de objdump disponible
+=== 5. DISPLAY / FOD SYSFS & HALS ===
+lrwxrwxrwx    1 root   root      0 Dec  9 07:48 driver -> ../../../../bus/platform/drivers/msm-dsi-display
+-r--r--r--.   1 system system 4096 Apr  3  1972 fod_ui
+-rw-rw----.   1 system system 4096 Dec  9 07:45 hbm
+lrwxrwxrwx    1 root   root      0 Dec  9 07:48 of_node -> ../../../../firmware/devicetree/base/soc/qcom,dsi-display
+FM    Y android.frameworks.displayservice@1.0::IDisplayService/default                                         0/1        2080   
+X     Y android.hidl.base@1.0::IBase/wifidisplaysession                                                        0/3        2235   
+X     Y android.hidl.base@1.0::IBase/wifidisplaysessionaudiotrack                                              0/3        2235   
+X     Y android.hidl.base@1.0::IBase/wifidisplaysessionimagetrack                                              0/3        2235   
+X     Y android.hidl.base@1.0::IBase/wifidisplaysessionvideotrack                                              0/3        2235   
+DM    Y vendor.display.config@2.0::IDisplayConfig/default                                                      1/3        1994   
+DM    N vendor.goodix.hardware.biometrics.fingerprint@2.1::IGoodixFingerprintDaemon/default                    0/1        9506   
+DM    Y vendor.qti.hardware.display.allocator@3.0::IQtiAllocator/default                                       0/3        2018   
+DM    Y vendor.qti.hardware.display.allocator@4.0::IQtiAllocator/default                                       0/3        2018   
+DM    Y vendor.qti.hardware.wifidisplaysession@1.0::IWifiDisplaySession/wifidisplaysession                     0/3        2235   
+DM    Y vendor.qti.hardware.wifidisplaysession@1.0::IWifiDisplaySessionAudioTrack/wifidisplaysessionaudiotrack 0/3        2235   
+DM    Y vendor.qti.hardware.wifidisplaysession@1.0::IWifiDisplaySessionImageTrack/wifidisplaysessionimagetrack 0/3        2235   
+DM    Y vendor.qti.hardware.wifidisplaysession@1.0::IWifiDisplaySessionVideoTrack/wifidisplaysessionvideotrack 0/3        2235   
+DM    ? vendor.qti.hardware.display.mapper@4.0::IQtiMapper/default                    N/A        N/A    1994 2080 2324 2546 3231 3473 3686 3698 4102 4581 4848 6331 6413 6441 6476 6581
+X     ? android.hardware.graphics.mapper@3.0::I*/* (/vendor/lib/hw/) (-qti-display)   N/A        N/A    1845
+X     ? android.hardware.graphics.mapper@3.0::I*/* (/vendor/lib64/hw/) (-qti-display) N/A        N/A    1844 2546 3231 3340 3346 3381 3404 3415 3427 3443 3446 3456 3473 3483 3519 3589 3624 3650 3686 3698 3764 3769 3984 4016 4034 4102 4108 4168 4206 4224 4239 4256 4293 4350 4429 4430 4456 4459 4481 4486 4494 4495 4498 4528 4581 4636 4646 4670 4786 4844 4848 4942 5023 5052 5068 5084 5150 5219 5254 5281 5295 5308 5309 5335 5374 5399 5443 5462 5477 5479 5538 5563 5584 5601 5638 5668 5687 5720 5765 5796 5823 5836 5854 5876 5904 5919 5942 5954 6049 6058 6062 6331 6356 6413 6441 6476 6581 6628
+X     ? android.hardware.graphics.mapper@4.0::I*/* (/vendor/lib/hw/) (-qti-display)   N/A        N/A    1845
+X     ? android.hardware.graphics.mapper@4.0::I*/* (/vendor/lib64/hw/) (-qti-display) N/A        N/A    1844 1994 2080 2324 2546 3231 3340 3346 3381 3404 3415 3427 3443 3446 3456 3473 3483 3519 3589 3624 3650 3686 3698 3764 3769 3984 4016 4034 4102 4108 4168 4206 4224 4239 4256 4293 4350 4429 4430 4456 4459 4481 4486 4494 4495 4498 4528 4581 4636 4646 4670 4786 4844 4848 4942 5023 5052 5068 5084 5150 5219 5254 5281 5295 5308 5309 5335 5374 5399 5443 5462 5477 5479 5538 5563 5584 5601 5638 5668 5687 5720 5765 5796 5823 5836 5854 5876 5904 5919 5942 5954 6049 6058 6062 6331 6356 6413 6441 6476 6581 6628
