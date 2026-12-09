@@ -1,0 +1,333 @@
+=== 1. PROPS ===
+[bluetooth.profile.hfp.ag.enabled]: [true]
+[debug.phh.props.omposer-service]: [vendor]
+[init.svc.fps_hal.oplus.compat]: [stopped]
+[init.svc.fps_hal.oppo.compat]: [stopped]
+[init.svc.phh_evgrab]: [stopped]
+[init.svc.phh_on_boot]: [stopped]
+[init.svc.phhoplus-alert-slider]: [stopped]
+[init.svc_debug_pid.fps_hal.oplus.compat]: []
+[init.svc_debug_pid.fps_hal.oppo.compat]: []
+[init.svc_debug_pid.phh_evgrab]: []
+[init.svc_debug_pid.phh_on_boot]: []
+[init.svc_debug_pid.phhoplus-alert-slider]: []
+[oplusboot.verifiedbootstate]: [green]
+[persist.sys.hbmservice_file]: [/sys/class/backlight/panel0-backlight/hbm_mode]
+[persist.sys.phh.mainkeys]: [0]
+[persist.sys.udfps.custom]: [false]
+[persist.vendor.fingerprint.type]: [udfps_optical]
+[persist.vendor.sys.fp.expolevel]: [0x80]
+[persist.vendor.sys.fp.fod.large_field]: [0]
+[persist.vendor.sys.fp.info]: [0xff00004304000000]
+[persist.vendor.sys.fp.module]: [Ofilm]
+[persist.vendor.sys.fp.mulexposupport]: [1]
+[persist.vendor.sys.fp.uid]: [51305554-36312E01-87837C64-71A20000]
+[persist.vendor.sys.fp.vendor]: [goodix_fod]
+[ro.boottime.fps_hal.oplus.compat]: [30723868736]
+[ro.boottime.fps_hal.oppo.compat]: [30737755560]
+[ro.boottime.phh_evgrab]: [53352910209]
+[ro.boottime.phh_on_boot]: [53630835289]
+[ro.boottime.phhoplus-alert-slider]: [30409158913]
+[ro.hardware.fp.udfps]: [true]
+[ro.product.brand]: [Xiaomi]
+[ro.product.manufacturer]: [Xiaomi]
+[ro.product.odm.brand]: [Xiaomi]
+[ro.product.odm.manufacturer]: [Xiaomi]
+[ro.product.product.brand]: [Xiaomi]
+[ro.product.product.manufacturer]: [Xiaomi]
+[ro.product.system.brand]: [Xiaomi]
+[ro.product.system.manufacturer]: [Xiaomi]
+[ro.product.system_ext.brand]: [Xiaomi]
+[ro.product.system_ext.manufacturer]: [Xiaomi]
+[ro.product.vendor.brand]: [Xiaomi]
+[ro.product.vendor.manufacturer]: [Xiaomi]
+[ro.product.vendor_dlkm.brand]: [Xiaomi]
+[ro.product.vendor_dlkm.manufacturer]: [Xiaomi]
+[ro.system.product.brand]: [Xiaomi]
+[ro.system.product.manufacturer]: [Xiaomi]
+[ro.treble.enabled]: [true]
+[sys.phh.oplus.fppress]: [0]
+[sys.phh.xx.brand]: [Xiaomi]
+[sys.phh.xx.manufacturer]: [Xiaomi]
+[sys.phh.xx.model]: [Mi Note 10]
+[vendor.audio.feature.hfp.enable]: [true]
+=== 2. FICHIERS FOD/UDFPS/HBM/PHH (/system) ===
+/system/bin/busybox_phh
+/system/bin/hw/android.hardware.biometrics.fingerprint@2.1-service.oplus.compat
+/system/bin/hw/android.hardware.biometrics.fingerprint@2.1-service.oppo.compat
+/system/bin/phh-on-boot.sh
+/system/bin/phh-on-data.sh
+/system/bin/phh-ota
+/system/bin/phh-prop-handler.sh
+/system/bin/phh-remotectl.sh
+/system/bin/resetprop_phh
+/system/etc/sysconfig/sysconfig-me.phh.treble.app.xml
+/system/etc/init/android.hardware.biometrics.fingerprint@2.1-service.oppo.rc
+/system/etc/init/android.hardware.biometrics.fingerprint@2.1-service.oplus.rc
+/system/etc/init/phh-remotectl.rc
+/system/etc/init/phh-ota.rc
+/system/etc/permissions/android.hardware.fingerprint.xml
+/system/etc/permissions/privapp-permissions-me.phh.treble.app.xml
+=== 3. SCRIPTS & INIT (/system) ===
+/system/etc/init/vndk.rc:11:    exec u:r:phhsu_daemon:s0 root -- rm -f /data/property/persist.sys.phh.prefer_hw_codecs
+/system/etc/init/vndk.rc:12:    exec u:r:phhsu_daemon:s0 root -- rm -f /data/property/persist.sys.phh.prefer_sw_codecs
+/system/etc/init/vndk.rc:13:    exec u:r:phhsu_daemon:s0 root -- rm -f /data/property/persist.sys.phh.fix_screen_recorder
+/system/etc/init/vndk.rc:14:    exec u:r:phhsu_daemon:s0 root -- rm -f /data/property/persist.sys.phh.max_compatibility
+/system/etc/init/vndk.rc:15:    exec u:r:phhsu_daemon:s0 root -- rm -f /data/property/persist.sys.phh.legacy_mode
+/system/etc/init/vndk.rc:16:    exec u:r:phhsu_daemon:s0 root -- rm -f /data/property/persist.sys.phh.max_performance
+/system/etc/init/vndk.rc:17:    exec u:r:phhsu_daemon:s0 root -- rm -f /data/property/persist.sys.phh.c2inputsurface_omx
+/system/etc/init/vndk.rc:18:    exec u:r:phhsu_daemon:s0 root -- rm -f /data/property/persist.sys.phh.unisoc_reels_fix
+/system/etc/init/vndk.rc:41:on property:persist.sys.phh.mainkeys=*
+/system/etc/init/vndk.rc:42:    setprop qemu.hw.mainkeys ${persist.sys.phh.mainkeys}
+/system/etc/init/vndk.rc:44:on property:persist.sys.phh.asus.dt2w=*
+/system/etc/init/vndk.rc:45:    exec u:r:phhsu_daemon:s0 root -- /system/bin/phh-prop-handler.sh "persist.sys.phh.asus.dt2w"
+/system/etc/init/vndk.rc:47:on property:persist.sys.phh.asus.usb.port=*
+/system/etc/init/vndk.rc:48:    exec u:r:phhsu_daemon:s0 root -- /system/bin/phh-prop-handler.sh "persist.sys.phh.asus.usb.port"
+/system/etc/init/vndk.rc:50:on property:persist.sys.phh.oppo.dt2w=*
+/system/etc/init/vndk.rc:51:    exec u:r:phhsu_daemon:s0 root -- /system/bin/phh-prop-handler.sh "persist.sys.phh.oppo.dt2w"
+/system/etc/init/vndk.rc:53:on property:persist.sys.phh.oppo.gaming_mode=*
+/system/etc/init/vndk.rc:54:    exec u:r:phhsu_daemon:s0 root -- /system/bin/phh-prop-handler.sh "persist.sys.phh.oppo.gaming_mode"
+/system/etc/init/vndk.rc:59:on property:persist.sys.phh.securize=*
+/system/etc/init/vndk.rc:60:    exec u:r:phhsu_daemon:s0 root -- /system/bin/phh-prop-handler.sh "persist.sys.phh.securize"
+/system/etc/init/vndk.rc:62:on property:persist.sys.phh.oppo.usbotg=*
+/system/etc/init/vndk.rc:63:    exec u:r:phhsu_daemon:s0 root -- /system/bin/phh-prop-handler.sh "persist.sys.phh.oppo.usbotg"
+/system/etc/init/vndk.rc:65:on property:persist.sys.phh.oppo.dc_dimming=*
+/system/etc/init/vndk.rc:66:    exec u:r:phhsu_daemon:s0 root -- /system/bin/phh-prop-handler.sh "persist.sys.phh.oppo.dc_dimming"
+/system/etc/init/vndk.rc:68:on property:persist.sys.phh.transsion.usbotg=*
+/system/etc/init/vndk.rc:69:    exec u:r:phhsu_daemon:s0 root -- /system/bin/phh-prop-handler.sh "persist.sys.phh.transsion.usbotg"
+/system/etc/init/vndk.rc:71:on property:persist.sys.phh.transsion.dt2w=*
+/system/etc/init/vndk.rc:72:    exec u:r:phhsu_daemon:s0 root -- /system/bin/phh-prop-handler.sh "persist.sys.phh.transsion.dt2w"
+/system/etc/init/vndk.rc:74:on property:persist.sys.phh.xiaomi.dt2w=*
+/system/etc/init/vndk.rc:75:    exec u:r:phhsu_daemon:s0 root -- /system/bin/phh-prop-handler.sh "persist.sys.phh.xiaomi.dt2w"
+/system/etc/init/vndk.rc:77:on property:persist.sys.phh.allow_binder_thread_on_incoming_calls=*
+/system/etc/init/vndk.rc:78:    exec u:r:phhsu_daemon:s0 root -- /system/bin/phh-prop-handler.sh "persist.sys.phh.allow_binder_thread_on_incoming_calls"
+/system/etc/init/vndk.rc:80:on property:persist.sys.phh.disable_audio_effects=*
+/system/etc/init/vndk.rc:81:    exec u:r:phhsu_daemon:s0 root -- /system/bin/phh-prop-handler.sh "persist.sys.phh.disable_audio_effects"
+/system/etc/init/vndk.rc:83:on property:persist.sys.phh.caf.audio_policy=*
+/system/etc/init/vndk.rc:84:    exec u:r:phhsu_daemon:s0 root -- /system/bin/phh-prop-handler.sh "persist.sys.phh.caf.audio_policy"
+/system/etc/init/vndk.rc:86:on property:persist.sys.phh.vsmart.dt2w=*
+/system/etc/init/vndk.rc:87:    exec u:r:phhsu_daemon:s0 root -- /system/bin/phh-prop-handler.sh "persist.sys.phh.vsmart.dt2w"
+/system/etc/init/vndk.rc:89:on property:persist.sys.phh.backlight.scale=*
+/system/etc/init/vndk.rc:90:    exec u:r:phhsu_daemon:s0 root -- /system/bin/phh-prop-handler.sh "persist.sys.phh.backlight.scale"
+/system/etc/init/vndk.rc:92:on property:persist.sys.phh.disable_soundvolume_effect=*
+/system/etc/init/vndk.rc:93:    exec u:r:phhsu_daemon:s0 root -- /system/bin/phh-prop-handler.sh "persist.sys.phh.disable_soundvolume_effect"
+/system/etc/init/vndk.rc:114:on property:init.svc.ril-proxy=stopped && property:persist.sys.phh.restart_ril=true
+/system/etc/init/vndk.rc:117:on property:init.svc.vendor.ril-daemon-mtk=stopped && property:persist.sys.phh.restart_ril=true
+/system/etc/init/vndk.rc:120:on property:persist.sys.phh.restart_ril=true
+/system/etc/init/vndk.rc:135:on property:persist.sys.phh.force_display_5g=1
+/system/etc/init/vndk.rc:138:on property:persist.sys.phh.ims.floss=true
+/system/etc/init/vndk.rc:141:on property:persist.sys.phh.enable_sf_gl_backpressure=*
+/system/etc/init/vndk.rc:142:    setprop debug.sf.enable_gl_backpressure ${persist.sys.phh.enable_sf_gl_backpressure}
+/system/etc/init/vndk.rc:144:on property:persist.sys.phh.enable_sf_hwc_backpressure=*
+/system/etc/init/vndk.rc:145:    setprop debug.sf.enable_hwc_backpressure ${persist.sys.phh.enable_sf_hwc_backpressure}
+/system/etc/init/vndk.rc:147:on property:persist.sys.phh.lmk_tweaks=*
+/system/etc/init/vndk.rc:148:    exec u:r:phhsu_daemon:s0 root -- /system/bin/phh-prop-handler.sh "persist.sys.phh.lmk_tweaks"
+/system/etc/init/vndk.rc:150:on property:persist.sys.phh.scroll_boost=*
+/system/etc/init/vndk.rc:151:    exec u:r:phhsu_daemon:s0 root -- /system/bin/phh-prop-handler.sh "persist.sys.phh.scroll_boost"
+/system/etc/init/vndk.rc:153:on property:persist.sys.phh.axion_props=*
+/system/etc/init/vndk.rc:154:    exec u:r:phhsu_daemon:s0 root -- /system/bin/phh-prop-handler.sh "persist.sys.phh.axion_props"
+/system/etc/init/vndk.rc:156:on property:persist.sys.phh.bluetooth_fix=*
+/system/etc/init/vndk.rc:157:    exec u:r:phhsu_daemon:s0 root -- /system/bin/phh-prop-handler.sh "persist.sys.phh.bluetooth_fix"
+/system/etc/init/vndk.rc:170:on property:persist.sys.phh.prefer_hw_codecs=true
+/system/etc/init/vndk.rc:184:on property:persist.sys.phh.prefer_sw_codecs=true
+/system/etc/init/vndk.rc:198:on property:persist.sys.phh.fix_screen_recorder=true
+/system/etc/init/vndk.rc:213:on property:persist.sys.phh.max_compatibility=true
+/system/etc/init/vndk.rc:228:on property:persist.sys.phh.legacy_mode=true
+/system/etc/init/vndk.rc:243:on property:persist.sys.phh.max_performance=true
+/system/etc/init/vndk.rc:253:on property:persist.sys.phh.c2inputsurface_omx=true
+/system/etc/init/vndk.rc:262:on property:persist.sys.phh.unisoc_reels_fix=true
+/system/etc/init/vndk.rc:268:on property:persist.sys.phh.sf_latch_unsignaled=*
+/system/etc/init/vndk.rc:269:    setprop debug.sf.latch_unsignaled ${persist.sys.phh.sf_latch_unsignaled}
+/system/etc/init/vndk.rc:272:on property:persist.sys.phh.sf_auto_latch_unsignaled=*
+/system/etc/init/vndk.rc:273:    setprop debug.sf.auto_latch_unsignaled ${persist.sys.phh.sf_auto_latch_unsignaled}
+/system/etc/init/vndk.rc:276:on property:persist.sys.phh.sf_disable_backpressure=*
+/system/etc/init/vndk.rc:277:    setprop debug.sf.disable_backpressure ${persist.sys.phh.sf_disable_backpressure}
+/system/etc/init/vndk.rc:279:on property:persist.sys.phh.sf.background_blur=*
+/system/etc/init/vndk.rc:280:    exec u:r:phhsu_daemon:s0 root -- /system/bin/phh-prop-handler.sh "persist.sys.phh.sf.background_blur"
+/system/etc/init/vndk.rc:282:on property:persist.sys.phh.dynamic_fps=*
+/system/etc/init/vndk.rc:283:    setprop ro.surface_flinger.use_content_detection_for_refresh_rate ${persist.sys.phh.dynamic_fps}
+/system/etc/init/vndk.rc:285:on property:persist.sys.phh.sf.debug.renderengine.backend=*
+/system/etc/init/vndk.rc:286:    exec u:r:phhsu_daemon:s0 root -- /system/bin/phh-prop-handler.sh "persist.sys.phh.sf.debug.renderengine.backend"
+/system/etc/init/vndk.rc:288:on property:persist.sys.phh.sf.renderengine.backend=*
+/system/etc/init/vndk.rc:289:    exec u:r:phhsu_daemon:s0 root -- /system/bin/phh-prop-handler.sh "persist.sys.phh.sf.renderengine.backend"
+/system/etc/init/android.hardware.biometrics.fingerprint@2.1-service.oppo.rc:1:service fps_hal.oppo.compat /system/bin/hw/android.hardware.biometrics.fingerprint@2.1-service.oppo.compat
+/system/etc/init/android.hardware.biometrics.fingerprint@2.1-service.oplus.rc:1:service fps_hal.oplus.compat /system/bin/hw/android.hardware.biometrics.fingerprint@2.1-service.oplus.compat
+/system/etc/init/phh-remotectl.rc:1:on property:persist.sys.phh.remote=true
+/system/etc/init/phh-remotectl.rc:6:on property:persist.sys.phh.remote=false
+/system/etc/init/hw/init.rc:1419:on zygote-start && property:persist.sys.hbmservice_support=true && property:persist.sys.hbmservice_file=*
+/system/etc/init/hw/init.rc:1420:    chown system system ${persist.sys.hbmservice_file}
+/system/etc/init/hw/init.rc:1421:    chmod 0775 ${persist.sys.hbmservice_file}
+/system/bin/rw-system.sh:171:        setprop persist.sys.phh.evgrab 'uinput-egis;uinput-goodix;uinput-fpc'
+/system/bin/rw-system.sh:482:    setprop persist.sys.phh.fingerprint.nocleanup true
+/system/bin/rw-system.sh:498:    setprop persist.sys.phh.fingerprint.nocleanup true
+/system/bin/rw-system.sh:571:    setprop persist.sys.phh.radio.force_cognitive true
+/system/bin/rw-system.sh:703:            setprop persist.sys.phh.sdk_override /vendor/bin/hw/rild=27
+/system/bin/rw-system.sh:746:	setprop persist.sys.phh.samsung_fingerprint 0
+/system/bin/rw-system.sh:781:    setprop persist.sys.phh.evgrab nubia_sar0_channel0
+/system/bin/rw-system.sh:949:    setprop persist.sys.phh.disable_sensor_direct_report true
+/system/bin/rw-system.sh:956:    setprop persist.sys.phh.radio.use_old_mnc_format true
+/system/bin/rw-system.sh:987:            setprop persist.sys.phh.fingerprint.nocleanup true
+/system/bin/rw-system.sh:1014:    setprop persist.sys.phh.fod.xiaomi true
+/system/bin/rw-system.sh:1028:    setprop persist.sys.phh.fod.samsung true
+/system/bin/rw-system.sh:1032:    setprop persist.sys.phh.ultrasonic_udfps true
+/system/bin/rw-system.sh:1036:	setprop persist.sys.phh.fod.asus true
+/system/bin/rw-system.sh:1045:    setprop persist.sys.phh.fod.bbk true
+/system/bin/rw-system.sh:1050:    setprop persist.sys.phh.mainkeys 0
+/system/bin/rw-system.sh:1113:    setprop persist.sys.phh.no_present_or_validate true
+/system/bin/rw-system.sh:1120:        setprop persist.sys.phh.focaltech_node "$f"
+/system/bin/rw-system.sh:1125:    setprop persist.sys.phh.sdk_override /vendor/bin/mnld=26
+/system/bin/phh-on-boot.sh:81:	setprop ctl.restart vendor.fps_hal
+/system/bin/phh-on-data.sh:6:if getprop persist.sys.phh.no_vendor_overlay |grep -q true;then
+/system/bin/phh-on-data.sh:12:if getprop persist.sys.phh.caf.media_profile |grep -q true;then
+/system/bin/phh-prop-handler.sh:73:if [ "$1" == "persist.sys.phh.asus.dt2w" ]; then
+/system/bin/phh-prop-handler.sh:85:if [ "$1" == "persist.sys.phh.asus.usb.port" ]; then
+/system/bin/phh-prop-handler.sh:90:if [ "$1" == "persist.sys.phh.xiaomi.dt2w" ]; then
+/system/bin/phh-prop-handler.sh:103:if [ "$1" == "persist.sys.phh.oppo.dt2w" ]; then
+/system/bin/phh-prop-handler.sh:112:if [ "$1" == "persist.sys.phh.oppo.dc_dimming" ]; then
+/system/bin/phh-prop-handler.sh:121:if [ "$1" == "persist.sys.phh.oppo.gaming_mode" ]; then
+/system/bin/phh-prop-handler.sh:146:if [ "$1" == "persist.sys.phh.securize" ]; then
+/system/bin/phh-prop-handler.sh:157:if [ "$1" == "persist.sys.phh.oppo.usbotg" ]; then
+/system/bin/phh-prop-handler.sh:169:if [ "$1" == "persist.sys.phh.transsion.usbotg" ]; then
+/system/bin/phh-prop-handler.sh:180:if [ "$1" == "persist.sys.phh.transsion.dt2w" ]; then
+=== 4. BINAIRES PHH / HBM / UDFPS ===
+/system/bin/phh-on-data.sh:persist.sys.phh.caf.media_profile
+/system/bin/phh-on-data.sh:persist.sys.phh.no_vendor_overlay
+/system/bin/phh-prop-handler.sh:persist.sys.phh.allow_binder_thread_on_incoming_calls
+/system/bin/phh-prop-handler.sh:persist.sys.phh.asus.dt2w
+/system/bin/phh-prop-handler.sh:persist.sys.phh.asus.usb.port
+/system/bin/phh-prop-handler.sh:persist.sys.phh.axion_props
+/system/bin/phh-prop-handler.sh:persist.sys.phh.backlight.scale
+/system/bin/phh-prop-handler.sh:persist.sys.phh.bluetooth_fix
+/system/bin/phh-prop-handler.sh:persist.sys.phh.caf.audio_policy
+/system/bin/phh-prop-handler.sh:persist.sys.phh.disable_a2dp_offload
+/system/bin/phh-prop-handler.sh:persist.sys.phh.disable_audio_effects
+/system/bin/phh-prop-handler.sh:persist.sys.phh.disable_soundvolume_effect
+/system/bin/phh-prop-handler.sh:persist.sys.phh.lmk_tweaks
+/system/bin/phh-prop-handler.sh:persist.sys.phh.oppo.dc_dimming
+/system/bin/phh-prop-handler.sh:persist.sys.phh.oppo.dt2w
+/system/bin/phh-prop-handler.sh:persist.sys.phh.oppo.gaming_mode
+/system/bin/phh-prop-handler.sh:persist.sys.phh.oppo.usbotg
+/system/bin/phh-prop-handler.sh:persist.sys.phh.scroll_boost
+/system/bin/phh-prop-handler.sh:persist.sys.phh.securize
+/system/bin/phh-prop-handler.sh:persist.sys.phh.sf.background_blur
+/system/bin/phh-prop-handler.sh:persist.sys.phh.sf.debug.renderengine.backend
+/system/bin/phh-prop-handler.sh:persist.sys.phh.sf.renderengine.backend
+/system/bin/phh-prop-handler.sh:persist.sys.phh.transsion.dt2w
+/system/bin/phh-prop-handler.sh:persist.sys.phh.transsion.usbotg
+/system/bin/phh-prop-handler.sh:persist.sys.phh.vsmart.dt2w
+/system/bin/phh-prop-handler.sh:persist.sys.phh.xiaomi.dt2w
+=== 5. SURFACEFLINGER FOD/UDFPS/HBM ===
+/system/bin/surfaceflinger:UdfpsControllerOverlay
+/system/bin/surfaceflinger:ZOrder
+/system/bin/surfaceflinger:persist.sys.phh.blocked_power_modes
+/system/bin/surfaceflinger:persist.sys.phh.enable_sf_hwc_backpressure
+/system/bin/surfaceflinger:persist.sys.phh.sf_auto_latch_unsignaled
+/system/bin/surfaceflinger:persist.sys.phh.sf_disable_backpressure
+/system/bin/surfaceflinger:persist.sys.phh.sf_latch_unsignaled
+/system/bin/surfaceflinger:persist.sys.phh.unisoc_color_transform_workaround
+=== 6. SYSTEMUI / FRAMEWORK ===
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsA11yOverlay
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsAccessibilityOverlay
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsAccessibilityOverlayBinder
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsAccessibilityOverlayOverlappingTouchHandlingView
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsAccessibilityOverlayOverlappingView
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsAccessibilityOverlaySection
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsAccessibilityOverlayViewModel
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsAccessibilityOverlayViewModelProvider
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsAddView
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsAnimation
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsAnimations
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsBounds
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsCallback
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsController
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsControllerFactory
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsControllerLazy
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsControllerOverlay
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsControllerProvider
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsController_Factory
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsDependentParams
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsDim
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsDirectionalFeedbackOnHoverEnterOrMove
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsDisplayMode
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsDrawable
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsEnabled
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsEnrolled
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsEnrolledAndEnabled
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsEnrolledForUser
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsFpIconDrawable
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsGlowRingDrawable
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsHapticsSimulator
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsHelpMessagesThisAodSession
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsHelper
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsIcon
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsIconDrawable
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsIconPressed
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsIconViewModel
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsIcons
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsIndicating
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsInteractor
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsInteractorProvider
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsLocation
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsLocationChanged
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsLog
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsLogBuffer
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsLogBufferFactory
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsLogBufferProvider
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsLogger
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsLottieViewWrapper
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsNow
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsOverlay
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsOverlayController
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsOverlayControllerCallback
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsOverlayInteractor
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsOverlayParams
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsParams
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsPointerDown
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsPointerUp
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsProps
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsRadius
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsRefreshRateCallback
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsRefreshRateRequestCallback
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsScreenOffFingerprintPulseEventCollectingJob
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsScrimController
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsSensorTouched
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsShell
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsState
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsSupported
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsSurfaceView
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsTop
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsTouchOverlay
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsTouchOverlayBinder
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsTouchOverlayViewModel
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsTouchOverlayViewModelProvider
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsType
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsUiEvent
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsUtils
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsViewBinder
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsViews
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:persist.sys.phh.linear_brightness
+=== 7. BUILD.PROP ===
+/system/build.prop:15:ro.system.build.fingerprint=google/bluejay_beta/bluejay:CANARY/ZP11.261016.008/16754936:user/release-keys
+/system/build.prop:28:ro.build.fingerprint=google/bluejay_beta/bluejay:CANARY/ZP11.261016.008/16754936:user/release-keys
+/system/build.prop:35:ro.build.version.preview_sdk_fingerprint=REL
+/system/build.prop:63:# from device/phh/treble/system.prop
+/system/build.prop:73:persist.sys.phh.mainkeys=0
+/system/build.prop:77:#Fixes fingerprint unlock delay
+/system/system_ext/etc/build.prop:12:ro.system_ext.build.fingerprint=google/bluejay_beta/bluejay:CANARY/ZP11.261016.008/16754936:user/release-keys
+/system/product/etc/build.prop:12:ro.product.build.fingerprint=google/bluejay_beta/bluejay:CANARY/ZP11.261016.008/16754936:user/release-keys
+/system/product/etc/build.prop:25:ro.build.fingerprint=google/bluejay_beta/bluejay:CANARY/ZP11.261016.008/16754936:user/release-keys
+/system/product/etc/build.prop:32:ro.build.version.preview_sdk_fingerprint=REL
+/system/product/etc/build.prop:60:# from device/phh/treble/product.prop
+/system/product/etc/build.prop:120:persist.sys.hbmservice_file=/sys/class/backlight/panel0-backlight/hbm_mode
+/system/product/etc/build.prop:123:persist.sys.udfps.custom=false
+=== 8. SERVICES ===
+18	android.hardware.biometrics.fingerprint.IFingerprint/default: [android.hardware.biometrics.fingerprint.IFingerprint]
+56	auth: [android.hardware.biometrics.IAuthService]
+65	biometric: [android.hardware.biometrics.IBiometricService]
+72	color_display: [android.hardware.display.IColorDisplayManager]
+96	display: [android.hardware.display.IDisplayManager]
+111	fingerprint: [android.hardware.fingerprint.IFingerprintService]
+140	lineagelivedisplay: [lineageos.hardware.ILiveDisplayService]
+214	refresh_rate_ext: [org.derpfest.display.IRefreshRateManagerService]
+285	vendor.lineage.livedisplay.IPictureAdjustment/default: [vendor.lineage.livedisplay.IPictureAdjustment]
+286	vendor.lineage.livedisplay.ISunlightEnhancement/default: [vendor.lineage.livedisplay.ISunlightEnhancement]

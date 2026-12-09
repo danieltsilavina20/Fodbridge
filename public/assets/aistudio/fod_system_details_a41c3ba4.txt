@@ -1,0 +1,171 @@
+=== 1. RW-SYSTEM.SH (985-1065) ===
+		[ "$(stat -c '%G' /sys/devices/platform/soc/soc:fpc_fpc1020/irq)" == "root" ];then
+            chown system:system /sys/devices/platform/soc/soc:fpc_fpc1020/{irq,irq_enable,wakelock_enable}
+            setprop persist.sys.phh.fingerprint.nocleanup true
+    fi
+fi
+
+if [ "$vndk" -le 28 ] && getprop ro.hardware |grep -q -e mt6761 -e mt6763 -e mt6765 -e mt6785 -e mt8768 -e mt6779 -e mt6771 -e mt8766;then
+    setprop debug.stagefright.ccodec 0
+fi
+
+if getprop ro.omc.build.version |grep -qE .;then
+	for f in $(find /odm -name \*.apk);do
+		mount /mnt/phh/empty $f
+	done
+fi
+
+if getprop ro.vendor.build.fingerprint |grep -qiE \
+        -e Nokia/Plate2 \
+        -e razer/cheryl ; then
+    setprop media.settings.xml "/vendor/etc/media_profiles_vendor.xml"
+fi
+resetprop_phh service.adb.root 0
+
+# This is for Samsung Galaxy devices with HBM FOD
+# On those devices, a magic Layer usageBits switches to "mask_brightness"
+# But default is 255, so set it to max instead
+cat /sys/class/backlight/*/max_brightness |sort -n |tail -n 1 > /sys/class/lcd/panel/mask_brightness
+
+if getprop ro.vendor.build.fingerprint |grep -qiE '^xiaomi/';then
+    setprop persist.sys.phh.fod.xiaomi true
+fi
+
+if getprop ro.vendor.build.fingerprint |grep -qiE '^samsung/' && \
+        grep -q sysfs_lcd_writable /vendor/etc/selinux/vendor_file_contexts && \
+        ! grep -q vendor_sysfs_graphics /vendor/etc/selinux/vendor_file_contexts ;then
+    for f in /sys/class/lcd/panel/actual_mask_brightness /sys/class/lcd/panel/mask_brightness /sys/class/lcd/panel/device/backlight/panel/brightness /sys/class/backlight/panel0-backlight/brightness;do
+        if [ "$(stat -c '%U' "$f")" == "root" ] || [ "$(ls -lZ "$f" | grep -oE 'u:object_r:[^:]*:s0')" == "u:object_r:sysfs:s0" ];then
+            chcon u:object_r:sysfs_lcd_writable:s0 $f
+            chmod 0644 $f
+            chown system:system $f
+        fi
+    done
+
+    setprop persist.sys.phh.fod.samsung true
+fi
+
+if getprop ro.vendor.build.fingerprint | grep -q -e samsung/o1s -e samsung/t2s -e samsung/p3s; then
+    setprop persist.sys.phh.ultrasonic_udfps true
+fi
+
+if getprop ro.vendor.build.fingerprint |grep -qiE -e ASUS_I006D -e ASUS_I003;then
+	setprop persist.sys.phh.fod.asus true
+fi
+
+# For Asus usb port picker
+setprop sys.usb.all_controllers "$(ls /sys/class/udc |tr ' ' ',')"
+
+if (getprop ro.vendor.build.fingerprint;getprop ro.odm.build.fingerprint) |grep -qiE '^oneplus/' ||
+	getprop ro.build.overlay.deviceid |grep -qiE -e '^RMX' -e '^CPH' ||
+	[ -n "$(getprop ro.separate.soft)" ];then
+    setprop persist.sys.phh.fod.bbk true
+fi
+
+if getprop ro.build.overlay.deviceid |grep -iq -e RMX1941 -e RMX1945 -e RMX1943 -e RMX1942;then
+    setprop persist.sys.qcom-brightness "$(cat /sys/class/leds/lcd-backlight/max_brightness)"
+    setprop persist.sys.phh.mainkeys 0
+fi
+
+if getprop ro.build.overlay.deviceid |grep -iq -e RMX2185 -e RMX1941 -e RMX1945 -e RMX1943 -e RMX1942;then
+    setprop persist.sys.overlay.devinputjack true
+fi
+
+board="$(getprop ro.board.platform)"
+
+if [ "$board" = atoll ] || [ "$board" = sm6250 ]; then
+	setprop ro.netflix.bsp_rev Q6250-19132-1
+fi
+
+if [ "$board" = msmnile ]; then
+	setprop ro.netflix.bsp_rev Q855-16947-1
+fi
+=== 2. PRODUCT BUILD.PROP (95-160) ===
+ro.url.legal=http://www.google.com/intl/%s/mobile/android/basic/phone-legal.html
+ro.url.legal.android_privacy=http://www.google.com/intl/%s/mobile/android/basic/privacy.html
+ro.error.receiver.system.apps=com.google.android.gms
+ro.setupwizard.enterprise_mode=1
+ro.atrace.core.services=com.google.android.gms,com.google.android.gms.ui,com.google.android.gms.persistent
+ro.setupwizard.rotation_locked=true
+ro.com.google.ime.theme_id=5
+ro.opa.eligible_device=true
+ro.com.android.wifi-watchlist=GoogleGuest
+ro.setupwizard.network_required=false
+ro.setupwizard.gservices_delay=-1
+ro.setupwizard.mode=OPTIONAL
+setupwizard.feature.predeferred_enabled=false
+drm.service.enabled=true
+persist.sys.dun.override=0
+persist.sys.disable_rescue=true
+ro.input.video_enabled=false
+is_expressive_design_enabled=true
+pm.dexopt.downgrade_after_inactive_days=10
+dalvik.vm.enable_pr_dexopt=true
+dalvik.vm.finalizer-timeout-ms=40000
+dalvik.vm.ps-min-first-save-ms=150000
+audio.safemedia.bypass=1
+persist.sys.display_refresh_rates_list=60,90,120,144
+persist.sys.battery_bypass_supported=true
+persist.sys.hbmservice_file=/sys/class/backlight/panel0-backlight/hbm_mode
+persist.display.reality.engine.enabled=false
+persist.display.color.advanced.enabled=false
+persist.sys.udfps.custom=false
+persist.sys.ax_emoji_style=android
+ro.com.google.clientidbase=android-google
+persist.sys.strictmode.disable=true
+ro.ota.allow_downgrade=true
+ro.control_privapp_permissions=enforce
+debug.graphics.game_default_frame_rate.disabled=true
+ro.storage_manager.enabled=true
+dalvik.vm.launchercompilerfilter=speed
+dalvik.vm.systemuicompilerfilter=speed
+ro.lunaris.build.version=3.14
+ro.lunaris.display.version=v3.14-20261208
+ro.lunaris.version=16.0
+ro.lunaris.package.type=GMS-OFFICIAL
+persist.sys.with_google_apps=true
+ro.opa.eligible_device=true
+ro.setupwizard.enterprise_mode=1
+ro.setupwizard.esim_cid_ignore=00000001
+setupwizard.feature.baseline_setupwizard_enabled=true
+setupwizard.feature.day_night_mode_enabled=true
+setupwizard.feature.default_locale_enhancement_enabled=true
+setupwizard.feature.device_info_icon_enabled=true
+setupwizard.feature.enable_gil=
+setupwizard.feature.enable_gil_logging=true
+setupwizard.feature.enable_minors_setup_flow=true
+setupwizard.feature.enable_parental_notice_activity=true
+setupwizard.feature.enable_parental_setup=true
+setupwizard.feature.enhanced_setup_design_metrics=true
+setupwizard.feature.is_suw_onboarding_contract_enabled=true
+setupwizard.feature.joined_up_loading=true
+setupwizard.feature.locale_agnostic_enabled=true
+setupwizard.feature.enable_quick_start_flow=true
+setupwizard.feature.enable_restore_anytime=true
+setupwizard.feature.enable_wifi_tracker=true
+setupwizard.feature.lifecycle_refactoring=true
+setupwizard.feature.notification_refactoring=true
+setupwizard.feature.portal_notification=true
+setupwizard.feature.provisioning_profile_mode=true
+=== 3. SYSTEMUI / FRAMEWORK PROPS & HBM/FOD ===
+/system/framework/framework.jar:ro.build.fingerprint
+/system/framework/framework.jar:ro.build.version.preview_sdk_fingerprint
+/system/framework/framework.jar:ro.product.fingerprint
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsDim
+/system/system_ext/priv-app/SystemUI/SystemUI.apk:UdfpsHelper
+=== 4. SURFACEFLINGER PROPS & FOD CONTEXT ===
+/system/bin/surfaceflinger:debug.sf.dim_in_gamma_in_enhanced_screenshots
+/system/bin/surfaceflinger:debug.sf.prime_shader_cache.clipped_dimmed_image_layers
+/system/bin/surfaceflinger:debug.sf.prime_shader_cache.image_dimmed_layers
+/system/bin/surfaceflinger:debug.sf.prime_shader_cache.solid_dimmed_layers
+/system/bin/surfaceflinger:debug.sf.prime_shader_cache.transparent_image_dimmed_layers
+/system/bin/surfaceflinger:persist.sys.phh.blocked_power_modes
+/system/bin/surfaceflinger:persist.sys.phh.enable_sf_hwc_backpressure
+/system/bin/surfaceflinger:persist.sys.phh.sf_auto_latch_unsignaled
+/system/bin/surfaceflinger:persist.sys.phh.sf_disable_backpressure
+/system/bin/surfaceflinger:persist.sys.phh.sf_latch_unsignaled
+/system/bin/surfaceflinger:persist.sys.phh.unisoc_color_transform_workaround
+=== 5. PROPS ACTUELLES ===
+tucana
+
+

@@ -60,3 +60,22 @@ jobs:
           name: fodbridged-arm64-v8a
           path: dist/
           retention-days: 30
+
+  build-system-fod-patch:
+    name: Build /system-only FOD Patch (tucana)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build TucanaUdfpsOverlay.apk and package /system patch
+        run: |
+          bash tucana-system-fod/build_overlay.sh dist-system
+          find dist-system -maxdepth 5 -ls
+
+      - name: Upload /system-only FOD patch artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: tucana-system-fod-patch
+          path: dist-system/
+          retention-days: 30

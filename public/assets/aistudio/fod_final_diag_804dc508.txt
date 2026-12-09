@@ -1,0 +1,199 @@
+=== 1. SURFACEFLINGER Udfps / BLAST ===
+glDisableVertexAttribArray
+glEnableVertexAttribArray
+sf.debug.show_refresh_rate_overlay
+debug.sf.kernel_idle_timer_update_overlay
+blend_overlay
+UdfpsControllerOverlay
+Disabling HdrSdrRatioOverlay
+Enabling HdrSdrRatioOverlay
+%s: Failed to create HdrSdrRatioOverlay
+Disabling RefreshRateOverlay
+Enabling RefreshRateOverlay
+--
+SET_CLIENT_TARGET
+SET_DISPLAY_REQUESTS
+JPEG_APP_SEGMENTS
+MAX_FIXED_SEGMENTS
+android.permission.CONTROL_DISPLAY_BRIGHTNESS
+Dim Layer for UDFPS
+subpassInputMS
+SET_CHANGED_COMPOSITION_TYPES
+glGetProgramBinaryOES
+glProgramBinaryOES
+glBindVertexArrayOES
+--
+PERFETTO_CHECK(fd_)
+%s (Touch Boost [late])
+uint(gl_SampleMaskIn[0])
+float2(clampedCoord.x, repeatCoordY)
+float2(repeatCoordX, repeatCoordY)
+ SurfaceView[UdfpsControllerOverlay](BLAST)
+PERFETTO_CHECK(addr_info->ai_family == AF_INET)
+!(buffer->getUsage() & GraphicBuffer::USAGE_HW_RENDER)
+setPowerMode(ON)
+setPhysicalDisplayPowerMode(OFF)
+setPhysicalDisplayPowerMode(ON/DOZE)
+=== 2. OVERLAYS SYSTEMUI (ETAT & CONTENU) ===
+com.android.systemui.auto_generated_rro_vendor__:0 {
+  mPackageName...........: com.android.systemui.auto_generated_rro_vendor__
+  mOverlayName...........: null
+  mUserId................: 0
+  mTargetPackageName.....: com.android.systemui
+  mTargetOverlayableName.: null
+  mBaseCodePath..........: /vendor/overlay/SystemUI__evolution_tucana__auto_generated_rro_vendor.apk
+  mState.................: STATE_ENABLED
+  mIsEnabled.............: true
+  mIsMutable.............: false
+--
+com.android.systemui.auto_generated_rro_product___gms:0 {
+  mPackageName...........: com.android.systemui.auto_generated_rro_product___gms
+  mOverlayName...........: null
+  mUserId................: 0
+  mTargetPackageName.....: com.android.systemui
+  mTargetOverlayableName.: null
+  mBaseCodePath..........: /system/product/overlay/SystemUIOverlay_GMS.apk
+  mState.................: STATE_ENABLED
+  mIsEnabled.............: true
+  mIsMutable.............: false
+--
+com.android.systemui.auto_generated_rro_product__:0 {
+  mPackageName...........: com.android.systemui.auto_generated_rro_product__
+  mOverlayName...........: null
+  mUserId................: 0
+  mTargetPackageName.....: com.android.systemui
+  mTargetOverlayableName.: null
+  mBaseCodePath..........: /system/product/overlay/SystemUI__lunaris_gsi__auto_generated_rro_product.apk
+  mState.................: STATE_ENABLED
+  mIsEnabled.............: true
+  mIsMutable.............: false
+--
+com.android.systemui.overlay.pixel_launcher:0 {
+  mPackageName...........: com.android.systemui.overlay.pixel_launcher
+  mOverlayName...........: null
+  mUserId................: 0
+  mTargetPackageName.....: com.android.systemui
+  mTargetOverlayableName.: null
+  mBaseCodePath..........: /system/product/overlay/SystemUIPixellauncher.apk
+  mState.................: STATE_ENABLED
+  mIsEnabled.............: true
+  mIsMutable.............: false
+--
+com.android.systemui.overlay.theme_picker:0 {
+  mPackageName...........: com.android.systemui.overlay.theme_picker
+  mOverlayName...........: null
+  mUserId................: 0
+  mTargetPackageName.....: com.android.systemui
+  mTargetOverlayableName.: null
+  mBaseCodePath..........: /system/product/overlay/SystemUIOverlayThemePicker.apk
+  mState.................: STATE_ENABLED
+  mIsEnabled.............: true
+  mIsMutable.............: false
+--
+com.android.systemui.gsi.overlay:0 {
+  mPackageName...........: com.android.systemui.gsi.overlay
+  mOverlayName...........: null
+  mUserId................: 0
+  mTargetPackageName.....: com.android.systemui
+  mTargetOverlayableName.: null
+  mBaseCodePath..........: /system/system_ext/overlay/gsi_overlay_systemui.apk
+  mState.................: STATE_ENABLED
+  mIsEnabled.............: true
+  mIsMutable.............: false
+--
+IDMAP OF com.android.systemui.gsi.overlay
+Paths:
+    target path  : /system/system_ext/priv-app/SystemUI/SystemUI.apk
+    overlay path : /system/system_ext/overlay/gsi_overlay_systemui.apk
+Constraints:
+    None
+Mapping:
+    0x7f070c4d -> 0x7f010000 (dimen/status_bar_header_height_keyguard -> dimen/status_bar_header_height_keyguard)
+
+--
+IDMAP OF com.android.systemui.overlay.pixel_launcher
+Paths:
+    target path  : /system/system_ext/priv-app/SystemUI/SystemUI.apk
+    overlay path : /system/product/overlay/SystemUIPixellauncher.apk
+Constraints:
+    None
+Mapping:
+    0x7f1408b3 -> 0x7f010000 (string/launcher_overlayable_package -> string/launcher_overlayable_package)
+
+--
+IDMAP OF com.android.systemui.overlay.theme_picker
+Paths:
+    target path  : /system/system_ext/priv-app/SystemUI/SystemUI.apk
+    overlay path : /system/product/overlay/SystemUIOverlayThemePicker.apk
+Constraints:
+    None
+Mapping:
+    0x7f1406f0 -> 0x7f010000 (string/focal_area_target -> string/focal_area_target)
+
+--
+IDMAP OF com.android.systemui.auto_generated_rro_vendor__
+Paths:
+    target path  : /system/system_ext/priv-app/SystemUI/SystemUI.apk
+    overlay path : /vendor/overlay/SystemUI__evolution_tucana__auto_generated_rro_vendor.apk
+Debug info:
+    W failed to find resource 'bool/config_vibrateOnIconAnimation'
+    W failed to find resource 'dimen/kg_security_container_min_bottom_margin'
+Constraints:
+    None
+--
+IDMAP OF com.android.systemui.auto_generated_rro_product___gms
+Paths:
+    target path  : /system/system_ext/priv-app/SystemUI/SystemUI.apk
+    overlay path : /system/product/overlay/SystemUIOverlay_GMS.apk
+Debug info:
+    W failed to find resource 'array/config_pluginWhitelist'
+    W failed to find resource 'string/ambientcue_first_time_edu_text'
+Constraints:
+    None
+--
+IDMAP OF com.android.systemui.auto_generated_rro_product__
+Paths:
+    target path  : /system/system_ext/priv-app/SystemUI/SystemUI.apk
+    overlay path : /system/product/overlay/SystemUI__lunaris_gsi__auto_generated_rro_product.apk
+Debug info:
+    W failed to find resource 'array/config_keyguard_statusbar_icon_blocklist'
+    W failed to find resource 'array/config_pluginWhitelist'
+    W failed to find resource 'bool/config_showRefreshRateQsTile'
+    W failed to find resource 'string/config_sceenshotWorkProfileFilesApp'
+--
+  84, ParsedConfiguration{packageName=com.android.systemui.auto_generated_rro_vendor__, enabled=true, mutable=false, policy=vendor, parsedInfo=ParsedOverlayInfo{packageName=com.android.systemui.auto_generated_rro_vendor__, targetPackageName=com.android.systemui, targetSdkVersion=36, isStatic=true, priority=0, path=/vendor/overlay/SystemUI__evolution_tucana__auto_generated_rro_vendor.apk, preInstalledApexPath=null}, parsedConfigFile=null}
+  85, ParsedConfiguration{packageName=com.android.wifi.resources.xiaomi_sm6150, enabled=true, mutable=false, policy=vendor, parsedInfo=ParsedOverlayInfo{packageName=com.android.wifi.resources.xiaomi_sm6150, targetPackageName=com.android.wifi.resources, targetSdkVersion=36, isStatic=true, priority=0, path=/vendor/overlay/WifiOverlay/WifiOverlay.apk, preInstalledApexPath=null}, parsedConfigFile=null}
+  86, ParsedConfiguration{packageName=lineageos.platform.auto_generated_rro_vendor__, enabled=true, mutable=false, policy=vendor, parsedInfo=ParsedOverlayInfo{packageName=lineageos.platform.auto_generated_rro_vendor__, targetPackageName=lineageos.platform, targetSdkVersion=36, isStatic=true, priority=0, path=/vendor/overlay/org.evolution.platform-res__evolution_tucana__auto_generated_rro_vendor.apk, preInstalledApexPath=null}, parsedConfigFile=null}
+  87, ParsedConfiguration{packageName=org.lineageos.aperture.auto_generated_rro_vendor__, enabled=true, mutable=false, policy=vendor, parsedInfo=ParsedOverlayInfo{packageName=org.lineageos.aperture.auto_generated_rro_vendor__, targetPackageName=org.lineageos.aperture, targetSdkVersion=36, isStatic=true, priority=0, path=/vendor/overlay/Aperture__evolution_tucana__auto_generated_rro_vendor.apk, preInstalledApexPath=null}, parsedConfigFile=null}
+  88, ParsedConfiguration{packageName=org.lineageos.lineagesettings.auto_generated_rro_vendor__, enabled=true, mutable=false, policy=vendor, parsedInfo=ParsedOverlayInfo{packageName=org.lineageos.lineagesettings.auto_generated_rro_vendor__, targetPackageName=org.lineageos.lineagesettings, targetSdkVersion=36, isStatic=true, priority=0, path=/vendor/overlay/EvolutionSettingsProvider__evolution_tucana__auto_generated_rro_vendor.apk, preInstalledApexPath=null}, parsedConfigFile=null}
+  89, ParsedConfiguration{packageName=org.lineageos.aperture.frameworksbaseoverlay, enabled=true, mutable=false, policy=product, parsedInfo=ParsedOverlayInfo{packageName=org.lineageos.aperture.frameworksbaseoverlay, targetPackageName=android, targetSdkVersion=36, isStatic=true, priority=0, path=/system/product/overlay/ApertureFrameworksBaseOverlay.apk, preInstalledApexPath=null}, parsedConfigFile=null}
+  90, ParsedConfiguration{packageName=org.lineageos.glimpse.frameworksbaseoverlay, enabled=true, mutable=false, policy=product, parsedInfo=ParsedOverlayInfo{packageName=org.lineageos.glimpse.frameworksbaseoverlay, targetPackageName=android, targetSdkVersion=36, isStatic=true, priority=0, path=/system/product/overlay/GlimpseFrameworksBaseOverlay.apk, preInstalledApexPath=null}, parsedConfigFile=null}
+  91, ParsedConfiguration{packageName=com.google.android.overlay.googleconfig_gms, enabled=true, mutable=false, policy=product, parsedInfo=ParsedOverlayInfo{packageName=com.google.android.overlay.googleconfig_gms, targetPackageName=android, targetSdkVersion=36, isStatic=true, priority=0, path=/system/product/overlay/GoogleConfigOverlay_GMS.apk, preInstalledApexPath=null}, parsedConfigFile=null}
+  92, ParsedConfiguration{packageName=com.google.android.overlay.googlewebview_gms, enabled=true, mutable=false, policy=product, parsedInfo=ParsedOverlayInfo{packageName=com.google.android.overlay.googlewebview_gms, targetPackageName=android, targetSdkVersion=36, isStatic=true, priority=0, path=/system/product/overlay/GoogleWebViewOverlay_GMS.apk, preInstalledApexPath=null}, parsedConfigFile=null}
+--
+  149, ParsedConfiguration{packageName=com.android.systemui.auto_generated_rro_product___gms, enabled=true, mutable=false, policy=product, parsedInfo=ParsedOverlayInfo{packageName=com.android.systemui.auto_generated_rro_product___gms, targetPackageName=com.android.systemui, targetSdkVersion=36, isStatic=true, priority=1, path=/system/product/overlay/SystemUIOverlay_GMS.apk, preInstalledApexPath=null}, parsedConfigFile=null}
+  150, ParsedConfiguration{packageName=com.android.systemui.auto_generated_rro_product__, enabled=true, mutable=false, policy=product, parsedInfo=ParsedOverlayInfo{packageName=com.android.systemui.auto_generated_rro_product__, targetPackageName=com.android.systemui, targetSdkVersion=36, isStatic=true, priority=1, path=/system/product/overlay/SystemUI__lunaris_gsi__auto_generated_rro_product.apk, preInstalledApexPath=null}, parsedConfigFile=null}
+  151, ParsedConfiguration{packageName=com.android.systemui.overlay.pixel_launcher, enabled=true, mutable=false, policy=product, parsedInfo=ParsedOverlayInfo{packageName=com.android.systemui.overlay.pixel_launcher, targetPackageName=com.android.systemui, targetSdkVersion=36, isStatic=true, priority=100, path=/system/product/overlay/SystemUIPixellauncher.apk, preInstalledApexPath=null}, parsedConfigFile=null}
+  152, ParsedConfiguration{packageName=com.android.systemui.overlay.theme_picker, enabled=true, mutable=false, policy=product, parsedInfo=ParsedOverlayInfo{packageName=com.android.systemui.overlay.theme_picker, targetPackageName=com.android.systemui, targetSdkVersion=36, isStatic=true, priority=101, path=/system/product/overlay/SystemUIOverlayThemePicker.apk, preInstalledApexPath=null}, parsedConfigFile=null}
+  153, ParsedConfiguration{packageName=me.phh.treble.overlay.wifi, enabled=true, mutable=false, policy=product, parsedInfo=ParsedOverlayInfo{packageName=me.phh.treble.overlay.wifi, targetPackageName=com.android.wifi.resources, targetSdkVersion=36, isStatic=true, priority=0, path=/system/product/overlay/treble-overlay-wifi.apk, preInstalledApexPath=null}, parsedConfigFile=null}
+  154, ParsedConfiguration{packageName=com.google.android.apps.nexuslauncher.overlay.custom, enabled=true, mutable=false, policy=product, parsedInfo=ParsedOverlayInfo{packageName=com.google.android.apps.nexuslauncher.overlay.custom, targetPackageName=com.google.android.apps.nexuslauncher, targetSdkVersion=36, isStatic=true, priority=0, path=/system/product/overlay/PixelLauncherOverlayCustom.apk, preInstalledApexPath=null}, parsedConfigFile=null}
+  155, ParsedConfiguration{packageName=com.google.android.apps.nexuslauncher.overlay.pixel_launcher, enabled=true, mutable=false, policy=product, parsedInfo=ParsedOverlayInfo{packageName=com.google.android.apps.nexuslauncher.overlay.pixel_launcher, targetPackageName=com.google.android.apps.nexuslauncher, targetSdkVersion=36, isStatic=true, priority=100, path=/system/product/overlay/PixelLauncherOverlay.apk, preInstalledApexPath=null}, parsedConfigFile=null}
+  156, ParsedConfiguration{packageName=com.google.android.apps.nexuslauncher.overlay.theme_picker, enabled=true, mutable=false, policy=product, parsedInfo=ParsedOverlayInfo{packageName=com.google.android.apps.nexuslauncher.overlay.theme_picker, targetPackageName=com.google.android.apps.nexuslauncher, targetSdkVersion=36, isStatic=true, priority=101, path=/system/product/overlay/PixelLauncherOverlayThemePicker.apk, preInstalledApexPath=null}, parsedConfigFile=null}
+  157, ParsedConfiguration{packageName=com.google.android.wallpaper.picker.overlay, enabled=true, mutable=false, policy=product, parsedInfo=ParsedOverlayInfo{packageName=com.google.android.wallpaper.picker.overlay, targetPackageName=com.google.android.apps.wallpaper, targetSdkVersion=36, isStatic=true, priority=100, path=/system/product/overlay/WallpaperPicker2Overlay.apk, preInstalledApexPath=null}, parsedConfigFile=null}
+  158, ParsedConfiguration{packageName=com.google.android.pixel.setupwizard.overlay2024_gms, enabled=true, mutable=false, policy=product, parsedInfo=ParsedOverlayInfo{packageName=com.google.android.pixel.setupwizard.overlay2024_gms, targetPackageName=com.google.android.pixel.setupwizard, targetSdkVersion=36, isStatic=true, priority=210, path=/system/product/overlay/PixelSetupWizardOverlay2024_GMS.apk, preInstalledApexPath=null}, parsedConfigFile=null}
+  159, ParsedConfiguration{packageName=com.google.android.pixel.setupwizard.overlay.expressive_gms, enabled=true, mutable=false, policy=product, parsedInfo=ParsedOverlayInfo{packageName=com.google.android.pixel.setupwizard.overlay.expressive_gms, targetPackageName=com.google.android.pixel.setupwizard, targetSdkVersion=36, isStatic=true, priority=220, path=/system/product/overlay/PixelSetupWizardOverlayExpressive_GMS.apk, preInstalledApexPath=null}, parsedConfigFile=null}
+  160, ParsedConfiguration{packageName=com.lunaris.optimizer.auto_generated_rro_product__, enabled=true, mutable=false, policy=product, parsedInfo=ParsedOverlayInfo{packageName=com.lunaris.optimizer.auto_generated_rro_product__, targetPackageName=com.lunaris.optimizer, targetSdkVersion=36, isStatic=true, priority=1, path=/system/product/overlay/OptimizationEngine__lunaris_gsi__auto_generated_rro_product.apk, preInstalledApexPath=null}, parsedConfigFile=null}
+--
+  170, ParsedConfiguration{packageName=com.android.systemui.gsi.overlay, enabled=true, mutable=false, policy=system, parsedInfo=null, parsedConfigFile=ParsedConfigFile{path=/system/system_ext/overlay/config/config.xml, line=20}}
+
+AndroidPackage cache
+    487 package(s)
+--- /system/system_ext/overlay/gsi_overlay_systemui.apk ---
+dimen
+--- /vendor/overlay/SystemUI__evolution_tucana__auto_generated_rro_vendor.apk ---
+config_udfpsColor
+dimen
+max_shade_window_blur_radius44physical_fingerprint_sensor_center_screen_location_y..physical_power_button_center_screen_location_y
+--- /system/product/overlay/SystemUI__lunaris_gsi__auto_generated_rro_product.apk ---
+dimen
+=== 3. SYSTEMUI DEX (UdfpsHelper / UdfpsDim / HBM) ===

@@ -1,0 +1,147 @@
+=== 1. SURFACEFLINGER AUTOUR UdfpsControllerOverlay ===
+DisplayManagerPolicy
+optimizationPolicy
+SFMainPolicy
+SFRenderEnginePolicy
+overridePolicy
+NoOverridePolicy
+legacy
+type 'void' may not be used in an array
+glBindVertexArray
+edgeArray
+glDisableVertexAttribArray
+glEnableVertexAttribArray
+sf.debug.show_refresh_rate_overlay
+debug.sf.kernel_idle_timer_update_overlay
+blend_overlay
+UdfpsControllerOverlay
+Disabling HdrSdrRatioOverlay
+Enabling HdrSdrRatioOverlay
+%s: Failed to create HdrSdrRatioOverlay
+Disabling RefreshRateOverlay
+Enabling RefreshRateOverlay
+%s: Failed to create RefreshRateOverlay
+Taskbar Overlay
+enable_animations_per_display
+refresh_rate_overlay_on_external_display
+!display
+Missing primary display
+Failed to configure the primary display
+Missing HWC primary display
+Primary display
+Secondary display
+--
+PERFETTO_CHECK(is_shmem_provided_by_producer_ && shared_memory_ && shared_memory_arbiter_)
+PERFETTO_CHECK(task_runner_)
+PERFETTO_CHECK(!producer_endpoint_ && !task_runner_)
+PERFETTO_CHECK(producer_endpoint_ && task_runner_)
+PERFETTO_CHECK(size_)
+PERFETTO_CHECK(capacity_ > size_)
+PERFETTO_CHECK(madvise_begin > buf() + size_)
+PERFETTO_CHECK(event_handle_)
+PERFETTO_CHECK(!fully_bound_)
+PERFETTO_CHECK(was_always_bound_)
+PERFETTO_CHECK(fd_)
+%s (Touch Boost [late])
+uint(gl_SampleMaskIn[0])
+float2(clampedCoord.x, repeatCoordY)
+float2(repeatCoordX, repeatCoordY)
+ SurfaceView[UdfpsControllerOverlay](BLAST)
+PERFETTO_CHECK(addr_info->ai_family == AF_INET)
+!(buffer->getUsage() & GraphicBuffer::USAGE_HW_RENDER)
+setPowerMode(ON)
+setPhysicalDisplayPowerMode(OFF)
+setPhysicalDisplayPowerMode(ON/DOZE)
+!(buffer->getUsage() & GraphicBuffer::USAGE_HW_TEXTURE)
+static_cast<int32_t>(type) > static_cast<int32_t>(IComposerClient::Composition::SIDEBAND)
+PERFETTO_CHECK(start != MAP_FAILED)
+PERFETTO_CHECK(ptr && ptr != MAP_FAILED)
+SurfaceFlinger deadline missed (while in HWC)
+clamp(%s, %s.LT, %s.RB)
+'main' parameters must be (const Varyings, (out (half4|float4))?)
+static std::unique_ptr<Expression> SkSL::PrefixExpression::Convert(const Context &, Position, Operator, std::unique_ptr<Expression>)
+PERFETTO_CHECK(addr_info->ai_family == AF_INET6)
+half2(coord.b, 3.5)
+=== 2. OVERLAYS XIAOMI (UTF16->ASCII) ===
+--- /system/product/overlay/treble-overlay-xiaomi-redmik20pro-systemui.apk ---
+dimen
+--- /system/product/overlay/treble-overlay-xiaomi-redmik20pro.apk ---
+dimen
+--- /system/product/overlay/treble-overlay-xiaomi-civi-systemui.apk ---
+dimen
+--- /system/product/overlay/treble-overlay-xiaomi-civi.apk ---
+dimen
+--- /system/product/overlay/treble-overlay-xiaomi-civi4pro-systemui.apk ---
+dimen
+--- /system/product/overlay/treble-overlay-xiaomi-civi4pro.apk ---
+dimen
+--- /system/product/overlay/treble-overlay-xiaomi-mi13-systemui.apk ---
+dimen
+--- /system/product/overlay/treble-overlay-xiaomi-mi13.apk ---
+dimen
+--- /system/product/overlay/treble-overlay-xiaomi-mi13t.apk ---
+dimen
+--- /system/product/overlay/SystemUI__lunaris_gsi__auto_generated_rro_product.apk ---
+dimen
+=== 3. DUMPSYS OVERLAY ===
+  mBaseCodePath..........: /vendor/overlay/framework-res__evolution_tucana__auto_generated_rro_vendor.apk
+com.android.systemui.auto_generated_rro_vendor__:0 {
+  mPackageName...........: com.android.systemui.auto_generated_rro_vendor__
+  mTargetPackageName.....: com.android.systemui
+  mBaseCodePath..........: /vendor/overlay/SystemUI__evolution_tucana__auto_generated_rro_vendor.apk
+com.android.wifi.resources.xiaomi_sm6150:0 {
+  mPackageName...........: com.android.wifi.resources.xiaomi_sm6150
+org.lineageos.aperture.frameworksbaseoverlay:0 {
+  mPackageName...........: org.lineageos.aperture.frameworksbaseoverlay
+  mBaseCodePath..........: /system/product/overlay/ApertureFrameworksBaseOverlay.apk
+org.lineageos.glimpse.frameworksbaseoverlay:0 {
+  mPackageName...........: org.lineageos.glimpse.frameworksbaseoverlay
+  mBaseCodePath..........: /system/product/overlay/GlimpseFrameworksBaseOverlay.apk
+  mBaseCodePath..........: /system/product/overlay/framework-res__device__auto_generated_characteristics_rro.apk
+  mBaseCodePath..........: /system/product/overlay/FrameworkPixelSounds.apk
+  mBaseCodePath..........: /system/product/overlay/framework-resOverlay_GMS.apk
+  mBaseCodePath..........: /system/product/overlay/framework-res__lunaris_gsi__auto_generated_rro_product.apk
+  mBaseCodePath..........: /system/product/overlay/SystemUIGXOverlay_GMS.apk
+  mBaseCodePath..........: /system/product/overlay/FrameworkPixellauncher.apk
+  mBaseCodePath..........: /system/product/overlay/FrameworkPixellauncherPhoneDimen.apk
+  mBaseCodePath..........: /system/product/overlay/FrameworkOverlayThemePicker.apk
+com.android.frameworks.core.batterystatsviewer.auto_generated_rro_product__:0 {
+  mPackageName...........: com.android.frameworks.core.batterystatsviewer.auto_generated_rro_product__
+  mTargetPackageName.....: com.android.frameworks.core.batterystatsviewer
+com.google.android.systemui.overlay.glanceablehubconfig:0 {
+  mPackageName...........: com.google.android.systemui.overlay.glanceablehubconfig
+  mTargetPackageName.....: com.android.systemui
+com.android.systemui.auto_generated_rro_product___gms:0 {
+  mPackageName...........: com.android.systemui.auto_generated_rro_product___gms
+  mTargetPackageName.....: com.android.systemui
+  mBaseCodePath..........: /system/product/overlay/SystemUIOverlay_GMS.apk
+com.android.systemui.auto_generated_rro_product__:0 {
+  mPackageName...........: com.android.systemui.auto_generated_rro_product__
+  mTargetPackageName.....: com.android.systemui
+  mBaseCodePath..........: /system/product/overlay/SystemUI__lunaris_gsi__auto_generated_rro_product.apk
+com.android.systemui.overlay.pixel_launcher:0 {
+  mPackageName...........: com.android.systemui.overlay.pixel_launcher
+  mTargetPackageName.....: com.android.systemui
+  mBaseCodePath..........: /system/product/overlay/SystemUIPixellauncher.apk
+com.android.systemui.overlay.theme_picker:0 {
+  mPackageName...........: com.android.systemui.overlay.theme_picker
+  mTargetPackageName.....: com.android.systemui
+  mBaseCodePath..........: /system/product/overlay/SystemUIOverlayThemePicker.apk
+  mBaseCodePath..........: /system/system_ext/overlay/gsi_overlay_framework.apk
+com.android.systemui.gsi.overlay:0 {
+  mPackageName...........: com.android.systemui.gsi.overlay
+  mTargetPackageName.....: com.android.systemui
+  mBaseCodePath..........: /system/system_ext/overlay/gsi_overlay_systemui.apk
+com.android.systemui.smartspace_offset.smartspace:0 {
+  mPackageName...........: com.android.systemui.smartspace_offset.smartspace
+  mTargetPackageName.....: com.android.systemui
+com.android.internal.systemui.navbar.threebutton:0 {
+  mPackageName...........: com.android.internal.systemui.navbar.threebutton
+com.android.systemui.clocks.hideclock:0 {
+  mPackageName...........: com.android.systemui.clocks.hideclock
+com.android.internal.systemui.navbar.twobutton:0 {
+  mPackageName...........: com.android.internal.systemui.navbar.twobutton
+me.phh.treble.overlay.systemui.falselocks:0 {
+  mPackageName...........: me.phh.treble.overlay.systemui.falselocks
+  mTargetPackageName.....: com.android.systemui
+=== 4. SYSTEMUI HBM / DIM / UDFPS ===

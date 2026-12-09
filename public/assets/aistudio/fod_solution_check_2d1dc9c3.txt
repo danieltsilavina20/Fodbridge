@@ -1,0 +1,58 @@
+=== 1. OVERLAYS XIAOMI FOD & LUNARIS ===
+--- /system/product/overlay/treble-overlay-xiaomi-redmik20pro-systemui.apk ---
+--- /system/product/overlay/treble-overlay-xiaomi-redmik20pro.apk ---
+--- /system/product/overlay/treble-overlay-xiaomi-civi-systemui.apk ---
+--- /system/product/overlay/treble-overlay-xiaomi-civi.apk ---
+--- /system/product/overlay/treble-overlay-xiaomi-civi4pro-systemui.apk ---
+--- /system/product/overlay/treble-overlay-xiaomi-civi4pro.apk ---
+--- /system/product/overlay/treble-overlay-xiaomi-mi13-systemui.apk ---
+--- /system/product/overlay/treble-overlay-xiaomi-mi13.apk ---
+--- /system/product/overlay/treble-overlay-xiaomi-mi13t.apk ---
+--- /system/product/overlay/SystemUI__lunaris_gsi__auto_generated_rro_product.apk ---
+--- /system/product/overlay/framework-res__lunaris_gsi__auto_generated_rro_product.apk ---
+EchoSmartspace__enable_dimensional_logging
+=== 2. OVERLAYS ACTIFS ===
+=== 3. SYSTEMUI UdfpsDim / HBM / ZOrder ===
+  freeformTasksInZOrder=
+!getFreeformTasksIdsInDeskInZOrder
+$$config_udfpsDeviceEntryIconLongPress
+$freeformTasksInZOrder
+''config_udfpsDimmingBrightnessAlphaArray
+, freeformTasksInZOrder=
+-$$Nest$maddAllZOrderedTasks
+-$$Nest$mclearZOrderedTasks
+-Lcom/android/systemui/biometrics/UdfpsHelper;
+/Lcom/android/systemui/biometrics/UdfpsHelper$2;
+1Lcom/android/systemui/biometrics/UdfpsHelper$2$1;
+?Lcom/android/systemui/biometrics/UdfpsHelper$alphaAnimator$1$1;
+?Lcom/android/systemui/biometrics/UdfpsHelper$displayListener$1;
+ILcom/android/systemui/biometrics/UdfpsHelper$listenForBrightnessMirror$2;
+JLcom/android/systemui/biometrics/UdfpsHelper$listenForShadeTouchability$2;
+KLcom/android/systemui/biometrics/UdfpsHelper$listenForBrightnessMirror$2$1;
+UdfpsDim
+UdfpsHelper
+UdfpsHelperKt
+addAllZOrderedTasks
+clearZOrderedTasks
+config_udfpsColor
+config_udfpsFrameworkDimming
+config_udfpsHbmDimLayer
+config_udfpsMtkGhbmDimming
+freeformTasksInZOrder
+getFreeformTasksInZOrder
+getZOrder
+getZOrderedTasksCount
+getZOrderedTasksList
+isSurfaceZOrderedOnTop
+isZOrderedOnTop
+receiveInsetsIgnoringZOrder
+setSurfaceZOrderedOnTop
+setZOrderOnTop
+setZOrderedOnTop
+zOrderedTasks_
+=== 4. SURFACEFLINGER SYMBOLES Udfps ===
+=== 5. VENDOR HWC/SDM DIM & ZORDER ===
+/vendor/lib64/hw/hwcomposer.qcom.so:SetLayerZOrder
+/vendor/lib64/hw/hwcomposer.qcom.so:_ZN3sdm10HWCDisplay14SetLayerZOrderEmj
+/vendor/lib64/hw/hwcomposer.qcom.so:_ZN3sdm8HWCLayer14SetLayerZOrderEj
+/vendor/lib64/libsdmcore.so:HWDevice::%s: plane_alpha %d, zorder %d, blending %d, horz_deci %d
