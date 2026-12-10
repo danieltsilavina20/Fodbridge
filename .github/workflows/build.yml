@@ -18,6 +18,8 @@ jobs:
       - name: Run C++ unit tests
         run: |
           make -C fodbridged test
+          g++ -std=c++20 -Wall -Wextra -Werror -O2 -Itucana-system-fod/tools tucana-system-fod/tools/test_sf_fod_inspect.cpp -o /tmp/test_sf_fod_inspect
+          /tmp/test_sf_fod_inspect
 
   build-android-arm64:
     name: Build Android arm64-v8a Binary
@@ -63,14 +65,28 @@ jobs:
 
   build-system-fod-patch:
     name: Build /system-only FOD Patch (tucana)
+    needs: test-host
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Setup Android NDK
+        uses: nttld/setup-ndk@v1
+        id: setup-ndk
+        with:
+          ndk-version: r27c
+          add-to-path: true
+
       - name: Build TucanaUdfpsOverlay.apk and package /system patch
+        env:
+          NDK_ROOT: ${{ steps.setup-ndk.outputs.ndk-path }}
         run: |
           bash tucana-system-fod/build_overlay.sh dist-system
+          NDK_BIN="${NDK_ROOT}/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          "${NDK_BIN}/aarch64-linux-android34-clang++" -std=c++20 -Wall -Wextra -Werror -O2 -static-libstdc++ -Wl,-z,max-page-size=16384 -Itucana-system-fod/tools tucana-system-fod/tools/sf_fod_inspect.cpp -o dist-system/sf_fod_inspect
+          "${NDK_BIN}/llvm-strip" --strip-unneeded dist-system/sf_fod_inspect
+          chmod +x dist-system/sf_fod_inspect
           find dist-system -maxdepth 5 -ls
 
       - name: Upload /system-only FOD patch artifact

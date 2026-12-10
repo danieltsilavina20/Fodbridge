@@ -1,0 +1,32 @@
+=== 1. LAYERS SURFACEFLINGER ===
+    bounds={182,130,1681.33,898} toDisplayTransform={ scale x=0.6630 y=0.6630  tx=182.0000 ty=130.0000 }
+    input{(NO_INPUT_CHANNEL | NOT_VISIBLE | NOT_FOCUSABLE | NOT_TOUCHABLE | SENSITIVE_FOR_PRIVACY) replaceTouchableRegionWithCrop touchableRegion={182,130,1681,898}}
+  Layer [55] Dim layer#55
+    invisible reason=hidden by parent or layer flag
+    bounds={-10800,-23400,23400,10800}
+    input{(NO_INPUT_CHANNEL | NOT_VISIBLE | SENSITIVE_FOR_PRIVACY) touchableRegion={0,0,0,0}}
+  Layer [54] Dim layer#54
+    invisible reason=hidden by parent or layer flag
+    bounds={-10800,-23400,23400,10800}
+    input{(NO_INPUT_CHANNEL | NOT_VISIBLE | SENSITIVE_FOR_PRIVACY) touchableRegion={0,0,0,0}}
+  Layer [113] c251a21 ActivityRecordInputSink com.android.launcher3/.CustomLauncher#113
+    invisible reason=hidden by parent or layer flag
+    bounds={-10800,-23400,23400,10800}
+    input{(NO_INPUT_CHANNEL | NOT_VISIBLE | NOT_FOCUSABLE | NOT_TOUCHABLE | SENSITIVE_FOR_PRIVACY) replaceTouchableRegionWithCrop touchableRegion={-10800,-23400,23400,10800}}
+  Layer [82] Wallpaper BBQ wrapper#82
+--
+ │  │  │        │  ├─ Task=3(SplitRoot)#49 pid=2626 uid=1000
+ │  │  │        │  │  ├─ Task=4(main)#50 pid=2626 uid=1000
+ │  │  │        │  │  │  └─ Dim layer#54 pid=3244 uid=10336
+ │  │  │        │  │  └─ Task=5(side)#51 pid=2626 uid=1000
+ │  │  │        │  │     └─ Dim layer#55 pid=3244 uid=10336
+ │  │  │        │  ├─ Task=111#442 pid=2626 uid=1000
+ │  │  │        │  │  └─ ActivityRecord{257770139 u0 bin.mt.plus.canary/bin.mt.plus.MainLightIcon#443 pid=2626 uid=1000
+ │  │  │        │  │     ├─ 46a36aa ActivityRecordInputSink bin.mt.plus.canary/bin.mt.plus.Main#451 pid=2626 uid=1000
+ │  │  │        │  │     └─ a7a399e bin.mt.plus.canary/bin.mt.plus.MainLightIcon#453 pid=2626 uid=1000
+ │  │  │        │  ├─ Task=110#333 pid=2626 uid=1000
+ │  │  │        │  │  └─ ActivityRecord{3492848 u0 com.androi[...].google.android.apps.chrome.Main#334 pid=2626 uid=1000
+ │  │  │        │  │     ├─ ea3ec33 ActivityRecordInputSink com.[...]ome.browser.ChromeTabbedActivity#338 pid=2626 uid=1000
+ │  │  │        │  │     └─ e0455b5 com.android.chrome/com.google.android.apps.chrome.Main#344 pid=2626 uid=1000
+=== 2. SF ARM64 XREFS ===
+/system/bin/sh: /data/data/com.termux/files/usr/bin/python3: inaccessible or not found

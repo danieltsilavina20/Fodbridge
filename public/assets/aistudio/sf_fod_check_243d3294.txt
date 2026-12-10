@@ -1,0 +1,65 @@
+=== 1. LAYERS SURFACEFLINGER ===
+    bounds={567.78,1965.86,2147.9,749.78} toDisplayTransform={ scale x=0.1685 y=0.0778  tx=567.7798 ty=1965.8638 }
+    input{(NO_INPUT_CHANNEL | NOT_VISIBLE | NOT_FOCUSABLE | NOT_TOUCHABLE | SENSITIVE_FOR_PRIVACY) replaceTouchableRegionWithCrop touchableRegion={568,1966,2148,750}}
+  Layer [52] Dim layer#52
+    invisible reason=hidden by parent or layer flag
+    bounds={-10800,-23400,23400,10800}
+    input{(NO_INPUT_CHANNEL | NOT_VISIBLE | SENSITIVE_FOR_PRIVACY) touchableRegion={0,0,0,0}}
+  Layer [51] Dim layer#51
+    invisible reason=hidden by parent or layer flag
+    bounds={-10800,-23400,23400,10800}
+    input{(NO_INPUT_CHANNEL | NOT_VISIBLE | SENSITIVE_FOR_PRIVACY) touchableRegion={0,0,0,0}}
+  Layer [114] 97c40d6 ActivityRecordInputSink com.android.launcher3/.CustomLauncher#114
+    invisible reason=hidden by parent or layer flag
+    bounds={-10800,-23400,23400,10800}
+    input{(NO_INPUT_CHANNEL | NOT_VISIBLE | NOT_FOCUSABLE | NOT_TOUCHABLE | SENSITIVE_FOR_PRIVACY) replaceTouchableRegionWithCrop touchableRegion={-10800,-23400,23400,10800}}
+  Layer [82] Wallpaper BBQ wrapper#82
+--
+ │  │  │        │  ├─ Task=2(SplitRoot)#46 pid=2630 uid=1000
+ │  │  │        │  │  ├─ Task=3(main)#47 pid=2630 uid=1000
+ │  │  │        │  │  │  └─ Dim layer#51 pid=2954 uid=10336
+ │  │  │        │  │  └─ Task=4(side)#48 pid=2630 uid=1000
+ │  │  │        │  │     └─ Dim layer#52 pid=2954 uid=10336
+ │  │  │        │  ├─ Task=98#217 pid=2630 uid=1000
+ │  │  │        │  │  └─ ActivityRecord{201956188 u0 com.andr[...].google.android.apps.chrome.Main#218 pid=2630 uid=1000
+ │  │  │        │  │     ├─ b5b65cf ActivityRecordInputSink com.[...]ome.browser.ChromeTabbedActivity#222 pid=2630 uid=1000
+ │  │  │        │  │     └─ 44da314 com.android.chrome/com.google.android.apps.chrome.Main#227 pid=2630 uid=1000
+ │  │  │        │  ├─ Task=95#592 pid=2630 uid=1000
+ │  │  │        │  │  └─ ActivityRecord{22934549 u0 ru.zdevs.zarchiver/.ZArchiver#593 pid=2630 uid=1000
+ │  │  │        │  │     ├─ ec539cc ActivityRecordInputSink ru.zdevs.zarchiver/.ZArchiver#597 pid=2630 uid=1000
+ │  │  │        │  │     └─ bc44997 ru.zdevs.zarchiver/ru.zdevs.zarchiver.ZArchiver#602 pid=2630 uid=1000
+=== 2. SF STRINGS OFFSETS ===
+grep: unrecognized option: b
+BusyBox v1.28.1 (2018-02-15 14:34:02 CET) multi-call binary.
+
+Usage: grep [-HhnlLoqvsriwFE] [-m N] [-A/B/C N] PATTERN/-e PATTERN.../-f FILE [FILE]...
+
+Search for PATTERN in FILEs (or stdin)
+
+	-H	Add 'filename:' prefix
+	-h	Do not add 'filename:' prefix
+	-n	Add 'line_no:' prefix
+	-l	Show only names of files that match
+	-L	Show only names of files that don't match
+	-c	Show only count of matching lines
+	-o	Show only the matching part of line
+	-q	Quiet. Return 0 if PATTERN is found, 1 otherwise
+	-v	Select non-matching lines
+	-s	Suppress open and read errors
+	-r	Recurse
+	-i	Ignore case
+	-w	Match whole words only
+	-x	Match whole lines only
+	-F	PATTERN is a literal (not regexp)
+	-E	PATTERN is an extended regexp
+	-m N	Match up to N times per file
+	-A N	Print N lines of trailing context
+	-B N	Print N lines of leading context
+	-C N	Same as '-A N -B N'
+	-e PTRN	Pattern to match
+	-f FILE	Read pattern from file
+=== 3. SF ARM64 XREFS ===
+  File "<stdin>", line 44
+    words = [f"{struct.unpack_from(\"<I\", b, p)[0]:08x}" for p in range(s0, e0, 4)]
+                                    ^
+SyntaxError: unexpected character after line continuation character
