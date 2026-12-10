@@ -78,20 +78,20 @@ jobs:
           ndk-version: r27c
           add-to-path: true
 
-      - name: Build TucanaUdfpsOverlay.apk and package /system patch
+      - name: Build TucanaUdfpsOverlay.apk, sf_fod_patcher, and Magisk module
         env:
           NDK_ROOT: ${{ steps.setup-ndk.outputs.ndk-path }}
         run: |
-          bash tucana-system-fod/build_overlay.sh dist-system
           NDK_BIN="${NDK_ROOT}/toolchains/llvm/prebuilt/linux-x86_64/bin"
-          "${NDK_BIN}/aarch64-linux-android34-clang++" -std=c++20 -Wall -Wextra -Werror -O2 -static-libstdc++ -Wl,-z,max-page-size=16384 -Itucana-system-fod/tools tucana-system-fod/tools/sf_fod_inspect.cpp -o dist-system/sf_fod_inspect
-          "${NDK_BIN}/llvm-strip" --strip-unneeded dist-system/sf_fod_inspect
-          chmod +x dist-system/sf_fod_inspect
-          find dist-system -maxdepth 5 -ls
+          mkdir -p dist-build
+          "${NDK_BIN}/aarch64-linux-android34-clang++" -std=c++20 -Wall -Wextra -Werror -O2 -static-libstdc++ -Wl,-z,max-page-size=16384 -Itucana-system-fod/tools tucana-system-fod/tools/sf_fod_patcher.cpp -o dist-build/sf_fod_patcher
+          "${NDK_BIN}/llvm-strip" --strip-unneeded dist-build/sf_fod_patcher
+          SF_PATCHER_BIN="$(pwd)/dist-build/sf_fod_patcher" bash tucana-system-fod/build_overlay.sh dist-system
+          find dist-system/magisk-module -maxdepth 6 -ls
 
-      - name: Upload /system-only FOD patch artifact
+      - name: Upload direct Magisk module ZIP artifact
         uses: actions/upload-artifact@v4
         with:
-          name: tucana-system-fod-patch
-          path: dist-system/
+          name: tucana-system-fod-magisk
+          path: dist-system/magisk-module/
           retention-days: 30

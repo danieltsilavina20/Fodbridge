@@ -69,12 +69,18 @@ cp "${SCRIPT_DIR}/system_ext/etc/selinux/tucana_fod_append.cil" \
 cp "${SCRIPT_DIR}/install_system_only.sh" "${OUT_DIR}/install_system_only.sh"
 chmod +x "${OUT_DIR}/install_system_only.sh"
 
-# Package du module Magisk (100% overlay /system, reversible sans risque)
-MAGISK_STAGE="${WORK_DIR}/magisk_stage"
+# Stage du module Magisk propre (pret a zipper sans fichiers inutiles)
+MAGISK_STAGE="${OUT_DIR}/magisk-module"
+rm -rf "${MAGISK_STAGE}"
 mkdir -p "${MAGISK_STAGE}/system/product/overlay"
 cp -r "${SCRIPT_DIR}/magisk/." "${MAGISK_STAGE}/"
 cp "${OUT_DIR}/system/product/overlay/TucanaUdfpsOverlay.apk" \
    "${MAGISK_STAGE}/system/product/overlay/TucanaUdfpsOverlay.apk"
+if [[ -n "${SF_PATCHER_BIN:-}" && -f "${SF_PATCHER_BIN}" ]]; then
+  mkdir -p "${MAGISK_STAGE}/bin"
+  cp "${SF_PATCHER_BIN}" "${MAGISK_STAGE}/bin/sf_fod_patcher"
+  chmod +x "${MAGISK_STAGE}/bin/sf_fod_patcher"
+fi
 chmod +x "${MAGISK_STAGE}/post-fs-data.sh" "${MAGISK_STAGE}/META-INF/com/google/android/update-binary"
 
 MAGISK_ZIP="$(cd "${OUT_DIR}" && pwd)/tucana-system-fod-magisk.zip"
@@ -89,5 +95,5 @@ with zipfile.ZipFile(out_zip, "w", zipfile.ZIP_DEFLATED) as zf:
             zf.write(full, rel)
 PY
 
-echo "Package /system genere dans: ${OUT_DIR}"
+echo "Module Magisk pret dans: ${MAGISK_STAGE} et ${MAGISK_ZIP}"
 ls -lh "${OUT_DIR}/system/product/overlay/TucanaUdfpsOverlay.apk" "${MAGISK_ZIP}"
