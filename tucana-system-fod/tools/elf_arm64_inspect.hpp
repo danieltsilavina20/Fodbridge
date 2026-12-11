@@ -65,6 +65,43 @@ inline int64_t SignExtend(uint64_t val, int bits) {
   return static_cast<int64_t>((val ^ m) - m);
 }
 
+inline bool DecodeBitmaskImm32(uint32_t ins, uint32_t& out_imm) {
+  uint32_t sf = (ins >> 31) & 1U;
+  uint32_t n = (ins >> 22) & 1U;
+  if (sf != 0 || n != 0) return false;
+  uint32_t immr = (ins >> 16) & 0x3FU;
+  uint32_t imms = (ins >> 10) & 0x3FU;
+
+  // Compute element size esize from highest 0 in (~imms & 0x3f)
+  uint32_t not_imms = (~imms) & 0x3FU;
+  uint32_t len = 0;
+  for (int bit = 5; bit >= 1; --bit) {
+    if ((not_imms >> bit) & 1U) {
+      len = static_cast<uint32_t>(bit);
+      break;
+    }
+  }
+  if (len == 0) return false;
+  uint32_t esize = 1U << len;
+  uint32_t levels = esize - 1U;
+  uint32_t s = imms & levels;
+  uint32_t r = immr & levels;
+  if (s == levels) return false;
+
+  uint32_t welem = (s + 1U >= 32U) ? 0xFFFFFFFFU : ((1U << (s + 1U)) - 1U);
+  if (r > 0) {
+    uint32_t emask = (esize >= 32U) ? 0xFFFFFFFFU : ((1U << esize) - 1U);
+    welem &= emask;
+    welem = ((welem >> r) | (welem << (esize - r))) & emask;
+  }
+  uint32_t res = 0;
+  for (uint32_t shift = 0; shift < 32U; shift += esize) {
+    res |= (welem << shift);
+  }
+  out_imm = res;
+  return true;
+}
+
 inline bool ParseElf64(const std::vector<uint8_t>& buf,
                        std::vector<Segment>& segments,
                        std::vector<Section>& sections) {
@@ -804,6 +841,22 @@ inline std::string DescribeInsn(const std::vector<uint8_t>& buf,
     } else {
       oss << "  ADDS " << (sf ? "X" : "W") << std::dec << rd << ", " << (sf ? "X" : "W") << rn
           << ", #0x" << std::hex << imm12;
+    }
+  } else if ((ins & 0x1F800000U) == 0x12000000U) {
+    uint32_t opc = (ins >> 29) & 3U;
+    uint32_t imm = 0;
+    if (DecodeBitmaskImm32(ins, imm)) {
+      uint32_t rn = (ins >> 5) & 0x1FU;
+      uint32_t rd = ins & 0x1FU;
+      if (opc == 3U && rd == 31U) {
+        oss << "  TST W" << std::dec << rn << ", #0x" << std::hex << imm;
+      } else if (opc == 1U && rn == 31U) {
+        oss << "  MOV W" << std::dec << rd << ", #0x" << std::hex << imm;
+      } else {
+        static const char* kLogOps[4] = {"AND", "ORR", "EOR", "ANDS"};
+        oss << "  " << kLogOps[opc] << " W" << std::dec << rd << ", W" << rn
+            << ", #0x" << std::hex << imm;
+      }
     }
   } else if ((ins & 0xFC000000U) == 0x94000000U) {
     int64_t imm26 = SignExtend(ins & 0x3FFFFFFU, 26);

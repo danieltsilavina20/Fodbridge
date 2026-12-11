@@ -157,6 +157,12 @@ static void TestInspectorBasics() {
 
   std::string d_csel = sf_inspect::DescribeInsn(elf, segs, plt, 0x5392a0, 0x1a880321U, 0);
   assert(d_csel.find("CSEL W1, W25, W8, EQ") != std::string::npos);
+
+  std::string d_and = sf_inspect::DescribeInsn(elf, segs, plt, 0x50e54, 0x12027821U, 0);
+  assert(d_and.find("AND W1, W1, #0xdfffffff") != std::string::npos);
+
+  std::string d_orr = sf_inspect::DescribeInsn(elf, segs, plt, 0x50e64, 0x321a0108U, 0);
+  assert(d_orr.find("ORR W8, W8, #0x40") != std::string::npos);
 }
 
 static void TestBlastTruncationWithLeadingSpace() {
@@ -213,9 +219,6 @@ static void TestStubReplacementForUdfpsExtension() {
 
 static void TestVendorHwcInspectionAndZOrderAlignment() {
   // 1) Vendor HWC with SetLayerZOrder calling callee checking 0x41000031 & 0x41000032
-  //    fn at 0x400: BL 0x10600 (delta = +0x200 = +0x80 insns -> 0x94000080), RET
-  //    callee at 0x600: MOVZ W8, #0x31 ; MOVK W8, #0x4100,LSL#16 ;
-  //                     MOVZ W9, #0x32 ; MOVK W9, #0x4100,LSL#16 ; RET
   auto hwc = MakeVendorHwcElf64(
       "_ZN3sdm10HWCDisplay14SetLayerZOrderEmj",
       {0x94000080U, 0xD65F03C0U},
@@ -224,6 +227,7 @@ static void TestVendorHwcInspectionAndZOrderAlignment() {
   std::ostringstream v_log;
   auto vinfo = sf_patcher::InspectVendorBuffer(hwc, "hwcomposer.qcom.so", v_log, true);
   assert(vinfo.inspected);
+  assert(!vinfo.requires_bit29_flag);
   assert(vinfo.set_layer_zorder_4100_consts.size() == 2);
   assert(vinfo.recommended_pressed_zorder == 0x41000032U);
   assert(v_log.str().find("VENDOR_CALLEE") != std::string::npos);
@@ -231,61 +235,82 @@ static void TestVendorHwcInspectionAndZOrderAlignment() {
   // 2) Vendor HWC expecting 0x20000031 via ADD after MOVK
   auto hwc2 = MakeVendorHwcElf64(
       "_ZN3sdm8HWCLayer14SetLayerZOrderEj",
-      {0x528000A8U, 0x72A40008U, 0x1100B108U, 0xD65F03C0U});  // 0x20000005 + 0x2c = 0x20000031
+      {0x528000A8U, 0x72A40008U, 0x1100B108U, 0xD65F03C0U});
   std::ostringstream v_log2;
   auto vinfo2 = sf_patcher::InspectVendorBuffer(hwc2, "hwcomposer2", v_log2, false);
   assert(vinfo2.recommended_pressed_zorder == 0x20000031U);
+
+  // 2b) Exact Xiaomi tucana HWCLayer::SetLayerZOrderEj checking bit 29 (TBZ W1, #29 + AND #0xdfffffff)
+  auto hwc_tucana = MakeVendorHwcElf64(
+      "_ZN3sdm8HWCLayer14SetLayerZOrderEj",
+      {0xB9400808U, 0x6B01011FU, 0x54000120U, 0x36E80081U,
+       0x52800028U, 0x12027821U, 0x39020808U, 0xD65F03C0U});
+  std::ostringstream v_log3;
+  auto vinfo_tucana = sf_patcher::InspectVendorBuffer(hwc_tucana, "hwc_tucana", v_log3, false);
+  assert(vinfo_tucana.requires_bit29_flag);
+  assert(vinfo_tucana.recommended_zorder_mask == 0x20000000U);
+  assert(vinfo_tucana.recommended_pressed_zorder == 0x61000033U);
 
   // 3) Lunaris SurfaceFlinger pattern: already truncated string, W22 = 0x41000005, ADD W8, W22, #0x2e (0x41000033)
   auto sf = MakeMinimalElf64();
   const char* s = " SurfaceView[UdfpsControllerOverlay]";
   std::memcpy(sf.data() + 0x1200, s, std::strlen(s) + 1);
-  // 0x400: MOVZ W22, #5       (0x528000b6)
-  // 0x404: MOVK W22, #0x4100  (0x72a82016)
-  // 0x410: ADRP X1, 0x11000   (0xb0000001)
-  // 0x414: ADD  X1, X1, #0x200 (0x91080021)
-  // 0x418: NOP (simulating BL strstr)
-  // 0x41C: ADD  W8, W22, #0x2e (0x1100bac8)
-  // 0x420: CMP  X0, #0         (0xf100001f)
-  // 0x424: CSEL W1, W25, W8, EQ (0x1a880321)
-  WriteU32(sf, 0x400, 0x528000B6U);
-  WriteU32(sf, 0x404, 0x72A82016U);
+  WriteU32(sf, 0x400, 0x528000B6U);  // MOVZ W22, #5
+  WriteU32(sf, 0x404, 0x72A82016U);  // MOVK W22, #0x4100, LSL #16
   WriteU32(sf, 0x410, 0xB0000001U);
   WriteU32(sf, 0x414, 0x91080021U);
   WriteU32(sf, 0x418, 0xD503201FU);
-  WriteU32(sf, 0x41C, 0x1100BAC8U);
+  WriteU32(sf, 0x41C, 0x1100BAC8U);  // ADD W8, W22, #0x2e
   WriteU32(sf, 0x420, 0xF100001FU);
-  WriteU32(sf, 0x424, 0x1A880321U);
+  WriteU32(sf, 0x424, 0x1A880321U);  // CSEL W1, W25, W8, EQ
 
-  // 3a) When HWC already matches 0x41000033 -> kNoMatch (no unnecessary patch)
+  // 3a) When HWC already matches 0x41000033 & no bit29 -> kAlreadyApplied
   {
     auto sf_copy = sf;
     std::ostringstream log;
-    auto st = sf_patcher::PatchSurfaceFlingerBuffer(sf_copy, log, 0x41000033U);
-    assert(st == sf_patcher::PatchStatus::kNoMatch);
-    assert(log.str().find("patched_zorders=0") != std::string::npos);
+    auto st = sf_patcher::PatchSurfaceFlingerBuffer(sf_copy, log, 0x41000033U, 0);
+    assert(st == sf_patcher::PatchStatus::kAlreadyApplied);
+    assert(log.str().find("already_applied=1") != std::string::npos);
   }
 
   // 3b) When HWC expects 0x41000032 -> ADD W8, W22, #0x2d (0x1100b6c8)
   {
     auto sf_copy = sf;
     std::ostringstream log;
-    auto st = sf_patcher::PatchSurfaceFlingerBuffer(sf_copy, log, vinfo.recommended_pressed_zorder);
+    auto st = sf_patcher::PatchSurfaceFlingerBuffer(sf_copy, log, vinfo.recommended_pressed_zorder, 0);
     assert(st == sf_patcher::PatchStatus::kPatched);
     assert(sf_inspect::ReadU32(sf_copy, 0x41C) == 0x1100B6C8U);
     assert(log.str().find("PATCH_ZORDER") != std::string::npos);
-    assert(log.str().find("patched_zorders=1") != std::string::npos);
   }
 
-  // 3c) When HWC expects 0x20000031 -> rewrites MOVZ/MOVK + ADD #0
+  // 3c) When HWC expects tucana bit29 (0x61000033) -> surgical MOVK W22, #0x6100 (0x72ac2016), ADD & MOVZ preserved!
   {
     auto sf_copy = sf;
     std::ostringstream log;
-    auto st = sf_patcher::PatchSurfaceFlingerBuffer(sf_copy, log, vinfo2.recommended_pressed_zorder);
+    auto st = sf_patcher::PatchSurfaceFlingerBuffer(
+        sf_copy, log, vinfo_tucana.recommended_pressed_zorder, vinfo_tucana.recommended_zorder_mask);
     assert(st == sf_patcher::PatchStatus::kPatched);
-    assert(sf_inspect::ReadU32(sf_copy, 0x400) == (0x52800016U | (0x31U << 5)));
-    assert(sf_inspect::ReadU32(sf_copy, 0x404) == (0x72A00016U | (0x2000U << 5)));
-    assert(sf_inspect::ReadU32(sf_copy, 0x41C) == 0x110002C8U);  // ADD W8, W22, #0
+    assert(sf_inspect::ReadU32(sf_copy, 0x400) == 0x528000B6U);
+    assert(sf_inspect::ReadU32(sf_copy, 0x404) == 0x72AC2016U);
+    assert(sf_inspect::ReadU32(sf_copy, 0x41C) == 0x1100BAC8U);
+    assert(log.str().find("PATCH_ZORDER") != std::string::npos);
+
+    // Re-running on already-patched binary returns kAlreadyApplied
+    std::ostringstream log_rerun;
+    auto st2 = sf_patcher::PatchSurfaceFlingerBuffer(
+        sf_copy, log_rerun, vinfo_tucana.recommended_pressed_zorder,
+        vinfo_tucana.recommended_zorder_mask);
+    assert(st2 == sf_patcher::PatchStatus::kAlreadyApplied);
+  }
+
+  // 3d) When HWC expects 0x20000031 -> updates MOVK #0x2000 + ADD #0x2c
+  {
+    auto sf_copy = sf;
+    std::ostringstream log;
+    auto st = sf_patcher::PatchSurfaceFlingerBuffer(sf_copy, log, vinfo2.recommended_pressed_zorder, 0);
+    assert(st == sf_patcher::PatchStatus::kPatched);
+    assert(sf_inspect::ReadU32(sf_copy, 0x404) == 0x72A40016U);
+    assert(sf_inspect::ReadU32(sf_copy, 0x41C) == 0x1100B2C8U);  // 0x20000005 + 0x2c = 0x20000031
   }
 }
 

@@ -1,4 +1,4 @@
-ui_print "- Installation Tucana System-Only FOD Fix (v1.3)"
+ui_print "- Installation Tucana System-Only FOD Fix (v1.4)"
 
 PATCHER="$MODPATH/bin/sf_fod_patcher"
 LOG_FILE="/sdcard/tucana_fod_install.log"
@@ -24,9 +24,12 @@ patch_target() {
   mkdir -p "$(dirname "$DST")"
   "$PATCHER" $HWC_FLAG "$SRC" "$DST" >> "$LOG_FILE" 2>&1
   RC=$?
-  if [ "$RC" -eq 0 ] && [ -f "$DST" ]; then
+  if [ "$RC" -eq 11 ]; then
+    cp -f "$SRC" "$DST"
+  fi
+  if { [ "$RC" -eq 0 ] || [ "$RC" -eq 11 ]; } && [ -f "$DST" ]; then
     PATCHED_COUNT=$((PATCHED_COUNT + 1))
-    ui_print "- Patche: $SRC"
+    ui_print "- Patche ($RC): $SRC"
     if [ "$KIND" = "bin" ]; then
       PATCHED_BINS="$PATCHED_BINS $REL"
     else

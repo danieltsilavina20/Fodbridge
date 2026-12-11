@@ -41,6 +41,7 @@ int main(int argc, char** argv) {
 
   std::string hwc_path;
   uint32_t desired_zorder = 0;
+  uint32_t required_mask = 0;
   std::vector<std::string> positional;
 
   for (int i = 1; i < argc; ++i) {
@@ -65,6 +66,7 @@ int main(int argc, char** argv) {
     if (ReadFile(hwc_path, hbuf)) {
       auto vinfo = sf_patcher::InspectVendorBuffer(hbuf, hwc_path, std::cout, false);
       desired_zorder = vinfo.recommended_pressed_zorder;
+      required_mask = vinfo.recommended_zorder_mask;
     }
   }
 
@@ -76,7 +78,7 @@ int main(int argc, char** argv) {
 
   std::cout << "=== ANALYSE " << positional[0] << " ===\n";
   sf_patcher::PatchStatus status =
-      sf_patcher::PatchSurfaceFlingerBuffer(buf, std::cout, desired_zorder);
+      sf_patcher::PatchSurfaceFlingerBuffer(buf, std::cout, desired_zorder, required_mask);
   if (status != sf_patcher::PatchStatus::kPatched) {
     return static_cast<int>(status);
   }

@@ -16,14 +16,17 @@ namespace sf_patcher {
 
 enum class PatchStatus {
   kPatched = 0,
+  kAlreadyApplied = 11,
   kNoMatch = 10,
   kError = 1,
 };
 
 struct VendorZOrderInfo {
   bool inspected = false;
+  bool requires_bit29_flag = false;
   std::vector<uint32_t> set_layer_zorder_4100_consts;
   std::vector<uint32_t> set_layer_zorder_2000_consts;
+  uint32_t recommended_zorder_mask = 0;
   uint32_t recommended_pressed_zorder = 0;
   std::string source_symbol;
 };
@@ -108,7 +111,7 @@ inline uint64_t ComputeFuncEndOff(const std::vector<uint8_t>& buf,
         max_branch_off = toff;
       }
     }
-    if (ins == 0xD65F03C0U && off >= max_branch_off) {  // RET past known branches
+    if (ins == 0xD65F03C0U && off >= max_branch_off) {
       return off + 4;
     }
   }
@@ -163,6 +166,30 @@ inline VendorZOrderInfo InspectVendorBuffer(const std::vector<uint8_t>& buf,
             << "=0x" << std::hex << c.value << std::dec << "\n";
       }
     }
+
+    if (is_zorder_fn) {
+      uint64_t end = (e_off <= buf.size()) ? e_off : buf.size();
+      for (uint64_t p = s_off; p + 4 <= end; p += 4) {
+        uint32_t ins = sf_inspect::ReadU32(buf, static_cast<size_t>(p));
+        // Detect bit 29 (0x20000000) check: TBZ/TBNZ W*, #29 or AND/TST #0x20000000/#0xDFFFFFFF
+        bool is_tbz29 = ((ins & 0xFFF80000U) == 0x36E80000U) ||
+                        ((ins & 0xFFF80000U) == 0x37E80000U);
+        bool is_bit29_mask = false;
+        if ((ins & 0x1F800000U) == 0x12000000U) {
+          uint32_t imm = 0;
+          if (sf_inspect::DecodeBitmaskImm32(ins, imm) &&
+              (imm == 0x20000000U || imm == 0xDFFFFFFFU)) {
+            is_bit29_mask = true;
+          }
+        }
+        if (is_tbz29 || is_bit29_mask) {
+          info.requires_bit29_flag = true;
+          info.recommended_zorder_mask = 0x20000000U;
+          if (info.source_symbol.empty()) info.source_symbol = sym_name;
+        }
+      }
+    }
+
     if (verbose_dump) {
       DumpDisasmRange(log, buf, segments, plt_map, s_off, e_off);
     }
@@ -177,7 +204,6 @@ inline VendorZOrderInfo InspectVendorBuffer(const std::vector<uint8_t>& buf,
     }
     analyze_range(sym.name, sym.file_off, end_off, true);
 
-    // Follow 1-level local BL callees from SetLayerZOrder (e.g. HWCLayer::SetLayerZOrder / IsFod)
     int local_callees = 0;
     for (uint64_t p = sym.file_off; p + 4 <= end_off && local_callees < 6; p += 4) {
       uint32_t ins = sf_inspect::ReadU32(buf, static_cast<size_t>(p));
@@ -260,10 +286,10 @@ inline VendorZOrderInfo InspectVendorBuffer(const std::vector<uint8_t>& buf,
   info.set_layer_zorder_4100_consts.assign(found_4100.begin(), found_4100.end());
   info.set_layer_zorder_2000_consts.assign(found_2000.begin(), found_2000.end());
 
-  // Determine recommended pressed FOD Z-order constant from SetLayerZOrder
   if (!found_4100.empty()) {
+    uint32_t base_z = 0;
     if (found_4100.count(0x41000033U)) {
-      info.recommended_pressed_zorder = 0x41000033U;
+      base_z = 0x41000033U;
     } else {
       uint32_t best_3x = 0;
       uint32_t best_nonzero = 0;
@@ -271,8 +297,16 @@ inline VendorZOrderInfo InspectVendorBuffer(const std::vector<uint8_t>& buf,
         if (c >= 0x41000030U && c <= 0x4100003FU && c > best_3x) best_3x = c;
         if (c > 0x41000000U && c <= 0x410000FFU && c > best_nonzero) best_nonzero = c;
       }
-      info.recommended_pressed_zorder = best_3x ? best_3x : best_nonzero;
+      base_z = best_3x ? best_3x : best_nonzero;
     }
+    if (base_z != 0 && info.requires_bit29_flag) {
+      base_z |= 0x20000000U;
+    }
+    info.recommended_pressed_zorder = base_z;
+  } else if (info.requires_bit29_flag) {
+    // HWCLayer::SetLayerZOrder checks bit 29 (0x20000000) and strips it:
+    // passing 0x61000033 (= 0x41000033 | 0x20000000) triggers fod flag AND keeps Z=0x41000033 above Dim layer
+    info.recommended_pressed_zorder = 0x61000033U;
   } else if (!found_2000.empty()) {
     uint32_t best_2x = 0;
     for (uint32_t c : found_2000) {
@@ -291,7 +325,9 @@ inline VendorZOrderInfo InspectVendorBuffer(const std::vector<uint8_t>& buf,
     if (i) log << ",";
     log << "0x" << std::hex << info.set_layer_zorder_2000_consts[i];
   }
-  log << "] recommended=0x" << std::hex << info.recommended_pressed_zorder
+  log << "] bit29=" << (info.requires_bit29_flag ? 1 : 0)
+      << " mask=0x" << std::hex << info.recommended_zorder_mask
+      << " recommended=0x" << info.recommended_pressed_zorder
       << std::dec << "\n";
 
   return info;
@@ -313,7 +349,8 @@ inline bool UsesW0ShortlyAfter(const std::vector<uint8_t>& buf, uint64_t bl_off,
 
 inline PatchStatus PatchSurfaceFlingerBuffer(std::vector<uint8_t>& buf,
                                              std::ostream& log,
-                                             uint32_t desired_pressed_zorder = 0) {
+                                             uint32_t desired_pressed_zorder = 0,
+                                             uint32_t required_zorder_mask = 0) {
   std::vector<sf_inspect::Segment> segments;
   std::vector<sf_inspect::Section> sections;
   if (!sf_inspect::ParseElf64(buf, segments, sections)) {
@@ -371,6 +408,8 @@ inline PatchStatus PatchSurfaceFlingerBuffer(std::vector<uint8_t>& buf,
   int patched_zorders = 0;
   bool saw_cmp_len = false;
   bool has_4100_const = false;
+  bool already_has_truncated_sv = false;
+  bool already_zorder_aligned = false;
   int dumped_4100 = 0;
 
   for (const auto& xr : xrefs) {
@@ -396,6 +435,8 @@ inline PatchStatus PatchSurfaceFlingerBuffer(std::vector<uint8_t>& buf,
             << " '(' -> '\\0' (old_len=" << std::dec << old_len
             << " -> new_len=" << new_len << ")\n";
       }
+    } else if (enc.text.find("SurfaceView[UdfpsControllerOverlay]") != std::string::npos) {
+      already_has_truncated_sv = true;
     }
   }
 
@@ -437,7 +478,7 @@ inline PatchStatus PatchSurfaceFlingerBuffer(std::vector<uint8_t>& buf,
     }
 
     // Strategy 3: Align SurfaceView[UdfpsControllerOverlay] FOD Z-order with vendor hwcomposer.qcom.so
-    if (!is_4100 && desired_pressed_zorder != 0 &&
+    if (!is_4100 && (desired_pressed_zorder != 0 || required_zorder_mask != 0) &&
         xr.detail.find("SurfaceView[UdfpsControllerOverlay]") != std::string::npos) {
       uint64_t win_s = (xr.file_off >= 96) ? (xr.file_off - 96) : 0;
       uint64_t win_e = xr.file_off + 64;
@@ -469,25 +510,29 @@ inline PatchStatus PatchSurfaceFlingerBuffer(std::vector<uint8_t>& buf,
             val[rd] = (val[rd] & ~mask) | (imm16 << (hw * 16U));
             movk_off[rd] = p;
 
-            // Pattern B: direct MOVZ + MOVK 0x4100003x near SurfaceView xref
-            if (p + 16 >= xr.file_off &&
-                (val[rd] >= 0x41000030U && val[rd] <= 0x4100003FU) &&
-                val[rd] != desired_pressed_zorder &&
-                movz_off[rd] != 0) {
+            bool is_direct_tag =
+                (val[rd] >= 0x41000030U && val[rd] <= 0x4100003FU) ||
+                (val[rd] >= 0x61000030U && val[rd] <= 0x6100003FU) ||
+                (val[rd] >= 0x20000001U && val[rd] <= 0x200000FFU);
+            if (p + 16 >= xr.file_off && is_direct_tag && movz_off[rd] != 0) {
               uint32_t cur_z = val[rd];
-              uint32_t mz_ins = sf_inspect::ReadU32(buf, static_cast<size_t>(movz_off[rd]));
-              uint32_t mk_ins = ins;
-              uint32_t new_mz = (mz_ins & ~(0xFFFFU << 5)) |
-                                ((desired_pressed_zorder & 0xFFFFU) << 5);
-              uint32_t new_mk = (mk_ins & ~(0xFFFFU << 5)) |
-                                (((desired_pressed_zorder >> 16) & 0xFFFFU) << 5);
-              std::memcpy(buf.data() + movz_off[rd], &new_mz, sizeof(new_mz));
-              std::memcpy(buf.data() + p, &new_mk, sizeof(new_mk));
-              ++patched_zorders;
-              log << "PATCH_ZORDER off=0x" << std::hex << movz_off[rd]
-                  << " (MOVZ+MOVK) 0x" << cur_z << " -> 0x" << desired_pressed_zorder
-                  << std::dec << "\n";
-              break;
+              uint32_t target_z = desired_pressed_zorder
+                                      ? (desired_pressed_zorder | required_zorder_mask)
+                                      : (cur_z | required_zorder_mask);
+              if (cur_z == target_z) {
+                already_zorder_aligned = true;
+              } else {
+                uint32_t mz_ins = sf_inspect::ReadU32(buf, static_cast<size_t>(movz_off[rd]));
+                uint32_t mk_ins = ins;
+                uint32_t new_mz = (mz_ins & ~(0xFFFFU << 5)) | ((target_z & 0xFFFFU) << 5);
+                uint32_t new_mk = (mk_ins & ~(0xFFFFU << 5)) | (((target_z >> 16) & 0xFFFFU) << 5);
+                std::memcpy(buf.data() + movz_off[rd], &new_mz, sizeof(new_mz));
+                std::memcpy(buf.data() + p, &new_mk, sizeof(new_mk));
+                ++patched_zorders;
+                log << "PATCH_ZORDER off=0x" << std::hex << movz_off[rd]
+                    << " (MOVZ+MOVK) 0x" << cur_z << " -> 0x" << target_z << std::dec << "\n";
+                break;
+              }
             }
           }
         } else if ((ins & 0xFFC00000U) == 0x11000000U && p >= xr.file_off) {
@@ -498,27 +543,46 @@ inline PatchStatus PatchSurfaceFlingerBuffer(std::vector<uint8_t>& buf,
             uint32_t base_val = val[rn];
             uint32_t cur_z = base_val + imm12;
             bool is_fod_tag = (cur_z >= 0x41000030U && cur_z <= 0x4100003FU) ||
+                              (cur_z >= 0x61000030U && cur_z <= 0x6100003FU) ||
                               (cur_z >= 0x20000001U && cur_z <= 0x200000FFU);
-            if (is_fod_tag && cur_z != desired_pressed_zorder) {
-              if ((desired_pressed_zorder & 0xFFFF0000U) == (base_val & 0xFFFF0000U) &&
-                  desired_pressed_zorder >= base_val &&
-                  (desired_pressed_zorder - base_val) <= 0xFFFU) {
-                uint32_t new_imm = desired_pressed_zorder - base_val;
+            if (is_fod_tag) {
+              uint32_t target_z = desired_pressed_zorder
+                                      ? (desired_pressed_zorder | required_zorder_mask)
+                                      : (cur_z | required_zorder_mask);
+              if (cur_z == target_z) {
+                already_zorder_aligned = true;
+              } else if ((target_z & 0xFFFF0000U) == (base_val & 0xFFFF0000U) &&
+                         target_z >= base_val && (target_z - base_val) <= 0xFFFU) {
+                uint32_t new_imm = target_z - base_val;
                 uint32_t patched = (ins & ~(0xFFFU << 10)) | (new_imm << 10);
                 std::memcpy(buf.data() + p, &patched, sizeof(patched));
                 ++patched_zorders;
                 log << "PATCH_ZORDER off=0x" << std::hex << p
                     << " (ADD W" << std::dec << (ins & 0x1FU) << ", W" << rn
-                    << ") 0x" << std::hex << cur_z << " -> 0x" << desired_pressed_zorder
-                    << std::dec << "\n";
+                    << ") 0x" << std::hex << cur_z << " -> 0x" << target_z << std::dec << "\n";
                 break;
               } else if (movz_off[rn] != 0 && movz_off[rn] + 64 >= xr.file_off) {
+                uint32_t cand_base = (target_z & 0xFFFF0000U) | (base_val & 0xFFFFU);
+                if (target_z >= cand_base && (target_z - cand_base) <= 0xFFFU) {
+                  // Surgical: only update MOVK upper 16 bits (+ ADD imm12 if low bits changed)
+                  uint32_t mk_ins = sf_inspect::ReadU32(buf, static_cast<size_t>(movk_off[rn]));
+                  uint32_t new_mk = (mk_ins & ~(0xFFFFU << 5)) |
+                                    (((target_z >> 16) & 0xFFFFU) << 5);
+                  std::memcpy(buf.data() + movk_off[rn], &new_mk, sizeof(new_mk));
+                  uint32_t new_imm = target_z - cand_base;
+                  if (new_imm != imm12) {
+                    uint32_t new_add = (ins & ~(0xFFFU << 10)) | (new_imm << 10);
+                    std::memcpy(buf.data() + p, &new_add, sizeof(new_add));
+                  }
+                  ++patched_zorders;
+                  log << "PATCH_ZORDER off=0x" << std::hex << movk_off[rn]
+                      << " (MOVK+ADD) 0x" << cur_z << " -> 0x" << target_z << std::dec << "\n";
+                  break;
+                }
                 uint32_t mz_ins = sf_inspect::ReadU32(buf, static_cast<size_t>(movz_off[rn]));
                 uint32_t mk_ins = sf_inspect::ReadU32(buf, static_cast<size_t>(movk_off[rn]));
-                uint32_t new_mz = (mz_ins & ~(0xFFFFU << 5)) |
-                                  ((desired_pressed_zorder & 0xFFFFU) << 5);
-                uint32_t new_mk = (mk_ins & ~(0xFFFFU << 5)) |
-                                  (((desired_pressed_zorder >> 16) & 0xFFFFU) << 5);
+                uint32_t new_mz = (mz_ins & ~(0xFFFFU << 5)) | ((target_z & 0xFFFFU) << 5);
+                uint32_t new_mk = (mk_ins & ~(0xFFFFU << 5)) | (((target_z >> 16) & 0xFFFFU) << 5);
                 uint32_t new_add = (ins & ~(0xFFFU << 10));
                 std::memcpy(buf.data() + movz_off[rn], &new_mz, sizeof(new_mz));
                 std::memcpy(buf.data() + movk_off[rn], &new_mk, sizeof(new_mk));
@@ -526,7 +590,7 @@ inline PatchStatus PatchSurfaceFlingerBuffer(std::vector<uint8_t>& buf,
                 ++patched_zorders;
                 log << "PATCH_ZORDER off=0x" << std::hex << movz_off[rn]
                     << "..0x" << p << " (MOVZ+MOVK+ADD) 0x" << cur_z
-                    << " -> 0x" << desired_pressed_zorder << std::dec << "\n";
+                    << " -> 0x" << target_z << std::dec << "\n";
                 break;
               }
             }
@@ -550,8 +614,10 @@ inline PatchStatus PatchSurfaceFlingerBuffer(std::vector<uint8_t>& buf,
          xr.detail.find("SurfaceView[UdfpsControllerOverlay]") != std::string::npos ||
          xr.detail.find("UdfpsControllerOverlay") != std::string::npos)) {
       bool is_dim = (xr.detail.find("Dim Layer for UDFPS") != std::string::npos);
-      uint32_t fallback_z = is_dim ? 0x41000031U
-                                   : (desired_pressed_zorder ? desired_pressed_zorder : 0x41000033U);
+      uint32_t fallback_z = is_dim
+                                ? 0x41000031U
+                                : ((desired_pressed_zorder ? desired_pressed_zorder : 0x41000033U) |
+                                   required_zorder_mask);
       uint32_t z_lo = fallback_z & 0xFFFFU;
       uint32_t z_hi = (fallback_z >> 16) & 0xFFFFU;
       uint64_t scan_e = xr.file_off + 96;
@@ -595,7 +661,6 @@ inline PatchStatus PatchSurfaceFlingerBuffer(std::vector<uint8_t>& buf,
       if (win_e > buf.size()) win_e = buf.size();
       DumpDisasmRange(log, buf, segments, plt_map, win_s, win_e);
 
-      // For UDFPS string xrefs, also inspect nearby local conditional branch targets (e.g. skip paths)
       if (!is_4100) {
         int btargets = 0;
         for (uint64_t p = win_s; p + 4 <= win_e && btargets < 2; p += 4) {
@@ -626,17 +691,25 @@ inline PatchStatus PatchSurfaceFlingerBuffer(std::vector<uint8_t>& buf,
     }
   }
 
+  bool already_applied =
+      (patched_strings + patched_lens + patched_stubs + patched_zorders == 0) &&
+      already_has_truncated_sv &&
+      ((desired_pressed_zorder == 0 && required_zorder_mask == 0) || already_zorder_aligned);
+
   log << "SUMMARY has_4100=" << (has_4100_const ? 1 : 0)
       << " patched_strings=" << std::dec << patched_strings
       << " patched_lens=" << patched_lens
       << " patched_stubs=" << patched_stubs
       << " patched_zorders=" << patched_zorders
+      << " already_applied=" << (already_applied ? 1 : 0)
       << " desired_zorder=0x" << std::hex << desired_pressed_zorder
+      << " mask=0x" << required_zorder_mask
       << std::dec << " saw_cmp_len=" << (saw_cmp_len ? 1 : 0) << "\n";
 
-  return (patched_strings + patched_lens + patched_stubs + patched_zorders > 0)
-             ? PatchStatus::kPatched
-             : PatchStatus::kNoMatch;
+  if (patched_strings + patched_lens + patched_stubs + patched_zorders > 0) {
+    return PatchStatus::kPatched;
+  }
+  return already_applied ? PatchStatus::kAlreadyApplied : PatchStatus::kNoMatch;
 }
 
 }  // namespace sf_patcher
