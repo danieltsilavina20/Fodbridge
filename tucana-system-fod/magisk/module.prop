@@ -1,6 +1,6 @@
 id=tucana-system-fod
 name=Tucana System-Only FOD Fix (Lunaris GSI)
-version=v1.1
-versionCode=2
+version=v1.2
+versionCode=3
 author=tucana-fod
-description=Patch surfaceflinger BLAST UDFPS + overlay config_udfpsHbmDimLayer + props HBM + regles SELinux uniquement cote systeme pour Xiaomi Mi Note 10 (tucana).
+description=Patch surfaceflinger/libcompositionengine UDFPS (BLAST + stub ZOrder) + overlay config_udfpsHbmDimLayer + props HBM/Xiaomi FOD + regles SELinux uniquement cote systeme pour Xiaomi Mi Note 10 (tucana).

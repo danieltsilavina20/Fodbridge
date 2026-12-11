@@ -3,6 +3,7 @@
 resetprop -p persist.sys.hbmservice_support true
 resetprop -p persist.sys.hbmservice_file /sys/devices/platform/soc/soc:qcom,dsi-display/hbm
 resetprop -p persist.sys.udfps.custom true
+resetprop -p persist.sys.phh.fod.xiaomi true
 
 # Donne les droits d'ecriture system au noeud HBM (equivalent init.rc:1419)
 HBM_NODE="/sys/devices/platform/soc/soc:qcom,dsi-display/hbm"

@@ -1,29 +1,77 @@
-ui_print "- Installation Tucana System-Only FOD Fix (v1.1)"
+ui_print "- Installation Tucana System-Only FOD Fix (v1.2)"
 
-SF_SRC="/system/bin/surfaceflinger"
-SF_DST="$MODPATH/system/bin/surfaceflinger"
 PATCHER="$MODPATH/bin/sf_fod_patcher"
 LOG_FILE="/sdcard/tucana_fod_install.log"
 [ -d /sdcard ] || LOG_FILE="$TMPDIR/tucana_fod_install.log"
+: > "$LOG_FILE"
 
-if [ -f "$SF_SRC" ] && [ -f "$PATCHER" ]; then
-  chmod 0755 "$PATCHER"
-  mkdir -p "$MODPATH/system/bin"
-  if "$PATCHER" "$SF_SRC" "$SF_DST" > "$LOG_FILE" 2>&1; then
-    ui_print "- surfaceflinger patche (BLAST -> SurfaceView[UdfpsControllerOverlay])"
+PATCHED_COUNT=0
+PATCHED_BINS=""
+PATCHED_LIBS=""
+
+patch_target() {
+  SRC="$1"
+  REL="$2"
+  KIND="$3"
+  [ -f "$SRC" ] || return 0
+
+  DST="$MODPATH$REL"
+  mkdir -p "$(dirname "$DST")"
+  "$PATCHER" "$SRC" "$DST" >> "$LOG_FILE" 2>&1
+  RC=$?
+  if [ "$RC" -eq 0 ] && [ -f "$DST" ]; then
+    PATCHED_COUNT=$((PATCHED_COUNT + 1))
+    ui_print "- Patche: $SRC"
+    if [ "$KIND" = "bin" ]; then
+      PATCHED_BINS="$PATCHED_BINS $REL"
+    else
+      PATCHED_LIBS="$PATCHED_LIBS $REL"
+    fi
   else
-    ui_print "! Patch surfaceflinger ignore (voir $LOG_FILE)"
-    rm -f "$SF_DST"
+    rm -f "$DST"
+    rmdir "$(dirname "$DST")" 2>/dev/null || true
+    rmdir "$MODPATH/system/lib64" 2>/dev/null || true
+    rmdir "$MODPATH/system/bin" 2>/dev/null || true
+    rmdir "$MODPATH/system/system_ext/lib64" 2>/dev/null || true
+    rmdir "$MODPATH/system/system_ext/bin" 2>/dev/null || true
+    rmdir "$MODPATH/system/system_ext" 2>/dev/null || true
   fi
+}
+
+if [ -f "$PATCHER" ]; then
+  chmod 0755 "$PATCHER"
+  patch_target "/system/bin/surfaceflinger" "/system/bin/surfaceflinger" "bin"
+  patch_target "/system/lib64/libsurfaceflinger.so" "/system/lib64/libsurfaceflinger.so" "lib"
+  patch_target "/system/lib64/libcompositionengine.so" "/system/lib64/libcompositionengine.so" "lib"
+  patch_target "/system/lib64/libsurfaceflinger_common.so" "/system/lib64/libsurfaceflinger_common.so" "lib"
+  patch_target "/system/system_ext/bin/surfaceflinger" "/system/system_ext/bin/surfaceflinger" "bin"
+  patch_target "/system/system_ext/lib64/libsurfaceflinger.so" "/system/system_ext/lib64/libsurfaceflinger.so" "lib"
+  patch_target "/system/system_ext/lib64/libcompositionengine.so" "/system/system_ext/lib64/libcompositionengine.so" "lib"
 else
-  ui_print "! sf_fod_patcher ou $SF_SRC absent"
+  ui_print "! sf_fod_patcher absent"
+fi
+
+if [ "$PATCHED_COUNT" -eq 0 ]; then
+  ui_print "! Aucun binaire SurfaceFlinger patche (journal: $LOG_FILE)"
 fi
 
 rm -rf "$MODPATH/bin"
 
 set_perm_recursive "$MODPATH" 0 0 0755 0644
 set_perm "$MODPATH/post-fs-data.sh" 0 0 0755
-if [ -f "$SF_DST" ]; then
-  set_perm "$SF_DST" 0 2000 0755 u:object_r:surfaceflinger_exec:s0
-  chcon --reference="$SF_SRC" "$SF_DST" 2>/dev/null || chcon u:object_r:surfaceflinger_exec:s0 "$SF_DST" 2>/dev/null || true
-fi
+
+for REL in $PATCHED_BINS; do
+  DST="$MODPATH$REL"
+  if [ -f "$DST" ]; then
+    set_perm "$DST" 0 2000 0755 u:object_r:surfaceflinger_exec:s0
+    chcon --reference="$REL" "$DST" 2>/dev/null || chcon u:object_r:surfaceflinger_exec:s0 "$DST" 2>/dev/null || true
+  fi
+done
+
+for REL in $PATCHED_LIBS; do
+  DST="$MODPATH$REL"
+  if [ -f "$DST" ]; then
+    set_perm "$DST" 0 0 0644 u:object_r:system_lib_file:s0
+    chcon --reference="$REL" "$DST" 2>/dev/null || chcon u:object_r:system_lib_file:s0 "$DST" 2>/dev/null || true
+  fi
+done
