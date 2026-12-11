@@ -1,4 +1,4 @@
-ui_print "- Installation Tucana System-Only FOD Fix (v1.2)"
+ui_print "- Installation Tucana System-Only FOD Fix (v1.3)"
 
 PATCHER="$MODPATH/bin/sf_fod_patcher"
 LOG_FILE="/sdcard/tucana_fod_install.log"
@@ -8,6 +8,11 @@ LOG_FILE="/sdcard/tucana_fod_install.log"
 PATCHED_COUNT=0
 PATCHED_BINS=""
 PATCHED_LIBS=""
+HWC_FLAG=""
+
+if [ -f "/vendor/lib64/hw/hwcomposer.qcom.so" ]; then
+  HWC_FLAG="--hwc /vendor/lib64/hw/hwcomposer.qcom.so"
+fi
 
 patch_target() {
   SRC="$1"
@@ -17,7 +22,7 @@ patch_target() {
 
   DST="$MODPATH$REL"
   mkdir -p "$(dirname "$DST")"
-  "$PATCHER" "$SRC" "$DST" >> "$LOG_FILE" 2>&1
+  "$PATCHER" $HWC_FLAG "$SRC" "$DST" >> "$LOG_FILE" 2>&1
   RC=$?
   if [ "$RC" -eq 0 ] && [ -f "$DST" ]; then
     PATCHED_COUNT=$((PATCHED_COUNT + 1))
@@ -40,6 +45,11 @@ patch_target() {
 
 if [ -f "$PATCHER" ]; then
   chmod 0755 "$PATCHER"
+  "$PATCHER" --inspect-only \
+    /vendor/lib64/hw/hwcomposer.qcom.so \
+    /vendor/lib64/libsdmcore.so \
+    /vendor/lib64/libudfpshandler.so >> "$LOG_FILE" 2>&1 || true
+
   patch_target "/system/bin/surfaceflinger" "/system/bin/surfaceflinger" "bin"
   patch_target "/system/lib64/libsurfaceflinger.so" "/system/lib64/libsurfaceflinger.so" "lib"
   patch_target "/system/lib64/libcompositionengine.so" "/system/lib64/libcompositionengine.so" "lib"
@@ -53,6 +63,8 @@ fi
 
 if [ "$PATCHED_COUNT" -eq 0 ]; then
   ui_print "! Aucun binaire SurfaceFlinger patche (journal: $LOG_FILE)"
+else
+  ui_print "- Journal complet: $LOG_FILE"
 fi
 
 rm -rf "$MODPATH/bin"

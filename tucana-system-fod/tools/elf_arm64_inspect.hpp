@@ -403,6 +403,243 @@ inline std::vector<XrefHit> ScanCodeXrefs(const std::vector<uint8_t>& buf,
   return out;
 }
 
+struct ElfSymbol {
+  std::string name;
+  uint64_t vaddr = 0;
+  uint64_t file_off = 0;
+  uint64_t size = 0;
+};
+
+struct ConstLoad {
+  uint64_t pc = 0;
+  uint64_t file_off = 0;
+  uint32_t reg = 0;
+  uint32_t value = 0;
+};
+
+inline bool ContainsAsciiNoCase(const std::string& hay, const std::string& needle) {
+  if (needle.empty() || hay.size() < needle.size()) return false;
+  for (size_t i = 0; i + needle.size() <= hay.size(); ++i) {
+    bool ok = true;
+    for (size_t j = 0; j < needle.size(); ++j) {
+      char a = hay[i + j];
+      char b = needle[j];
+      if (a >= 'A' && a <= 'Z') a = static_cast<char>(a - 'A' + 'a');
+      if (b >= 'A' && b <= 'Z') b = static_cast<char>(b - 'A' + 'a');
+      if (a != b) {
+        ok = false;
+        break;
+      }
+    }
+    if (ok) return true;
+  }
+  return false;
+}
+
+inline std::vector<ElfSymbol> FindElfFunctions(
+    const std::vector<uint8_t>& buf,
+    const std::vector<Segment>& segments,
+    const std::vector<Section>& sections,
+    const std::vector<std::string>& substrings) {
+  std::vector<ElfSymbol> out;
+  std::map<std::pair<uint64_t, std::string>, size_t> seen;
+
+  auto read_str = [&](const Section* strtab, uint32_t st_name) -> std::string {
+    if (!strtab) return "";
+    uint64_t pos = strtab->offset + st_name;
+    if (pos >= buf.size()) return "";
+    uint64_t limit = strtab->offset + strtab->size;
+    if (limit > buf.size()) limit = buf.size();
+    size_t end = static_cast<size_t>(pos);
+    while (end < limit && buf[end] != 0) ++end;
+    return std::string(reinterpret_cast<const char*>(buf.data() + pos),
+                       end - static_cast<size_t>(pos));
+  };
+
+  for (const auto& sec : sections) {
+    if (sec.type != 2U && sec.type != 11U) continue;  // SHT_SYMTAB or SHT_DYNSYM
+    const Section* strtab = (sec.link < sections.size()) ? &sections[sec.link] : nullptr;
+    if (!strtab) {
+      const char* fallback = (sec.type == 11U) ? ".dynstr" : ".strtab";
+      for (const auto& s2 : sections) {
+        if (s2.name == fallback) {
+          strtab = &s2;
+          break;
+        }
+      }
+    }
+    size_t entsz = sec.entsize ? static_cast<size_t>(sec.entsize) : 24;
+    if (entsz < 24) continue;
+    for (uint64_t pos = 0; pos + entsz <= sec.size; pos += entsz) {
+      size_t off = static_cast<size_t>(sec.offset + pos);
+      if (off + 24 > buf.size()) break;
+      uint32_t st_name = ReadU32(buf, off);
+      uint8_t st_info = buf[off + 4];
+      uint16_t st_shndx = ReadU16(buf, off + 6);
+      uint64_t st_value = ReadU64(buf, off + 8);
+      uint64_t st_size = ReadU64(buf, off + 16);
+      uint8_t st_type = st_info & 0xFU;
+      if (st_shndx == 0 || st_value == 0) continue;
+      if (st_type != 2U && st_type != 0U) continue;  // STT_FUNC or STT_NOTYPE
+
+      std::string name = read_str(strtab, st_name);
+      if (name.empty()) continue;
+
+      bool match = substrings.empty();
+      for (const auto& sub : substrings) {
+        if (ContainsAsciiNoCase(name, sub)) {
+          match = true;
+          break;
+        }
+      }
+      if (!match) continue;
+
+      uint64_t foff = 0;
+      if (!VaToOff(segments, st_value, foff)) continue;
+      auto key = std::make_pair(st_value, name);
+      auto it = seen.find(key);
+      if (it == seen.end()) {
+        seen[key] = out.size();
+        out.push_back({name, st_value, foff, st_size});
+      } else if (out[it->second].size == 0 && st_size > 0) {
+        out[it->second].size = st_size;
+      }
+    }
+  }
+  return out;
+}
+
+inline std::vector<ConstLoad> Extract32BitConstantsInRange(
+    const std::vector<uint8_t>& buf,
+    const std::vector<Segment>& segments,
+    uint64_t start_off,
+    uint64_t end_off) {
+  std::vector<ConstLoad> out;
+  if (start_off >= end_off || end_off > buf.size()) return out;
+
+  bool has_val[32] = {};
+  uint32_t val[32] = {};
+  bool has_page[32] = {};
+  uint64_t page[32] = {};
+
+  auto maybe_record = [&](uint64_t pc, uint64_t off, uint32_t reg, uint32_t v) {
+    if ((v >= 0x41000000U && v <= 0x4100FFFFU) ||
+        (v >= 0x20000000U && v <= 0x2000FFFFU)) {
+      out.push_back({pc, off, reg, v});
+    }
+  };
+
+  for (uint64_t off = start_off; off + 4 <= end_off; off += 4) {
+    uint64_t pc = 0;
+    if (!OffToVa(segments, off, pc)) continue;
+    uint32_t ins = ReadU32(buf, static_cast<size_t>(off));
+
+    if ((ins & 0x7F800000U) == 0x52800000U) {  // MOVZ
+      uint32_t hw = (ins >> 21) & 3U;
+      uint32_t imm16 = (ins >> 5) & 0xFFFFU;
+      uint32_t rd = ins & 0x1FU;
+      has_page[rd] = false;
+      if (hw <= 1U && rd < 31U) {
+        val[rd] = imm16 << (hw * 16U);
+        has_val[rd] = true;
+        maybe_record(pc, off, rd, val[rd]);
+      } else {
+        has_val[rd] = false;
+      }
+    } else if ((ins & 0x7F800000U) == 0x72800000U) {  // MOVK
+      uint32_t hw = (ins >> 21) & 3U;
+      uint32_t imm16 = (ins >> 5) & 0xFFFFU;
+      uint32_t rd = ins & 0x1FU;
+      has_page[rd] = false;
+      if (hw <= 1U && rd < 31U) {
+        uint32_t mask = 0xFFFFU << (hw * 16U);
+        if (has_val[rd]) {
+          val[rd] = (val[rd] & ~mask) | (imm16 << (hw * 16U));
+          maybe_record(pc, off, rd, val[rd]);
+        } else if (hw == 1U && (imm16 == 0x4100U || imm16 == 0x2000U)) {
+          val[rd] = imm16 << 16U;
+          has_val[rd] = true;
+          maybe_record(pc, off, rd, val[rd]);
+        }
+      }
+    } else if ((ins & 0x7FE0FFE0U) == 0x2A0003E0U) {  // MOV Wd/Xd, Wm/Xm
+      uint32_t rm = (ins >> 16) & 0x1FU;
+      uint32_t rd = ins & 0x1FU;
+      has_page[rd] = false;
+      if (rd < 31U) {
+        if (rm == 31U) {
+          val[rd] = 0;
+          has_val[rd] = true;
+        } else {
+          has_val[rd] = has_val[rm];
+          val[rd] = val[rm];
+        }
+      }
+    } else if ((ins & 0x7F800000U) == 0x11000000U ||
+               (ins & 0x7F800000U) == 0x51000000U) {  // ADD / SUB imm
+      bool is_sub = (ins & 0x40000000U) != 0;
+      uint32_t sh = (ins >> 22) & 1U;
+      uint32_t imm12 = ((ins >> 10) & 0xFFFU) << (sh ? 12U : 0U);
+      uint32_t rn = (ins >> 5) & 0x1FU;
+      uint32_t rd = ins & 0x1FU;
+      has_page[rd] = false;
+      if (rd < 31U && rn < 31U && has_val[rn]) {
+        val[rd] = is_sub ? (val[rn] - imm12) : (val[rn] + imm12);
+        has_val[rd] = true;
+        maybe_record(pc, off, rd, val[rd]);
+      } else {
+        has_val[rd] = false;
+      }
+    } else if ((ins & 0xFF000000U) == 0x18000000U) {  // LDR Wd, literal
+      uint32_t rd = ins & 0x1FU;
+      int64_t imm19 = SignExtend((ins >> 5) & 0x7FFFFU, 19);
+      uint64_t tva = pc + static_cast<uint64_t>(imm19 * 4);
+      uint64_t toff = 0;
+      has_page[rd] = false;
+      if (rd < 31U && VaToOff(segments, tva, toff) && toff + 4 <= buf.size()) {
+        val[rd] = ReadU32(buf, static_cast<size_t>(toff));
+        has_val[rd] = true;
+        maybe_record(pc, off, rd, val[rd]);
+      } else {
+        has_val[rd] = false;
+      }
+    } else if ((ins & 0x9F000000U) == 0x90000000U) {  // ADRP
+      uint32_t rd = ins & 0x1FU;
+      uint64_t immlo = (ins >> 29) & 0x3U;
+      uint64_t immhi = (ins >> 5) & 0x7FFFFU;
+      int64_t imm = SignExtend((immhi << 2) | immlo, 21);
+      page[rd] = (pc & ~0xFFFULL) + static_cast<uint64_t>(imm << 12);
+      has_page[rd] = true;
+      has_val[rd] = false;
+    } else if ((ins & 0xFFC00000U) == 0xB9400000U) {  // LDR Wd, [Xn, #imm]
+      uint32_t rt = ins & 0x1FU;
+      uint32_t rn = (ins >> 5) & 0x1FU;
+      uint64_t imm = ((ins >> 10) & 0xFFFU) << 2;
+      if (rt < 31U && rn < 31U && has_page[rn]) {
+        uint64_t tva = page[rn] + imm;
+        uint64_t toff = 0;
+        if (VaToOff(segments, tva, toff) && toff + 4 <= buf.size()) {
+          val[rt] = ReadU32(buf, static_cast<size_t>(toff));
+          has_val[rt] = true;
+          maybe_record(pc, off, rt, val[rt]);
+        } else {
+          has_val[rt] = false;
+        }
+      } else {
+        has_val[rt] = false;
+      }
+      has_page[rt] = false;
+    } else if ((ins & 0xFC000000U) == 0x94000000U ||
+               (ins & 0xFFFFFC1FU) == 0xD63F0000U) {  // BL / BLR
+      for (int r = 0; r <= 18; ++r) {
+        has_val[r] = false;
+        has_page[r] = false;
+      }
+    }
+  }
+  return out;
+}
+
 inline bool IsStubReturnFunc(const std::vector<uint8_t>& buf,
                              const std::vector<Segment>& segments,
                              uint64_t target_va,
@@ -437,6 +674,9 @@ inline std::string DescribeInsn(const std::vector<uint8_t>& buf,
                                 uint64_t pc,
                                 uint32_t ins,
                                 uint32_t next_ins) {
+  static const char* kCondNames[16] = {
+      "EQ", "NE", "CS", "CC", "MI", "PL", "VS", "VC",
+      "HI", "LS", "GE", "LT", "GT", "LE", "AL", "NV"};
   std::ostringstream oss;
   oss << "0x" << std::hex << pc << ": " << std::setw(8) << std::setfill('0') << ins;
 
@@ -462,12 +702,17 @@ inline std::string DescribeInsn(const std::vector<uint8_t>& buf,
     oss << "  ADR X" << std::dec << rd << ", 0x" << std::hex << target;
     std::string s = ReadCStringAtVa(buf, segments, target);
     if (!s.empty()) oss << "  ; str=\"" << s << "\"";
-  } else if ((ins & 0xFF800000U) == 0x91000000U) {
+  } else if ((ins & 0x7F800000U) == 0x11000000U ||
+             (ins & 0x7F800000U) == 0x51000000U) {
+    uint32_t sf = (ins >> 31) & 1U;
+    bool is_sub = (ins & 0x40000000U) != 0;
     uint32_t rd = ins & 0x1FU;
     uint32_t rn = (ins >> 5) & 0x1FU;
     uint32_t sh = (ins >> 22) & 1U;
     uint64_t imm12 = ((ins >> 10) & 0xFFFU) << (sh ? 12 : 0);
-    oss << "  ADD X" << std::dec << rd << ", X" << rn << ", #0x" << std::hex << imm12;
+    const char* rp = sf ? "X" : "W";
+    oss << (is_sub ? "  SUB " : "  ADD ") << rp << std::dec << rd << ", " << rp << rn
+        << ", #0x" << std::hex << imm12;
   } else if ((ins & 0xFFC00000U) == 0xF9400000U) {
     uint32_t rt = ins & 0x1FU;
     uint32_t rn = (ins >> 5) & 0x1FU;
@@ -483,6 +728,20 @@ inline std::string DescribeInsn(const std::vector<uint8_t>& buf,
     uint32_t rn = (ins >> 5) & 0x1FU;
     uint64_t imm = ((ins >> 10) & 0xFFFU) << 2;
     oss << "  STR W" << std::dec << rt << ", [X" << rn << ", #0x" << std::hex << imm << "]";
+  } else if ((ins & 0xBF000000U) == 0x18000000U) {
+    bool is64 = (ins >> 30) & 1U;
+    uint32_t rt = ins & 0x1FU;
+    int64_t imm19 = SignExtend((ins >> 5) & 0x7FFFFU, 19);
+    uint64_t target = pc + static_cast<uint64_t>(imm19 * 4);
+    oss << "  LDR " << (is64 ? "X" : "W") << std::dec << rt << ", 0x" << std::hex << target;
+    uint64_t toff = 0;
+    if (VaToOff(segments, target, toff)) {
+      if (!is64 && toff + 4 <= buf.size()) {
+        oss << "  ; lit=0x" << std::hex << ReadU32(buf, static_cast<size_t>(toff));
+      } else if (is64 && toff + 8 <= buf.size()) {
+        oss << "  ; lit=0x" << std::hex << ReadU64(buf, static_cast<size_t>(toff));
+      }
+    }
   } else if ((ins & 0x7F800000U) == 0x52800000U) {
     uint32_t sf = (ins >> 31) & 1U;
     uint32_t hw = (ins >> 21) & 3U;
@@ -497,11 +756,30 @@ inline std::string DescribeInsn(const std::vector<uint8_t>& buf,
     uint32_t rd = ins & 0x1FU;
     oss << "  MOVK " << (sf ? "X" : "W") << std::dec << rd << ", #0x" << std::hex << imm16
         << ", LSL #" << std::dec << (hw * 16);
+  } else if ((ins & 0x7F800000U) == 0x12800000U) {
+    uint32_t sf = (ins >> 31) & 1U;
+    uint32_t hw = (ins >> 21) & 3U;
+    uint32_t imm16 = (ins >> 5) & 0xFFFFU;
+    uint32_t rd = ins & 0x1FU;
+    oss << "  MOVN " << (sf ? "X" : "W") << std::dec << rd << ", #0x" << std::hex << imm16
+        << ", LSL #" << std::dec << (hw * 16);
   } else if ((ins & 0x7FE0FFE0U) == 0x2A0003E0U) {
     uint32_t sf = (ins >> 31) & 1U;
     uint32_t rm = (ins >> 16) & 0x1FU;
     uint32_t rd = ins & 0x1FU;
     oss << "  MOV " << (sf ? "X" : "W") << std::dec << rd << ", " << (sf ? "X" : "W") << rm;
+  } else if ((ins & 0x7FE00C00U) == 0x1A800000U) {
+    uint32_t sf = (ins >> 31) & 1U;
+    uint32_t op = (ins >> 30) & 1U;
+    uint32_t o2 = (ins >> 10) & 1U;
+    uint32_t cond = (ins >> 12) & 0xFU;
+    uint32_t rn = (ins >> 5) & 0x1FU;
+    uint32_t rm = (ins >> 16) & 0x1FU;
+    uint32_t rd = ins & 0x1FU;
+    const char* mnem = (op == 0) ? (o2 ? "CSINC" : "CSEL") : (o2 ? "CSNEG" : "CSINV");
+    const char* rp = sf ? "X" : "W";
+    oss << "  " << mnem << " " << rp << std::dec << rd << ", " << rp << rn << ", " << rp << rm
+        << ", " << kCondNames[cond];
   } else if ((ins & 0x7F800000U) == 0x71000000U) {
     uint32_t sf = (ins >> 31) & 1U;
     uint32_t sh = (ins >> 22) & 1U;
@@ -513,6 +791,18 @@ inline std::string DescribeInsn(const std::vector<uint8_t>& buf,
           << " (0x" << std::hex << imm12 << ")";
     } else {
       oss << "  SUBS " << (sf ? "X" : "W") << std::dec << rd << ", " << (sf ? "X" : "W") << rn
+          << ", #0x" << std::hex << imm12;
+    }
+  } else if ((ins & 0x7F800000U) == 0x31000000U) {
+    uint32_t sf = (ins >> 31) & 1U;
+    uint32_t sh = (ins >> 22) & 1U;
+    uint64_t imm12 = ((ins >> 10) & 0xFFFU) << (sh ? 12 : 0);
+    uint32_t rn = (ins >> 5) & 0x1FU;
+    uint32_t rd = ins & 0x1FU;
+    if (rd == 31) {
+      oss << "  CMN " << (sf ? "X" : "W") << std::dec << rn << ", #0x" << std::hex << imm12;
+    } else {
+      oss << "  ADDS " << (sf ? "X" : "W") << std::dec << rd << ", " << (sf ? "X" : "W") << rn
           << ", #0x" << std::hex << imm12;
     }
   } else if ((ins & 0xFC000000U) == 0x94000000U) {
@@ -528,6 +818,9 @@ inline std::string DescribeInsn(const std::vector<uint8_t>& buf,
         oss << "  ; local_stub(" << stub << ")";
       }
     }
+  } else if ((ins & 0xFFFFFC1FU) == 0xD63F0000U) {
+    uint32_t rn = (ins >> 5) & 0x1FU;
+    oss << "  BLR X" << std::dec << rn;
   } else if ((ins & 0xFC000000U) == 0x14000000U) {
     int64_t imm26 = SignExtend(ins & 0x3FFFFFFU, 26);
     uint64_t target = pc + static_cast<uint64_t>(imm26 * 4);
@@ -537,7 +830,7 @@ inline std::string DescribeInsn(const std::vector<uint8_t>& buf,
   } else if ((ins & 0xFF000010U) == 0x54000000U) {
     int64_t imm19 = SignExtend((ins >> 5) & 0x7FFFFU, 19);
     uint64_t target = pc + static_cast<uint64_t>(imm19 * 4);
-    oss << "  B.cond(" << std::dec << (ins & 0xFU) << ") 0x" << std::hex << target;
+    oss << "  B." << kCondNames[ins & 0xFU] << " 0x" << std::hex << target;
   } else if ((ins & 0x7E000000U) == 0x34000000U) {
     uint32_t sf = (ins >> 31) & 1U;
     uint32_t op = (ins >> 24) & 1U;
@@ -545,6 +838,15 @@ inline std::string DescribeInsn(const std::vector<uint8_t>& buf,
     uint32_t rt = ins & 0x1FU;
     oss << (op ? "  CBNZ " : "  CBZ ") << (sf ? "X" : "W") << std::dec << rt << ", 0x"
         << std::hex << (pc + static_cast<uint64_t>(imm19 * 4));
+  } else if ((ins & 0x7E000000U) == 0x36000000U) {
+    uint32_t b5 = (ins >> 31) & 1U;
+    uint32_t op = (ins >> 24) & 1U;
+    uint32_t b40 = (ins >> 19) & 0x1FU;
+    int64_t imm14 = SignExtend((ins >> 5) & 0x3FFFU, 14);
+    uint32_t rt = ins & 0x1FU;
+    oss << (op ? "  TBNZ " : "  TBZ ") << (b5 ? "X" : "W") << std::dec << rt
+        << ", #" << ((b5 << 5) | b40) << ", 0x" << std::hex
+        << (pc + static_cast<uint64_t>(imm14 * 4));
   } else if (ins == 0xD65F03C0U) {
     oss << "  RET";
   } else if (ins == 0xD503201FU) {
